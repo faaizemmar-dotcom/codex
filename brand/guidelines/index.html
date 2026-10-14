@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FA.AI Labs Brand Guidelines</title>
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/SpaceGrotesk[wght].ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter[opsz,wght].ttf") format("truetype"); font-weight: 100 900; }
+@page { size: 297mm 210mm; margin: 0; }
+:root { --ink:#171A18; --ivory:#F5F3ED; --chartreuse:#D5F36B; --slate:#626A65; --stone:#E3E5DD; --mist:#A9B0AB;
+  --d:"Space Grotesk", ui-sans-serif, system-ui, sans-serif; --b:"Inter", ui-sans-serif, system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #cfd1ca; font: 400 9.5pt/1.5 var(--b); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.page { width: 297mm; height: 210mm; background: var(--ivory); position: relative; overflow: hidden; page-break-after: always; padding: 16mm 18mm 18mm; display: flex; flex-direction: column; }
+@media screen { .page { margin: 0 auto 10mm; box-shadow: 0 1px 6px rgba(0,0,0,.15); } body { padding: 10mm 0; } }
+.page.dark { background: var(--ink); color: var(--ivory); }
+.folio { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; font: 500 6.5pt/1 var(--d); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+.dark .folio { color: var(--mist); }
+.kicker { font: 500 7pt/1 var(--d); letter-spacing: .16em; text-transform: uppercase; color: var(--slate); margin-bottom: 4mm; }
+.dark .kicker { color: var(--chartreuse); }
+h1 { font: 600 30pt/1.05 var(--d); letter-spacing: -.02em; }
+h2 { font: 600 22pt/1.1 var(--d); letter-spacing: -.015em; margin-bottom: 7mm; }
+h3 { font: 500 11pt/1.3 var(--d); margin-bottom: 2mm; }
+p + p { margin-top: 2.5mm; }
+.muted { color: var(--slate); }
+.dark .muted { color: var(--mist); }
+.cols { display: grid; gap: 8mm; }
+.c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+.box { border-radius: 0 6mm 0 0; display: flex; align-items: center; justify-content: center; }
+.lt { background: #fff; } .st { background: var(--stone); } .dk { background: var(--ink); } .ch { background: var(--chartreuse); }
+.cap { font: 400 7.5pt/1.4 var(--b); color: var(--slate); margin-top: 2mm; }
+.cap b { font-weight: 600; color: var(--ink); }
+.dark .cap { color: var(--mist); } .dark .cap b { color: var(--ivory); }
+.tag { display: inline-block; font: 500 6.5pt/1 var(--d); letter-spacing: .12em; text-transform: uppercase; background: var(--chartreuse); color: var(--ink); padding: 1.6mm 2.2mm; margin-left: 2mm; vertical-align: middle; }
+table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+th { font: 500 6.5pt/1.3 var(--d); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); text-align: left; padding: 0 2mm 2mm 0; border-bottom: .4mm solid var(--ink); }
+td { padding: 1.8mm 2mm 1.8mm 0; border-bottom: .2mm solid var(--stone); vertical-align: top; }
+.ok { font-weight: 600; } .no { font-weight: 600; color: #9A3A2A; }
+ul.plain { list-style: none; } ul.plain li { padding-left: 4mm; position: relative; margin-bottom: 1.4mm; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 1.6mm; height: 1.6mm; background: currentColor; }
+.bad { position: relative; height: 46mm; background: var(--ivory); border: .2mm solid var(--stone); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.bad::after { content: ""; position: absolute; right: 2.5mm; top: 2.5mm; width: 4mm; height: 4mm; background:
+  linear-gradient(45deg, transparent 43%, #9A3A2A 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, #9A3A2A 43% 57%, transparent 57%); }
+.sw { height: 52mm; border-radius: 0 6mm 0 0; padding: 3mm; display: flex; align-items: flex-end; font: 500 8pt var(--d); }
+.spec { font: 400 7.5pt/1.6 var(--b); margin-top: 2.5mm; }
+.spec span { color: var(--slate); display: inline-block; width: 11mm; }
+.pix { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bad-grad"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#D5F36B"/></linearGradient><symbol id="logo-h" viewBox="0 -20 665.71 140"><g transform="translate(0 -20) scale(1.4)"><path  d="M0 100V0H34A50 50 0 0 1 84 50V100H61V50A27 27 0 0 0 34 23H23V46H44V69H23V100Z"/></g><g transform="translate(173.6 0) scale(1)"><g transform="translate(0 0)"><path  d="M0 0H58V20H20V40H48V60H20V100H0Z"/></g><g transform="translate(67 0)"><path  d="M0 100V0H32A44 44 0 0 1 76 44V100H56V74H20V100ZM20 20V54H56V44A24 24 0 0 0 32 20Z"/></g><g transform="translate(156 0)"><path  d="M0 80H20V100H0Z"/></g><g transform="translate(189 0)"><path  d="M0 100V0H32A44 44 0 0 1 76 44V100H56V74H20V100ZM20 20V54H56V44A24 24 0 0 0 32 20Z"/></g><g transform="translate(283 0)"><path  d="M0 0H20V100H0Z"/></g></g><g transform="translate(508.6 64) scale(1)"><g transform="translate(-3.75 0)"><path  d="M3.75 36V0H9.31V30.96H26.64V36ZM41.4 36 51.69 0H61.46L71.69 36H65.98L63.62 27.51H49.53L47.16 36ZM50.91 22.37H62.23L56.98 3.45H56.16ZM87.58 36V31.06H92.42V4.94H87.58V0H105.84Q109.08 0 111.5 1.11Q113.91 2.21 115.28 4.24Q116.64 6.27 116.64 9.05V9.57Q116.64 12.03 115.71 13.63Q114.79 15.22 113.48 16.1Q112.17 16.97 110.98 17.33V18.15Q112.17 18.46 113.53 19.36Q114.89 20.26 115.84 21.86Q116.79 23.45 116.79 26.02V26.54Q116.79 29.52 115.41 31.63Q114.02 33.74 111.57 34.87Q109.13 36 105.94 36ZM98.02 30.96H105.27Q108.05 30.96 109.65 29.62Q111.24 28.29 111.24 25.92V25.46Q111.24 23.09 109.67 21.75Q108.1 20.42 105.27 20.42H98.02ZM98.02 15.33H105.27Q107.9 15.33 109.49 14.01Q111.09 12.7 111.09 10.44V9.93Q111.09 7.66 109.52 6.35Q107.95 5.04 105.27 5.04H98.02ZM147.6 36.72Q143.54 36.72 140.4 35.28Q137.26 33.84 135.49 31.04Q133.71 28.23 133.71 24.22V22.94H139.22V24.22Q139.22 28.03 141.51 29.93Q143.79 31.83 147.6 31.83Q151.46 31.83 153.41 30.21Q155.37 28.59 155.37 26.02Q155.37 24.33 154.44 23.25Q153.51 22.17 151.82 21.52Q150.12 20.88 147.75 20.31L145.85 19.85Q142.41 19.03 139.86 17.82Q137.31 16.61 135.93 14.61Q134.54 12.6 134.54 9.46Q134.54 6.27 136.11 4.01Q137.67 1.75 140.45 0.51Q143.23 -0.72 146.98 -0.72Q150.74 -0.72 153.69 0.57Q156.65 1.85 158.35 4.37Q160.05 6.89 160.05 10.7V12.55H154.54V10.7Q154.54 8.38 153.59 6.94Q152.64 5.5 150.94 4.83Q149.25 4.17 146.98 4.17Q143.69 4.17 141.87 5.53Q140.04 6.89 140.04 9.31Q140.04 10.95 140.84 12.01Q141.63 13.06 143.18 13.73Q144.72 14.4 147.03 14.91L148.94 15.38Q152.43 16.15 155.11 17.36Q157.78 18.57 159.33 20.62Q160.87 22.68 160.87 25.92Q160.87 29.16 159.25 31.58Q157.63 33.99 154.65 35.36Q151.66 36.72 147.6 36.72Z"/></g></g></symbol></defs></svg>
+
+<!-- 1. Cover -->
+<section class="page dark">
+  <img src="../logos/concept-2-shoulder/fa-ai-labs-symbol-reversed.svg" alt="" style="height:34mm;width:auto;align-self:flex-start">
+  <div style="flex:1"></div>
+  <p class="kicker">Brand guidelines · Version 1.0 · October 2026</p>
+  <h1 style="font-size:46pt">FA.AI Labs</h1>
+  <p class="muted" style="font-size:13pt;margin-top:5mm;max-width:150mm">Thoughtful technology that makes everyday work simpler.</p>
+  <div class="folio"><span>FA.AI Labs</span><span>Concise brand guidelines</span></div>
+</section>
+
+<!-- 2. Brand idea and voice -->
+<section class="page">
+  <p class="kicker">01 · Brand idea</p>
+  <h2>Thoughtfully built. Simply useful.</h2>
+  <div class="cols c3" style="flex:1">
+    <div>
+      <h3>Who we are</h3>
+      <p>FA.AI Labs is an independent technology studio. We build apps, websites, AI assistants and business-automation tools, develop our own products, including Profit OS, and create digital solutions for clients.</p>
+      <h3 style="margin-top:6mm">Core idea</h3>
+      <p>Thoughtful technology that makes everyday work simpler: practical business understanding, combined with careful design and software development.</p>
+      <h3 style="margin-top:6mm">Desired impression</h3>
+      <p>&ldquo;These people understand the problem and can build something exceptionally well.&rdquo;</p>
+    </div>
+    <div>
+      <h3>Personality</h3>
+      <ul class="plain">
+        <li><b>Intelligent</b>: we explain the reasoning, not just the result.</li>
+        <li><b>Inventive</b>: original products, not reskinned templates.</li>
+        <li><b>Precise</b>: alignment, spacing and wording are deliberate.</li>
+        <li><b>Approachable</b>: plain words, warm colours, no jargon walls.</li>
+      </ul>
+      <h3 style="margin-top:6mm">Audience</h3>
+      <p>Business owners who need apps, websites and automation; founders building new products; people who use our products; and future collaborators, employees and investors. Every piece should feel credible to a traditional business owner and appealing to a design-conscious founder.</p>
+    </div>
+    <div>
+      <h3>Voice</h3>
+      <p>Clear, confident, human. Say what the product does and why it helps.</p>
+      <p style="margin:4mm 0;padding:4mm;background:#fff;border-radius:0 5mm 0 0;font:500 11pt/1.35 var(--d)">FA.AI Labs builds apps, websites, and AI tools that make everyday work simpler.</p>
+      <table>
+        <tr><th>Write</th><th>Avoid</th></tr>
+        <tr><td>&ldquo;Sends your invoices automatically each Friday.&rdquo;</td><td>&ldquo;Revolutionary AI-powered finance.&rdquo;</td></tr>
+        <tr><td>&ldquo;We built Profit OS to show where the money goes.&rdquo;</td><td>&ldquo;The world&rsquo;s best business platform.&rdquo;</td></tr>
+        <tr><td>Claims you can show evidence for.</td><td>&ldquo;100% accurate&rdquo;, &ldquo;fully autonomous&rdquo;, invented clients, awards or statistics.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>02</span></div>
+</section>
+
+<!-- 3. Concept exploration -->
+<section class="page">
+  <p class="kicker">02 · Logo exploration</p>
+  <h2>Three directions, one recommendation</h2>
+  <div class="cols c3" style="flex:1">
+    <div>
+      <div class="box lt" style="height:86mm;flex-direction:column;gap:10mm">
+        <img src="../logos/concept-1-dot/fa-ai-labs-horizontal-black.svg" alt="" style="height:13mm">
+        <img src="../logos/concept-1-dot/fa-ai-labs-symbol-colour.svg" alt="" style="height:24mm">
+      </div>
+      <h3 style="margin-top:4mm">1 · The Dot (signature wordmark)</h3>
+      <p class="muted">Lowercase geometric lettering. The period and the tittle of the i are the same square, so the dot in the name becomes the signature. Friendly and distinctive, but lowercase softens the name&rsquo;s formality, and the compact <i>fa.</i> mark leans on the wordmark.</p>
+    </div>
+    <div>
+      <div class="box lt" style="height:86mm;flex-direction:column;gap:10mm;outline:.6mm solid var(--ink)">
+        <img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="height:13mm">
+        <img src="../logos/concept-2-shoulder/fa-ai-labs-symbol-colour.svg" alt="" style="height:24mm">
+      </div>
+      <h3 style="margin-top:4mm">2 · The Shoulder (monogram) <span class="tag">Recommended</span></h3>
+      <p class="muted">An A whose crossbar stops short, so its left half reads as an F. Square left shoulder for practical, round right shoulder for creative. Uppercase keeps &ldquo;FA.AI&rdquo; exact and readable, and the symbol holds up at 16 px.</p>
+    </div>
+    <div>
+      <div class="box lt" style="height:86mm;flex-direction:column;gap:10mm">
+        <img src="../logos/concept-3-modules/fa-ai-labs-horizontal-black.svg" alt="" style="height:13mm">
+        <img src="../logos/concept-3-modules/fa-ai-labs-symbol-colour.svg" alt="" style="height:24mm">
+      </div>
+      <h3 style="margin-top:4mm">3 · Modules (abstract symbol)</h3>
+      <p class="muted">Three finished modules and one point being placed: the act of building. Works without the name and is very legible small, but says less about FA.AI specifically and is closer to familiar grid marks.</p>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:4mm">Every concept is supplied in four layouts and four colour versions in <b>brand/logos/</b>. The rest of these guidelines and the templates use Concept 2. All lettering is drawn as outlines; no font is needed to display a logo file.</p>
+  <div class="folio"><span>FA.AI Labs</span><span>03</span></div>
+</section>
+
+<!-- 4. Primary logo + construction -->
+<section class="page">
+  <p class="kicker">03 · The logo</p>
+  <h2>The Shoulder</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;flex:1">
+    <div class="box lt" style="padding:12mm">
+      <img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="FA.AI Labs primary logo" style="width:100%">
+    </div>
+    <div>
+      <div class="cols c2" style="gap:5mm">
+        <div class="box st" style="height:44mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-symbol-black.svg" alt="" style="height:30mm"></div>
+        <div>
+          <h3>How it is built</h3>
+          <ul class="plain">
+            <li><b>Square shoulder</b> (top left): the practical, business side.</li>
+            <li><b>Round shoulder</b> (top right): the creative, design side.</li>
+            <li><b>The opening</b>: the crossbar stops short, so the left half is an F inside the A.</li>
+            <li><b>The dot</b> in FA.AI is one stroke-width square.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="margin-top:7mm">Lettering</h3>
+      <p class="muted">FA.AI is custom lettering, not a typeface: cap height 100 units, stroke 20, every A with the same square-and-round shoulders. LABS is Space Grotesk Medium, tracked, and always secondary. Keep the dot between FA and AI; never set the name as &ldquo;FAAI&rdquo; or &ldquo;Fa.Ai&rdquo;.</p>
+      <h3 style="margin-top:6mm">Writing the name</h3>
+      <p class="muted">In running text write <b style="color:var(--ink)">FA.AI Labs</b>. Only the logo uses LABS in capitals.</p>
+    </div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>04</span></div>
+</section>
+
+<!-- 5. Logo suite -->
+<section class="page">
+  <p class="kicker">04 · Logo suite</p>
+  <h2>Four layouts for every space</h2>
+  <div class="cols c4" style="flex:1">
+    <div><div class="box lt" style="height:100mm;padding:6mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="width:100%"></div>
+      <h3 style="margin-top:4mm">Primary horizontal</h3><p class="muted">Default. Website headers, documents, presentations, signatures.</p></div>
+    <div><div class="box lt" style="height:100mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-stacked-black.svg" alt="" style="height:50mm"></div>
+      <h3 style="margin-top:4mm">Stacked</h3><p class="muted">Square or tall spaces: posters, merchandise, slide closers.</p></div>
+    <div><div class="box lt" style="height:100mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-wordmark-black.svg" alt="" style="height:24mm"></div>
+      <h3 style="margin-top:4mm">Compact wordmark</h3><p class="muted">Where the symbol already appears nearby, or space is wide but short.</p></div>
+    <div><div class="box lt" style="height:100mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-symbol-black.svg" alt="" style="height:44mm"></div>
+      <h3 style="margin-top:4mm">Symbol</h3><p class="muted">Avatars, favicons, app icons, small marks, once the name is established nearby.</p></div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>05</span></div>
+</section>
+
+<!-- 6. Colour versions -->
+<section class="page">
+  <p class="kicker">05 · Colour versions</p>
+  <h2>Black, white, colour and reversed</h2>
+  <div class="cols c4" style="flex:1">
+    <div><div class="box" style="height:92mm;background:var(--ivory);border:.2mm solid var(--stone);padding:6mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="width:100%"></div>
+      <h3 style="margin-top:4mm">Black</h3><p class="muted">Ink only. Light backgrounds, one-colour print, stamps, engraving.</p></div>
+    <div><div class="box" style="height:92mm;background:#3B403C;padding:6mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-white.svg" alt="" style="width:100%"></div>
+      <h3 style="margin-top:4mm">White</h3><p class="muted">Pure white. Photography and dark colours that are not Ink.</p></div>
+    <div><div class="box" style="height:92mm;background:var(--ivory);border:.2mm solid var(--stone);padding:6mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-colour.svg" alt="" style="width:100%"></div>
+      <h3 style="margin-top:4mm">Colour</h3><p class="muted">Symbol on a chartreuse field, Slate LABS. Light backgrounds only.</p></div>
+    <div><div class="box dk" style="height:92mm;padding:6mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-reversed.svg" alt="" style="width:100%"></div>
+      <h3 style="margin-top:4mm">Reversed</h3><p class="muted">Ivory with a chartreuse dot. The signature version on Ink.</p></div>
+  </div>
+  <p class="cap" style="margin-top:5mm"><b>Rule:</b> on light backgrounds chartreuse only appears as a filled field behind ink, never as a thin line, dot or text (contrast 1.12:1 against ivory). The logo always works in a single colour, without gradients, animation or a dark background.</p>
+  <div class="folio"><span>FA.AI Labs</span><span>06</span></div>
+</section>
+
+<!-- 7. Clear space + minimum size -->
+<section class="page">
+  <p class="kicker">06 · Clear space and size</p>
+  <h2>Room to breathe, sizes that stay sharp</h2>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;flex:1">
+    <div>
+      <div style="position:relative;background:#fff;height:66mm;display:flex;align-items:center;justify-content:center">
+        <div style="position:relative;padding:8.6mm;outline:.3mm dashed var(--slate);background:repeating-linear-gradient(45deg,transparent 0 2mm,rgba(213,243,107,.55) 2mm 2.6mm)">
+          <img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="height:24.1mm;display:block;background:#fff">
+        </div>
+      </div>
+      <p class="cap"><b>Clear space = X</b>, where X is half the cap height of FA.AI (the height of the symbol&rsquo;s opening). Keep text, edges and other graphics out of it. For the symbol on its own, X is half the symbol&rsquo;s width.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Version</th><th>Minimum, screen</th><th>Minimum, print</th></tr>
+        <tr><td>Primary horizontal</td><td>120 px wide</td><td>30 mm wide</td></tr>
+        <tr><td>Stacked</td><td>64 px wide</td><td>18 mm wide</td></tr>
+        <tr><td>Compact wordmark</td><td>64 px wide</td><td>16 mm wide</td></tr>
+        <tr><td>Symbol</td><td>24 px (16 px: use the pixel favicon)</td><td>6 mm high</td></tr>
+      </table>
+      <h3 style="margin-top:6mm">Small-size test</h3>
+      <div style="display:flex;gap:4mm;align-items:flex-end;margin-top:2mm">
+        <div><img src="../kit/favicon/favicon-16-grid.svg" alt="" style="width:16mm;height:16mm"><p class="cap">16 px pixel grid</p></div>
+        <div><img src="../kit/favicon/favicon.svg" alt="" style="width:16mm;height:16mm"><p class="cap">32 px master</p></div>
+        <div><img src="../logos/concept-2-shoulder/fa-ai-labs-symbol-black.svg" alt="" style="height:4.2mm"><p class="cap">24 px, actual</p></div>
+        <div style="background:var(--ink);padding:2mm"><img src="../logos/concept-2-shoulder/fa-ai-labs-symbol-reversed.svg" alt="" style="height:4.2mm"></div>
+      </div>
+      <p class="cap" style="margin-top:3mm">Tested at 16, 24 and 32 px and at a 28 px header height, on light and dark. Full sheet: <b>brand/tests/size-test.png</b>.</p>
+    </div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>07</span></div>
+</section>
+
+<!-- 8. Incorrect use -->
+<section class="page">
+  <p class="kicker">07 · Incorrect use</p>
+  <h2>Please don&rsquo;t</h2>
+  <div class="cols c4" style="gap:6mm 6mm;flex:1;align-content:start">
+    <div><div class="bad"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="width:46mm;transform:scaleX(1.35)"></div><p class="cap">Stretch or squash it.</p></div>
+    <div><div class="bad"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="width:44mm;transform:rotate(-10deg)"></div><p class="cap">Rotate or skew it.</p></div>
+    <div><div class="bad"><svg viewBox="0 -20 665.71 140" style="width:46mm;fill:#D5F36B"><use href="#logo-h"/></svg></div><p class="cap">Use chartreuse lettering on light backgrounds.</p></div>
+    <div><div class="bad"><svg viewBox="0 -20 665.71 140" style="width:46mm;fill:#2F5BEA"><use href="#logo-h"/></svg></div><p class="cap">Recolour it outside the palette.</p></div>
+    <div><div class="bad"><svg viewBox="0 -20 665.71 140" style="width:46mm;fill:url(#bad-grad)"><use href="#logo-h"/></svg></div><p class="cap">Add gradients.</p></div>
+    <div><div class="bad" style="background:var(--ink)"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-reversed.svg" alt="" style="width:44mm;filter:drop-shadow(0 0 2.5mm #D5F36B) drop-shadow(0 0 1mm #D5F36B)"></div><p class="cap">Add glows, shadows or outlines.</p></div>
+    <div><div class="bad" style="background:repeating-linear-gradient(60deg,#626A65 0 3mm,#E3E5DD 3mm 6mm,#D5F36B 6mm 8mm)"><img src="../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="" style="width:44mm"></div><p class="cap">Place it on busy backgrounds.</p></div>
+    <div><div class="bad"><span style="font:700 17pt/1 Arial, sans-serif;letter-spacing:-.02em">FAAI Labs</span></div><p class="cap">Retype it or drop the dot.</p></div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>08</span></div>
+</section>
+
+<!-- 9. Colour palette -->
+<section class="page">
+  <p class="kicker">08 · Colour</p>
+  <h2>Warm neutrals, one bright accent</h2>
+  <div class="cols" style="grid-template-columns:repeat(6,1fr);gap:4mm">
+    <div><div class="sw" style="background:var(--ink);color:var(--ivory)">Ink</div>
+      <p class="spec"><span>HEX</span>#171A18<br><span>RGB</span>23 26 24<br><span>CMYK</span>12 0 8 90*</p><p class="cap">Logo, text, dark surfaces.</p></div>
+    <div><div class="sw" style="background:var(--ivory);border:.2mm solid var(--stone)">Warm ivory</div>
+      <p class="spec"><span>HEX</span>#F5F3ED<br><span>RGB</span>245 243 237<br><span>CMYK</span>0 1 3 4*</p><p class="cap">Main backgrounds.</p></div>
+    <div><div class="sw" style="background:var(--chartreuse)">Chartreuse</div>
+      <p class="spec"><span>HEX</span>#D5F36B<br><span>RGB</span>213 243 107<br><span>CMYK</span>12 0 56 5*</p><p class="cap">Highlights and fields only.</p></div>
+    <div><div class="sw" style="background:var(--slate);color:#fff">Slate</div>
+      <p class="spec"><span>HEX</span>#626A65<br><span>RGB</span>98 106 101<br><span>CMYK</span>8 0 5 58*</p><p class="cap">Secondary text on light.</p></div>
+    <div><div class="sw" style="background:var(--stone)">Soft stone</div>
+      <p class="spec"><span>HEX</span>#E3E5DD<br><span>RGB</span>227 229 221<br><span>CMYK</span>1 0 3 10*</p><p class="cap">Dividers, supporting surfaces.</p></div>
+    <div><div class="sw" style="background:var(--mist)">Mist <span class="tag" style="margin-left:2mm;background:var(--ivory)">Added</span></div>
+      <p class="spec"><span>HEX</span>#A9B0AB<br><span>RGB</span>169 176 171<br><span>CMYK</span>4 0 3 31*</p><p class="cap">Secondary text on Ink (Slate fails there).</p></div>
+  </div>
+  <h3 style="margin-top:7mm">Proportion</h3>
+  <div style="display:flex;height:9mm;margin-top:2mm">
+    <div style="flex:75;background:var(--ivory);border:.2mm solid var(--stone);display:flex;align-items:center;padding-left:3mm;font:500 7pt var(--d)">75% neutral backgrounds</div>
+    <div style="flex:20;background:var(--ink);color:var(--ivory);display:flex;align-items:center;padding-left:3mm;font:500 7pt var(--d)">20% ink + supporting</div>
+    <div style="flex:5;background:var(--chartreuse)"></div>
+  </div>
+  <p class="cap" style="margin-top:4mm">* CMYK values are direct conversions given as a starting point only. Proof every print colour on the actual stock before production. Use 100 K for small Ink text and ask your printer for a rich-black recipe for large Ink areas. Chartreuse sits at the edge of CMYK: for spot colour, match it by eye against a physical Pantone Coated guide (start around the 374 C – 375 C range) and approve a printed proof.</p>
+  <div class="folio"><span>FA.AI Labs</span><span>09</span></div>
+</section>
+
+<!-- 10. Contrast -->
+<section class="page">
+  <p class="kicker">08 · Colour</p>
+  <h2>Contrast checks (WCAG 2.2)</h2>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <table>
+      <tr><th>Text on background</th><th>Ratio</th><th>Body text (4.5:1)</th><th>Large text / UI (3:1)</th></tr>
+      <tr><td>Ink on Warm ivory</td><td>15.81</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Ink on White</td><td>17.54</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Ink on Soft stone</td><td>13.80</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Ink on Chartreuse</td><td>14.08</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Warm ivory on Ink</td><td>15.81</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Chartreuse on Ink</td><td>14.08</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Mist on Ink</td><td>7.92</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Slate on White</td><td>5.57</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Slate on Warm ivory</td><td>5.02</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+      <tr><td>Slate on Soft stone</td><td>4.38</td><td class="no">Fail</td><td class="ok">Pass</td></tr>
+      <tr><td>Slate on Chartreuse</td><td>4.47</td><td class="no">Fail</td><td class="ok">Pass</td></tr>
+      <tr><td>Slate on Ink</td><td>3.15</td><td class="no">Fail</td><td class="ok">Pass</td></tr>
+      <tr><td>Chartreuse on Warm ivory</td><td>1.12</td><td class="no">Fail</td><td class="no">Fail</td></tr>
+    </table>
+    <div>
+      <h3>What this means</h3>
+      <ul class="plain">
+        <li>Body text is Ink, or Slate on Ivory or White.</li>
+        <li>On Soft stone or Chartreuse, use Ink for all text.</li>
+        <li>On Ink, secondary text is Mist, not Slate.</li>
+        <li>Chartreuse never carries meaning on its own on light backgrounds: use it as a field behind Ink.</li>
+        <li>Check every new pairing before it ships; ratios here are computed from the HEX values.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>10</span></div>
+</section>
+
+<!-- 11. Typography -->
+<section class="page">
+  <p class="kicker">09 · Typography</p>
+  <h2>Space Grotesk for character, Inter for reading</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <p style="font:600 40pt/1 var(--d);letter-spacing:-.02em">Simply useful.</p>
+      <p style="font:400 10.5pt/1.6 var(--b);margin-top:5mm;max-width:105mm">Inter keeps longer text effortless to read. Use it for paragraphs, interfaces, tables and forms. Space Grotesk is for headlines, labels and short statements, where its character shows.</p>
+      <h3 style="margin-top:7mm">Sources and licences</h3>
+      <p class="muted" style="font-size:8pt">Space Grotesk (Florian Karsten) and Inter (Rasmus Andersson): both SIL Open Font License 1.1, free for commercial use, including embedding in apps and websites. Download from Google Fonts or the projects&rsquo; GitHub releases. Copies and licences are in <b style="color:var(--ink)">brand/fonts/</b>.</p>
+      <h3 style="margin-top:5mm">Fallbacks</h3>
+      <p class="muted" style="font-size:8pt">Headlines: &ldquo;Space Grotesk&rdquo;, ui-sans-serif, system-ui, -apple-system, &ldquo;Segoe UI&rdquo;, sans-serif.<br>Body: Inter, ui-sans-serif, system-ui, -apple-system, &ldquo;Segoe UI&rdquo;, Roboto, sans-serif.<br>Email: Inter, Arial, Helvetica, sans-serif.</p>
+    </div>
+    <table>
+      <tr><th>Style</th><th>Font / weight</th><th>Desktop size / line</th><th>Mobile size / line</th><th>Tracking</th></tr>
+      <tr><td style="font:600 15pt var(--d)">Display</td><td>Space Grotesk 600</td><td>72 / 76 px</td><td>44 / 48 px</td><td>−2%</td></tr>
+      <tr><td style="font:600 13pt var(--d)">Heading 1</td><td>Space Grotesk 600</td><td>48 / 54 px</td><td>34 / 40 px</td><td>−1.5%</td></tr>
+      <tr><td style="font:500 11.5pt var(--d)">Heading 2</td><td>Space Grotesk 500</td><td>32 / 38 px</td><td>26 / 32 px</td><td>−1%</td></tr>
+      <tr><td style="font:500 10pt var(--d)">Heading 3</td><td>Space Grotesk 500</td><td>22 / 28 px</td><td>20 / 26 px</td><td>0</td></tr>
+      <tr><td>Body</td><td>Inter 400</td><td>17 / 27 px</td><td>16 / 25 px</td><td>0</td></tr>
+      <tr><td style="font-size:8pt">Small</td><td>Inter 400</td><td>15 / 23 px</td><td>14 / 21 px</td><td>0</td></tr>
+      <tr><td style="font-size:7.5pt;color:var(--slate)">Caption</td><td>Inter 400, Slate</td><td>13 / 18 px</td><td>13 / 18 px</td><td>0</td></tr>
+      <tr><td style="font:500 6.5pt var(--d);letter-spacing:.14em;text-transform:uppercase">Label</td><td>Space Grotesk 500, caps</td><td>12 / 16 px</td><td>12 / 16 px</td><td>+14%</td></tr>
+      <tr><td>Print body</td><td>Inter 400</td><td colspan="2">10 / 16 pt (letters, invoices)</td><td>0</td></tr>
+    </table>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>11</span></div>
+</section>
+
+<!-- 12. Graphic elements, icons, imagery, motion -->
+<section class="page">
+  <p class="kicker">10 · Visual language</p>
+  <h2>A small family of shapes from the logo</h2>
+  <div class="cols c4">
+    <div><div style="height:28mm;background:var(--stone);border-radius:0 10mm 0 0"></div><h3 style="margin-top:3mm">The shoulder</h3><p class="muted" style="font-size:8pt">One round corner, top right, on images, cards and buttons. The other corners stay square.</p></div>
+    <div><div style="height:28mm;display:flex;align-items:center"><div style="width:100%;height:1.2mm;background:linear-gradient(90deg,var(--ink) 0 calc(100% - 13mm),transparent calc(100% - 13mm) calc(100% - 8mm),var(--ink) calc(100% - 8mm))"></div></div><h3 style="margin-top:3mm">The opening</h3><p class="muted" style="font-size:8pt">A rule that stops short and resumes, like the crossbar. Use it as a section divider, at most once per layout.</p></div>
+    <div><div style="height:28mm;display:flex;align-items:center;gap:3mm;font:600 20pt var(--d)"><span style="width:5mm;height:5mm;background:var(--ink)"></span>Point<span style="background:linear-gradient(transparent 26%,var(--chartreuse) 26% 90%,transparent 90%);padding:0 1mm">marked</span></div><h3 style="margin-top:3mm">The dot and the marker</h3><p class="muted" style="font-size:8pt">Square bullets in Ink; on Ink they may turn chartreuse. A chartreuse marker highlights one key phrase.</p></div>
+    <div><div style="height:28mm;display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;align-items:center;justify-items:center">
+      <img src="../kit/icons/app.svg" alt="" style="width:8mm"><img src="../kit/icons/website.svg" alt="" style="width:8mm"><img src="../kit/icons/assistant.svg" alt="" style="width:8mm"><img src="../kit/icons/automation.svg" alt="" style="width:8mm">
+      <img src="../kit/icons/product.svg" alt="" style="width:8mm"><img src="../kit/icons/email.svg" alt="" style="width:8mm"><img src="../kit/icons/calendar.svg" alt="" style="width:8mm"><img src="../kit/icons/growth.svg" alt="" style="width:8mm"></div>
+      <h3 style="margin-top:3mm">Icons</h3><p class="muted" style="font-size:8pt">24 px grid, 2 px stroke, square caps and mitred joins, one shoulder corner on containers. Colour: currentColor.</p></div>
+  </div>
+  <div class="cols c3" style="margin-top:8mm">
+    <div><h3>Layout</h3><p class="muted">Generous whitespace, strict left alignment, a strong typographic hierarchy. Base spacing unit 8 px. One accent moment per layout.</p></div>
+    <div><h3>Imagery</h3><p class="muted">Real product screens, real interface details and relevant photography of people at work. No robots, brains, circuit boards, holograms, sparkles or stock &ldquo;futuristic&rdquo; scenes.</p></div>
+    <div><h3>Motion</h3><p class="muted">Restrained and quick (150–650 ms, ease-out). Logo reveal: the arch rises, then the bar slides in and stops short (<b style="color:var(--ink)">kit/motion/logo-reveal.svg</b>). Respect reduced-motion settings; every animated asset has a static version.</p></div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>12</span></div>
+</section>
+
+<!-- 13. Product endorsement -->
+<section class="page">
+  <p class="kicker">11 · Products</p>
+  <h2>Products keep their own identity</h2>
+  <div class="cols c2" style="flex:1">
+    <div class="box lt" style="flex-direction:column;align-items:flex-start;justify-content:center;padding:14mm">
+      <div style="display:flex;align-items:center;gap:4mm"><div style="width:14mm;height:14mm;border:.4mm dashed var(--slate);display:flex;align-items:center;justify-content:center;font:500 5.5pt var(--d);color:var(--slate);text-align:center">PRODUCT<br>LOGO</div>
+        <span style="font:600 26pt/1 var(--b);letter-spacing:-.02em">Profit OS</span></div>
+      <img src="../kit/product-endorsement/a-product-by-fa-ai-labs-colour.svg" alt="A product by FA.AI Labs" style="height:5mm;margin-top:7mm">
+      <p class="cap" style="margin-top:10mm">Product name and mark in the product&rsquo;s own style (placeholder shown); endorsement line below or in the footer.</p>
+    </div>
+    <div>
+      <h3>The endorsement line</h3>
+      <p class="muted">&ldquo;A product by FA.AI Labs&rdquo; links every product back to the studio without forcing our colours or logo style onto it. Files: <b style="color:var(--ink)">kit/product-endorsement/</b> in black, white, colour and reversed.</p>
+      <ul class="plain" style="margin-top:5mm">
+        <li>The product name always leads; the endorsement is smaller and secondary.</li>
+        <li>Set the endorsement no taller than the product name&rsquo;s x-height.</li>
+        <li>Place it on login screens, About pages, footers, app store listings and product decks.</li>
+        <li>Products may use any palette; the endorsement uses its black or white version when chartreuse clashes.</li>
+        <li>In text: &ldquo;Profit OS, a product by FA.AI Labs&rdquo;.</li>
+      </ul>
+      <div class="box dk" style="margin-top:7mm;height:24mm;padding:0 8mm;justify-content:flex-start"><img src="../kit/product-endorsement/a-product-by-fa-ai-labs-reversed.svg" alt="" style="height:5mm"></div>
+    </div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>13</span></div>
+</section>
+
+<!-- 14. Applications -->
+<section class="page">
+  <p class="kicker">12 · Applications</p>
+  <h2>The kit in use</h2>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;flex:1;align-content:start">
+    <img src="../kit/social/post-template.png" alt="" style="width:100%">
+    <img src="../kit/social/carousel-1-cover.png" alt="" style="width:100%">
+    <img src="../kit/social/carousel-2-content.png" alt="" style="width:100%">
+    <img src="../kit/social/carousel-3-close.png" alt="" style="width:100%">
+    <div style="display:flex;flex-direction:column;gap:4mm"><img src="../kit/social/studio-avatar.png" alt="" style="width:60%;border-radius:50%"><img src="../kit/stationery/business-card-front.png" alt="" style="width:100%"><img src="../kit/stationery/business-card-back.png" alt="" style="width:100%"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4mm;margin-top:4mm;height:48mm;overflow:hidden">
+    <img src="../kit/web/desktop-header.png" alt="" style="width:100%;object-fit:cover;object-position:top;height:48mm">
+    <img src="../kit/presentation/cover-ink.png" alt="" style="width:100%;object-fit:contain;background:var(--ink);height:48mm">
+    <img src="../kit/stationery/invoice.png" alt="" style="width:100%;object-fit:cover;object-position:top;height:48mm;border:.2mm solid var(--stone)">
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>14</span></div>
+</section>
+
+<!-- 15. Files and checks -->
+<section class="page">
+  <p class="kicker">13 · Files</p>
+  <h2>What&rsquo;s in the kit</h2>
+  <div class="cols c3">
+    <table>
+      <tr><th>Folder</th><th>Contents</th></tr>
+      <tr><td>logos/</td><td>All three concepts: 4 layouts × 4 colour versions, SVG</td></tr>
+      <tr><td>kit/logo/</td><td>Chosen logo: SVG masters, transparent PNG (large + small)</td></tr>
+      <tr><td>kit/favicon/</td><td>favicon.svg, favicon.ico, 16/32/48 px, Apple and Android icons</td></tr>
+      <tr><td>kit/social/</td><td>Avatar, profile image, post, carousel (3), story</td></tr>
+      <tr><td>kit/web/</td><td>Header and footer, desktop and mobile</td></tr>
+      <tr><td>kit/stationery/</td><td>Business card (print PDF with bleed), letterhead, invoice</td></tr>
+      <tr><td>kit/presentation/, email/</td><td>Covers (PNG + PDF), email signature</td></tr>
+      <tr><td>kit/templates/</td><td>Editable HTML sources for every template, on shared tokens</td></tr>
+      <tr><td>kit/icons/, motion/</td><td>Icon set, logo reveal</td></tr>
+    </table>
+    <div>
+      <h3>Editing</h3>
+      <p class="muted">SVG masters open in Figma, Illustrator, Affinity and Inkscape as editable vectors. Logo geometry is generated by <b style="color:var(--ink)">source/build_logos.py</b>, so a spacing or weight change can be made once and re-exported everywhere. Templates are HTML with shared tokens in <b style="color:var(--ink)">brand.css</b>; edit the text and re-run <b style="color:var(--ink)">source/export.mjs</b> for PNG and PDF.</p>
+      <h3 style="margin-top:5mm">Before print</h3>
+      <p class="muted">Business card PDF is 91 × 61 mm (85 × 55 mm trim, 3 mm bleed). Proof colours on the final stock and confirm the printer&rsquo;s PDF and colour requirements; if they need CMYK or PDF/X, convert in a professional layout tool.</p>
+    </div>
+    <div>
+      <h3>Quality checks done</h3>
+      <ul class="plain">
+        <li>Symbol tested at 16, 24 and 32 px; full logo at a 28 px header height.</li>
+        <li>Every version checked on light and dark backgrounds.</li>
+        <li>Each concept works in one colour, without gradients or animation.</li>
+        <li>Text and UI colour pairs checked for contrast (page 10).</li>
+        <li>No invented clients, awards, statistics or testimonials; placeholders are marked [like this].</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>FA.AI Labs</span><span>15</span></div>
+</section>
+
+</body>
+</html>

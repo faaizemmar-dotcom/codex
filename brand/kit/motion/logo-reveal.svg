@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 100" width="84" height="100" role="img" aria-label="FA.AI Labs">
+  <title>FA.AI Labs symbol reveal (static version: kit/logo/svg/fa-ai-labs-symbol-black.svg)</title>
+  <style>
+    /* 0–450 ms: the arch rises. 350–650 ms: the bar slides in and stops short. */
+    .body { fill: #171A18; clip-path: inset(100% 0 0 0); animation: rise 450ms cubic-bezier(.2,.7,.2,1) forwards; }
+    .bar { fill: #171A18; transform-origin: 23px 0; transform: scaleX(0); animation: bar 300ms cubic-bezier(.2,.7,.2,1) 350ms forwards; }
+    @keyframes rise { to { clip-path: inset(0 0 0 0); } }
+    @keyframes bar { to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { .body, .bar { animation: none; clip-path: none; transform: none; } }
+  </style>
+  <path class="body" d="M0 100V0H34A50 50 0 0 1 84 50V100H61V50A27 27 0 0 0 34 23H23V100Z"/>
+  <rect class="bar" x="23" y="46" width="21" height="23"/>
+</svg>

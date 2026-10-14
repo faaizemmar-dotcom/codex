@@ -1,0 +1,353 @@
+{
+  "concept-1-dot": {
+    "name": "The Dot",
+    "files": [
+      {
+        "file": "concept-1-dot/fa-ai-labs-horizontal-black.svg",
+        "layout": "horizontal",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-horizontal-white.svg",
+        "layout": "horizontal",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-horizontal-colour.svg",
+        "layout": "horizontal",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-horizontal-reversed.svg",
+        "layout": "horizontal",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-stacked-black.svg",
+        "layout": "stacked",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-stacked-white.svg",
+        "layout": "stacked",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-stacked-colour.svg",
+        "layout": "stacked",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-stacked-reversed.svg",
+        "layout": "stacked",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-wordmark-black.svg",
+        "layout": "wordmark",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-wordmark-white.svg",
+        "layout": "wordmark",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-wordmark-colour.svg",
+        "layout": "wordmark",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-wordmark-reversed.svg",
+        "layout": "wordmark",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-symbol-black.svg",
+        "layout": "symbol",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-symbol-white.svg",
+        "layout": "symbol",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-symbol-colour.svg",
+        "layout": "symbol",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-1-dot/fa-ai-labs-symbol-reversed.svg",
+        "layout": "symbol",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      }
+    ]
+  },
+  "concept-2-shoulder": {
+    "name": "The Shoulder",
+    "files": [
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-horizontal-black.svg",
+        "layout": "horizontal",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-horizontal-white.svg",
+        "layout": "horizontal",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-horizontal-colour.svg",
+        "layout": "horizontal",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-horizontal-reversed.svg",
+        "layout": "horizontal",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-stacked-black.svg",
+        "layout": "stacked",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-stacked-white.svg",
+        "layout": "stacked",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-stacked-colour.svg",
+        "layout": "stacked",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-stacked-reversed.svg",
+        "layout": "stacked",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-wordmark-black.svg",
+        "layout": "wordmark",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-wordmark-white.svg",
+        "layout": "wordmark",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-wordmark-colour.svg",
+        "layout": "wordmark",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-wordmark-reversed.svg",
+        "layout": "wordmark",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-symbol-black.svg",
+        "layout": "symbol",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-symbol-white.svg",
+        "layout": "symbol",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-symbol-colour.svg",
+        "layout": "symbol",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-2-shoulder/fa-ai-labs-symbol-reversed.svg",
+        "layout": "symbol",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      }
+    ]
+  },
+  "concept-3-modules": {
+    "name": "Modules",
+    "files": [
+      {
+        "file": "concept-3-modules/fa-ai-labs-horizontal-black.svg",
+        "layout": "horizontal",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-horizontal-white.svg",
+        "layout": "horizontal",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-horizontal-colour.svg",
+        "layout": "horizontal",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-horizontal-reversed.svg",
+        "layout": "horizontal",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-stacked-black.svg",
+        "layout": "stacked",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-stacked-white.svg",
+        "layout": "stacked",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-stacked-colour.svg",
+        "layout": "stacked",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-stacked-reversed.svg",
+        "layout": "stacked",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-wordmark-black.svg",
+        "layout": "wordmark",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-wordmark-white.svg",
+        "layout": "wordmark",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-wordmark-colour.svg",
+        "layout": "wordmark",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-wordmark-reversed.svg",
+        "layout": "wordmark",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-symbol-black.svg",
+        "layout": "symbol",
+        "version": "black",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink on transparent. For light backgrounds and one-colour print."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-symbol-white.svg",
+        "layout": "symbol",
+        "version": "white",
+        "preview_bg": "#171A18",
+        "note": "White on transparent. For dark or photographic backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-symbol-colour.svg",
+        "layout": "symbol",
+        "version": "colour",
+        "preview_bg": "#F5F3ED",
+        "note": "Ink with chartreuse field and slate descriptor. For light backgrounds."
+      },
+      {
+        "file": "concept-3-modules/fa-ai-labs-symbol-reversed.svg",
+        "layout": "symbol",
+        "version": "reversed",
+        "preview_bg": "#171A18",
+        "note": "Ivory with chartreuse accent. For ink or other dark backgrounds."
+      }
+    ]
+  }
+}

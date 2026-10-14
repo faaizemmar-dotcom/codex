@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FA.AI Labs invoice</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @page { size: A4; margin: 0; }
+  body { background: none; }
+  .page { width: 210mm; height: 297mm; background: var(--white); position: relative; padding: 18mm 20mm; font: 400 9pt/1.5 var(--font-body); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; }
+  h1 { font: 600 26pt/1 var(--font-display); letter-spacing: -0.02em; margin-top: 18mm; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; margin-top: 10mm; }
+  .k { font: 500 6.5pt/1.3 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); margin-bottom: 1.5mm; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14mm; }
+  th { font: 500 6.5pt/1.3 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); text-align: left; padding: 0 0 3mm; border-bottom: 0.5mm solid var(--ink); }
+  td { padding: 3.5mm 0; border-bottom: 0.25mm solid var(--stone); vertical-align: top; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .totals { margin: 8mm 0 0 auto; width: 75mm; }
+  .totals div { display: flex; justify-content: space-between; padding: 2mm 0; }
+  .totals .due { margin-top: 2mm; padding: 3.5mm 4mm; background: var(--ink); color: var(--ivory); border-radius: 0 4mm 0 0; font: 600 11pt/1 var(--font-display); }
+  .notes { position: absolute; left: 20mm; right: 20mm; bottom: 18mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; color: var(--slate); }
+</style>
+</head>
+<body>
+  <div class="page" data-export="stationery/invoice">
+    <div class="head">
+      <img src="../../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="FA.AI Labs" style="height:9mm">
+      <p style="text-align:right;color:var(--slate)">FA.AI Labs<br>[Registered address]<br>[email address]</p>
+    </div>
+    <h1>Invoice</h1>
+    <div class="grid">
+      <div><p class="k">Billed to</p><p>[Client name]<br>[Client address]</p></div>
+      <div><p class="k">Invoice number</p><p>[0000]</p><p class="k" style="margin-top:4mm">Issue date</p><p>[DD Month YYYY]</p></div>
+      <div><p class="k">Due date</p><p>[DD Month YYYY]</p><p class="k" style="margin-top:4mm">Reference</p><p>[Project or PO]</p></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:55%">Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>[Item description]<br><span style="color:var(--slate)">[Optional detail]</span></td><td class="num">[1]</td><td class="num">[0.00]</td><td class="num">[0.00]</td></tr>
+        <tr><td>[Item description]</td><td class="num">[1]</td><td class="num">[0.00]</td><td class="num">[0.00]</td></tr>
+        <tr><td>[Item description]</td><td class="num">[1]</td><td class="num">[0.00]</td><td class="num">[0.00]</td></tr>
+      </tbody>
+    </table>
+    <div class="totals">
+      <div><span>Subtotal</span><span class="num">[0.00]</span></div>
+      <div><span>[Tax label and rate]</span><span class="num">[0.00]</span></div>
+      <div class="due"><span>Amount due</span><span class="num">[CUR 0.00]</span></div>
+    </div>
+    <div class="notes">
+      <div><p class="k">Payment details</p><p>[Account name]<br>[Bank and account details]</p></div>
+      <div><p class="k">Notes</p><p>[Payment terms]. Thank you for working with FA.AI Labs.</p></div>
+    </div>
+  </div>
+</body>
+</html>

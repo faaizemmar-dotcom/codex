@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FA.AI Labs letterhead</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @page { size: A4; margin: 0; }
+  body { background: none; }
+  .page { width: 210mm; height: 297mm; background: var(--white); position: relative; padding: 18mm 20mm 0 25mm; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .meta { font: 400 8pt/1.6 var(--font-body); color: var(--slate); text-align: right; }
+  .body { margin-top: 32mm; font: 400 10pt/1.6 var(--font-body); max-width: 150mm; }
+  .body p + p { margin-top: 4mm; }
+  .foot { position: absolute; left: 25mm; right: 20mm; bottom: 14mm; display: flex; justify-content: space-between; font: 400 7.5pt/1.5 var(--font-body); color: var(--slate); padding-top: 4mm; border-top: 0.3mm solid var(--stone); }
+  .ph { color: var(--slate); }
+</style>
+</head>
+<body>
+  <div class="page" data-export="stationery/letterhead">
+    <div class="head">
+      <img src="../../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="FA.AI Labs" style="height:10mm">
+      <p class="meta">[Date]<br>[Reference]</p>
+    </div>
+    <div class="body">
+      <p class="ph">[Recipient name]<br>[Organisation]<br>[Address]</p>
+      <p style="margin-top:12mm">Dear [Name],</p>
+      <p>[Letter text. Body copy is Inter Regular 10 pt on 16 pt leading. Keep paragraphs short and explain clearly what the reader needs to know and what happens next.]</p>
+      <p>Kind regards,</p>
+      <p style="margin-top:14mm">[Full name]<br><span class="ph">[Role], FA.AI Labs</span></p>
+    </div>
+    <div class="foot"><span>FA.AI Labs · [Registered address]</span><span>[email address] · [website]</span></div>
+  </div>
+</body>
+</html>

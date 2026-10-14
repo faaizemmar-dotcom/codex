@@ -1,0 +1,14 @@
+{
+  "name": "fa-ai-labs-brand",
+  "private": true,
+  "type": "module",
+  "description": "Build scripts for the FA.AI Labs brand kit",
+  "scripts": {
+    "logos": "python3 source/build_logos.py",
+    "export": "node source/export.mjs",
+    "size-test": "node source/size_test.mjs logos tests/size-test.png"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

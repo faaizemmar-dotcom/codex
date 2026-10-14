@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FA.AI Labs website header and footer</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  .site { background: var(--ivory); }
+  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 0 64px; height: 84px; border-bottom: 1px solid var(--stone); }
+  header.nav nav { display: flex; gap: 36px; font: 500 15px/1 var(--font-body); }
+  header.nav nav a { color: var(--ink); text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; background: var(--ink); color: var(--ivory); font: 500 15px/1 var(--font-body); text-decoration: none; border-radius: 0 18px 0 0; }
+  .btn .dot { width: 7px; height: 7px; background: var(--chartreuse); }
+  .hero { padding: 96px 64px 104px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: end; }
+  .hero .screen { height: 360px; }
+  footer.foot { background: var(--ink); color: var(--ivory); padding: 72px 64px 40px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  footer h4 { font: 500 12px/1.3 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); margin-bottom: 18px; }
+  footer li { list-style: none; font: 400 15px/2 var(--font-body); }
+  footer .base { display: flex; justify-content: space-between; margin-top: 72px; padding-top: 24px; border-top: 1px solid #2C302D; font: 400 13px/1.4 var(--font-body); color: var(--mist); }
+  /* mobile */
+  .m header.nav { padding: 0 16px; height: 64px; }
+  .m .hero { display: block; padding: 48px 16px 56px; }
+  .m .hero .t-display { font-size: 44px; line-height: 1.08; }
+  .m .hero .screen { height: 220px; margin-top: 32px; }
+  .m footer.foot { padding: 48px 16px 32px; }
+  .m footer .cols { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .m footer .cols > :first-child { grid-column: 1 / -1; }
+  .m footer .base { flex-direction: column; gap: 8px; margin-top: 48px; }
+  .burger { width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 10px; }
+  .burger i { display: block; height: 2px; background: var(--ink); }
+  .burger i:last-child { width: 60%; }
+</style>
+</head>
+<body>
+<div class="board-wrap">
+
+  <div>
+    <p class="board-name">Desktop header + hero (1440)</p>
+    <div class="site" data-export="web/desktop-header" style="width:1440px">
+      <header class="nav">
+        <img src="../../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="FA.AI Labs" style="height:30px">
+        <nav><a href="#">Products</a><a href="#">Services</a><a href="#">Work</a><a href="#">Studio</a></nav>
+        <a class="btn" href="#">Start a project <span class="dot"></span></a>
+      </header>
+      <section class="hero">
+        <div>
+          <p class="t-label" style="color:var(--slate);margin-bottom:28px">Independent technology studio</p>
+          <h1 class="t-display">Apps, websites and AI tools that make everyday work simpler.</h1>
+          <p class="t-body" style="color:var(--slate);margin-top:28px;max-width:520px">We understand the problem first, then build something that fits it. Thoughtfully built. Simply useful.</p>
+        </div>
+        <div class="screen">Real product screen</div>
+      </section>
+    </div>
+  </div>
+
+  <div>
+    <p class="board-name">Desktop footer (1440)</p>
+    <footer class="foot" data-export="web/desktop-footer" style="width:1440px">
+      <div class="cols">
+        <div>
+          <img src="../../logos/concept-2-shoulder/fa-ai-labs-horizontal-reversed.svg" alt="FA.AI Labs" style="height:34px">
+          <p class="t-small" style="color:var(--mist);margin-top:24px;max-width:320px">FA.AI Labs builds apps, websites, and AI tools that make everyday work simpler.</p>
+        </div>
+        <div><h4>Services</h4><ul><li>Apps</li><li>Websites</li><li>AI assistants</li><li>Automation</li></ul></div>
+        <div><h4>Products</h4><ul><li>Profit OS</li></ul></div>
+        <div><h4>Studio</h4><ul><li>About</li><li>Work</li><li>Contact</li></ul></div>
+      </div>
+      <div class="base"><span>&copy; [year] FA.AI Labs</span><span>[Privacy] · [Terms]</span></div>
+    </footer>
+  </div>
+
+  <div class="m">
+    <p class="board-name">Mobile header + hero (390)</p>
+    <div class="site" data-export="web/mobile-header" style="width:390px">
+      <header class="nav">
+        <img src="../../logos/concept-2-shoulder/fa-ai-labs-horizontal-black.svg" alt="FA.AI Labs" style="height:24px">
+        <div class="burger" aria-label="Menu"><i></i><i></i><i></i></div>
+      </header>
+      <section class="hero">
+        <p class="t-label" style="color:var(--slate);margin-bottom:20px">Independent technology studio</p>
+        <h1 class="t-display">Apps, websites and AI tools that make everyday work simpler.</h1>
+        <p class="t-body" style="color:var(--slate);margin-top:20px;font-size:16px">Thoughtfully built. Simply useful.</p>
+        <div class="screen">Real product screen</div>
+      </section>
+    </div>
+  </div>
+
+  <div class="m">
+    <p class="board-name">Mobile footer (390)</p>
+    <footer class="foot" data-export="web/mobile-footer" style="width:390px">
+      <div class="cols">
+        <div><img src="../../logos/concept-2-shoulder/fa-ai-labs-horizontal-reversed.svg" alt="FA.AI Labs" style="height:28px"></div>
+        <div><h4>Services</h4><ul><li>Apps</li><li>Websites</li><li>AI assistants</li><li>Automation</li></ul></div>
+        <div><h4>Studio</h4><ul><li>Profit OS</li><li>About</li><li>Contact</li></ul></div>
+      </div>
+      <div class="base"><span>&copy; [year] FA.AI Labs</span><span>[Privacy] · [Terms]</span></div>
+    </footer>
+  </div>
+
+</div>
+</body>
+</html>
