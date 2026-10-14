@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Codex</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How the scroll was folded into the book: a page-turning history of the codex, from Roman wax tablets to the Codex Gigas, the Dresden Codex and Leonardo's Codex Leicester.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400..700&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500&text=%CE%91%CE%92%CE%93%CE%94%CE%95%CE%96%CE%97%CE%98%CE%99%CE%9A%CE%9B%CE%9C%CE%9D%CE%9F%CE%A0%CE%A1%CE%A3%CE%A4%CE%A5%CE%A6%CE%A7%CE%A9&display=swap" rel="stylesheet">
+<style>
+/* Layout: the page is a folded sheet. Each chapter is one flat field (paper, ink, brass); a short statement sits on the left, its proof on the right. */
+:root {
+  --paper: #e8e8e3;
+  --surface: #dcdcd6;
+  --ink: #181715;
+  --ink-2: #2a2825;
+  --muted: #5e5d57;
+  --muted-on-ink: #aeada5;
+  --brass: #bfb21a;
+  --brass-deep: #8f8512;
+
+  --display: "Imbue", "Bodoni Moda", "Didot", Georgia, serif;
+  --text: "Albert Sans", "Helvetica Neue", system-ui, sans-serif;
+  --greek: "Noto Serif", "GFS Didot", Georgia, serif;
+
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+
+  --margin: clamp(16px, 2.4vw, 36px);
+  --gap-section: clamp(112px, 14vw, 200px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--muted) var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--step-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+::selection { background: var(--brass); color: var(--ink); }
+img, svg { max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* One outer wrapper per band carries the side gutter. */
+.wrap {
+  padding-left: max(var(--margin), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--margin), env(safe-area-inset-right, 0px));
+}
+.band { position: relative; }
+.band[data-ground="ink"] { background: var(--ink); color: var(--paper); }
+.band[data-ground="paper"] { background: var(--paper); color: var(--ink); }
+.band[data-ground="brass"] { background: var(--brass); color: var(--ink); }
+
+.display {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 100;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+
+/* Buttons: square, flat, one fill. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px;
+  font: 500 var(--step-small)/1 var(--text);
+  letter-spacing: 0.01em;
+  background: var(--brass); color: var(--ink);
+  border: 0; border-radius: 0; text-decoration: none; cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.btn:hover { background: var(--paper); }
+.btn:active { transform: scale(0.97); }
+
+/* ---------- Header: takes the ink of the chapter beneath it ---------- */
+.site-head {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+  padding-bottom: 16px;
+  display: flex; align-items: center; gap: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: color 300ms ease, background-color 300ms ease;
+}
+.site-head[data-ground="ink"] { color: var(--paper); background: var(--ink); }
+.site-head[data-ground="brass"] { background: var(--brass); }
+.site-head[data-ground="brass"] .btn { background: var(--ink); color: var(--paper); }
+.site-head[data-ground="brass"] .btn:hover { background: var(--paper); color: var(--ink); }
+.wordmark {
+  font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 600;
+  font-size: 28px; line-height: 1; text-transform: uppercase; text-decoration: none; letter-spacing: 0.01em;
+}
+.site-nav { display: flex; gap: 22px; margin-left: auto; font-size: var(--step-small); }
+.site-nav a { text-decoration: none; padding: 10px 0; position: relative; }
+.site-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform 220ms var(--ease-out);
+}
+.site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.site-head .btn { transition: transform 140ms var(--ease-out), background-color 300ms ease, color 300ms ease; }
+@media (max-width: 760px) {
+  .site-nav { display: none; }
+  .site-head .btn { margin-left: auto; }
+}
+
+/* ---------- Hero: a sheet folded at half height ---------- */
+.hero {
+  --h: clamp(72px, 15.5vw, 252px);
+  --cut: 1.2em;              /* from the top of the headline to the seam */
+  position: relative;
+  height: clamp(560px, 94svh, 980px);
+  background: var(--paper);
+}
+.hero__field { position: absolute; left: 0; right: 0; overflow: hidden; }
+.hero__field--top { top: 0; height: 52%; background: var(--paper); color: var(--ink); }
+.hero__field--bottom { top: 52%; bottom: 0; background: var(--ink); color: var(--paper); }
+.hero__title {
+  position: absolute; left: 50%; width: max-content;
+  font-size: var(--h);
+  line-height: 0.86;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.hero__field--top .hero__title { top: calc(100% - var(--cut)); }
+.hero__field--bottom .hero__title { top: calc(-1 * var(--cut)); }
+.hero__line { display: block; animation: lift 1100ms var(--ease-out) both; }
+.hero__line + .hero__line { animation-delay: 110ms; }
+@keyframes lift { from { opacity: 0; transform: translateY(0.28em); } }
+
+/* The scroll that stands in for the word "scroll" */
+.slot {
+  display: inline-block; position: relative;
+  width: 2.5em; height: 0.66em;
+  margin-left: 0.12em;
+  vertical-align: baseline;
+  background: var(--ink);
+  overflow: hidden;
+}
+.slot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.slot .strip { animation: unroll 14s linear infinite; }
+@keyframes unroll { to { transform: translateX(-200px); } }
+
+.hero__lede {
+  position: absolute; left: 0; right: 0; bottom: clamp(40px, 7svh, 64px);
+  text-align: center; font-size: var(--step-lead); line-height: 1.4;
+  color: var(--paper);
+}
+.hero__lede p { max-width: 34ch; margin: 0 auto; }
+.hero__fold-note {
+  position: absolute; right: max(var(--margin), env(safe-area-inset-right, 0px)); top: calc(52% - 30px);
+  font-size: var(--step-small); color: var(--muted);
+}
+@media (max-width: 760px) {
+  .hero { --h: clamp(64px, 21vw, 120px); height: clamp(560px, 88svh, 760px); }
+  .hero__field--top { height: 48%; }
+  .hero__field--bottom { top: 48%; }
+  .hero__fold-note { display: none; }
+  .hero__lede { font-size: 1rem; }
+  .hero__lede p { max-width: 28ch; }
+}
+
+/* ---------- Intro: statement left, drawings right ---------- */
+.intro { padding-block: clamp(96px, 12vw, 180px) var(--gap-section); }
+.intro__grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+}
+.intro__statement {
+  grid-column: 1 / span 5; align-self: start;
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 28vh);
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); line-height: 1.22; letter-spacing: -0.01em;
+  max-width: 24ch;
+}
+.intro__figs { grid-column: 7 / span 6; display: grid; gap: clamp(80px, 12vw, 160px); }
+.intro__fig { margin: 0; display: grid; gap: 18px; }
+.intro__fig:nth-child(1) { width: 86%; }
+.intro__fig:nth-child(2) { width: 62%; justify-self: end; }
+.intro__fig:nth-child(3) { width: 74%; margin-left: 8%; }
+.intro__fig svg { display: block; width: 100%; height: auto; }
+.intro__fig figcaption { color: var(--muted-on-ink); font-size: 16px; max-width: 46ch; line-height: 1.5; }
+.intro__fig figcaption b { color: var(--paper); font-weight: 500; }
+@media (max-width: 760px) {
+  .intro__grid { display: block; }
+  .intro__statement { position: static; margin-bottom: 72px; font-size: 1.5rem; }
+  .intro__fig:nth-child(n) { width: auto; margin-left: 0; }
+  .intro__fig:nth-child(2) { width: 80%; }
+}
+
+/* ---------- The fold: object in front of type ---------- */
+.fold { padding-block: var(--gap-section); overflow: hidden; }
+.fold__stack { position: relative; }
+.fold__words { display: grid; justify-items: start; }
+.fold__word {
+  font: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer;
+  font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 500;
+  text-transform: uppercase; letter-spacing: -0.01em;
+  font-size: clamp(76px, 14.5vw, 232px); line-height: 0.88;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 240ms ease, transform 160ms var(--ease-out);
+}
+.fold__word:hover { color: var(--ink-2); }
+.fold__word:active { transform: scale(0.99); }
+.fold__word[aria-pressed="true"] { color: var(--ink); }
+.fold__word:focus-visible { outline-offset: -2px; }
+.fold__object {
+  position: absolute; right: -1vw; top: -4%;
+  width: clamp(300px, 46vw, 720px);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+.fold__object svg { display: block; width: 100%; height: auto; }
+.fold__facts {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.fold__facts-inner { grid-column: 7 / span 6; display: grid; gap: 20px; max-width: 60ch; }
+.fold__facts h2 { font-size: var(--step-head); line-height: 1.02; letter-spacing: -0.02em; font-weight: 500; }
+.fold__readout { font-size: var(--step-lead); line-height: 1.35; }
+.fold__readout strong { font-weight: 500; }
+.fold__hint { color: var(--muted); font-size: var(--step-small); }
+@media (max-width: 760px) {
+  .fold__word { font-size: 21vw; }
+  .fold__object { position: relative; right: auto; top: auto; width: 92%; margin: -14vw 0 0 auto; transform: rotate(-3deg); }
+  .fold__facts { display: block; margin-top: 40px; }
+}
+
+/* ---------- The book ---------- */
+.library { padding-block: var(--gap-section); }
+.library__head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.library__head h2 { grid-column: 1 / span 7; font-size: var(--step-head); line-height: 1.02; letter-spacing: -0.02em; font-weight: 500; }
+.library__head p { grid-column: 9 / span 4; color: var(--muted-on-ink); font-size: var(--step-body); }
+@media (max-width: 760px) {
+  .library__head { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .library__head h2, .library__head p { grid-column: 1; }
+}
+
+.book-stage { display: grid; justify-items: center; gap: 28px; }
+.book {
+  position: relative;
+  width: min(1120px, 100%, (100svh - 240px) * 1.5);
+  min-width: min(100%, 560px);
+  aspect-ratio: 1.5 / 1;
+  perspective: 2600px;
+  outline: none;
+}
+.book:focus-visible { outline: 3px solid var(--brass); outline-offset: 10px; }
+.book__base, .leaf { position: absolute; top: 0; height: 100%; width: 50%; }
+.book__base { background: var(--paper); color: var(--ink); container-type: inline-size; overflow: hidden; }
+.book__base--left { left: 0; }
+.book__base--right { left: 50%; }
+.book__edge {
+  position: absolute; top: 1.2%; bottom: 1.2%; width: 1.2%;
+  background: var(--surface);
+}
+.book__edge--left { left: -1.2%; }
+.book__edge--right { right: -1.2%; }
+.leaf {
+  left: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1150ms var(--ease-in-out);
+  cursor: pointer;
+}
+.leaf.is-turned { transform: rotateY(-180deg); }
+.face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--paper); color: var(--ink);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.face--back { transform: rotateY(180deg); }
+/* The gutter: a tone step toward the spine */
+.face--front::before, .book__base--right::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5%; background: var(--surface); opacity: 0.7;
+}
+.face--back::before, .book__base--left::before {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 5%; background: var(--surface); opacity: 0.7;
+}
+/* The turning leaf darkens slightly mid-flight */
+.face::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+.leaf.is-moving .face::after { animation: dim 1150ms var(--ease-in-out); }
+@keyframes dim { 50% { opacity: 0.22; } }
+
+.page { position: absolute; inset: 0; padding: 9% 10% 8% 11%; display: flex; flex-direction: column; }
+.face--back .page, .book__base--left .page { padding: 9% 11% 8% 10%; }
+.page__art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.page__art svg { width: 100%; height: 100%; display: block; }
+.page__folio { font-size: max(13px, 2.6cqw); color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.page__name {
+  font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 500;
+  text-transform: uppercase; font-size: 17cqw; line-height: 0.86; letter-spacing: -0.01em;
+  margin-top: auto;
+}
+.page__when { font-size: max(13px, 4.2cqw); line-height: 1.3; margin-top: 4cqw; }
+.page__facts { font-size: max(13px, 3.4cqw); line-height: 1.5; margin-top: 5cqw; display: grid; gap: 2.4cqw; }
+.page__big { font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 500; font-size: 13cqw; line-height: 0.9; }
+.page__big small { display: block; font-family: var(--text); font-size: max(12px, 3.2cqw); line-height: 1.3; margin-top: 1.5cqw; }
+.page__centre { margin: auto 0; display: grid; gap: 4cqw; }
+.page__centre .page__name { margin-top: 0; }
+@container (max-width: 330px) {
+  .page__facts, .page__folio, .page__big small { display: none; }
+  .page__when { font-size: 13px; }
+}
+
+.book-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.book-controls .btn { min-width: 132px; white-space: nowrap; }
+.book-controls .btn[disabled] { background: var(--ink-2); color: var(--muted-on-ink); cursor: default; }
+.book-controls .btn[disabled]:active { transform: none; }
+.book-index { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; font-size: var(--step-small); }
+.book-index button {
+  font: inherit; color: var(--muted-on-ink); background: none; border: 0; padding: 10px 2px; cursor: pointer;
+  transition: color 200ms ease;
+}
+.book-index button:hover { color: var(--paper); }
+.book-index button[aria-current="true"] { color: var(--brass); }
+.book-caption {
+  width: min(1120px, 100%);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  margin-top: 12px; min-height: 9em;
+}
+.book-caption p { grid-column: 4 / span 6; font-size: var(--step-body); color: var(--paper); }
+.book-caption p.is-swapping { animation: swap 420ms var(--ease-out); }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 760px) {
+  .book-caption { display: block; min-height: 12em; }
+  .book-controls .btn { min-width: 0; flex: 1; }
+}
+
+/* ---------- List: statement, table pushed right ---------- */
+.ledger { padding-block: var(--gap-section); }
+.ledger h2 {
+  font-size: clamp(2.5rem, 1.4rem + 3.4vw, 4.25rem); line-height: 0.98; letter-spacing: -0.02em; font-weight: 500;
+  text-indent: 3vw; max-width: 18ch;
+}
+.ledger__body {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  margin-top: 96px;
+}
+.ledger__name { grid-column: 7; font-size: 14px; color: var(--muted); padding-top: 3px; }
+.ledger table { grid-column: 8 / span 5; border-collapse: collapse; width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+.ledger td { padding: 13px 0; vertical-align: baseline; }
+.ledger td:first-child { color: var(--muted); width: 28%; padding-right: 12px; }
+.ledger td:nth-child(2) { font-weight: 500; padding-right: 12px; }
+.ledger td:last-child { text-align: right; }
+.ledger tr.group td { padding-top: 44px; }
+.ledger__note { grid-column: 1 / span 4; grid-row: 1; align-self: end; color: var(--muted); font-size: 16px; max-width: 34ch; }
+@media (max-width: 860px) {
+  .ledger h2 { text-indent: 0; }
+  .ledger__body { display: block; margin-top: 48px; }
+  .ledger__name { display: none; }
+  .ledger tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 10px 0; }
+  .ledger tr.group { padding-top: 36px; }
+  .ledger td { padding: 0; }
+  .ledger tr.group td { padding-top: 0; }
+  .ledger td:first-child { grid-column: 2; grid-row: 1; width: auto; text-align: right; padding: 0; }
+  .ledger td:nth-child(2) { grid-column: 1; grid-row: 1; }
+  .ledger td:last-child { grid-column: 1 / -1; text-align: left; color: var(--muted); }
+  .ledger__note { margin-top: 48px; }
+}
+
+/* ---------- Gallery: prints dropped on the headline ---------- */
+.gigas { position: relative; min-height: clamp(640px, 100svh, 1000px); overflow: hidden; display: grid; place-items: center; padding-block: 80px; }
+.gigas h2 {
+  font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 600;
+  text-transform: uppercase; text-align: center;
+  font-size: clamp(110px, 17vw, 280px); line-height: 0.84; letter-spacing: -0.01em;
+}
+.gigas h2 span { display: block; }
+.prints { position: absolute; inset: 0; pointer-events: none; }
+.print {
+  position: absolute; margin: 0; pointer-events: auto;
+  background: var(--paper); padding: 10px 10px 14px;
+  width: clamp(180px, 19vw, 300px);
+  transition: transform 220ms var(--ease-out);
+  cursor: default;
+}
+.print svg { display: block; width: 100%; height: auto; background: var(--paper); }
+.print figcaption { font-size: 13px; line-height: 1.35; color: var(--ink); margin-top: 10px; }
+.print--a { left: 50%; top: 50%; transform: translate(-150%, -34%) rotate(-8deg); z-index: 1; }
+.print--b { left: 50%; top: 50%; transform: translate(62%, -30%) rotate(6deg); z-index: 2; }
+.print:hover, .print:focus-visible { z-index: 3; outline-offset: 2px; }
+.print--a:hover, .print--a:focus-visible { transform: translate(-150%, -34%) rotate(0deg); }
+.print--b:hover, .print--b:focus-visible { transform: translate(62%, -30%) rotate(0deg); }
+.gigas__note {
+  position: absolute; left: max(var(--margin), env(safe-area-inset-left, 0px)); bottom: 28px;
+  max-width: 44ch; font-size: 16px; line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .gigas { min-height: 0; padding-block: 110px 40px; display: block; }
+  .prints { position: relative; inset: auto; height: 78vw; margin-top: 16px; }
+  .gigas__note { position: static; margin-top: 12px; }
+  .gigas h2 { font-size: 26vw; }
+  .print { width: 40vw; padding: 6px 6px 8px; }
+  .print figcaption { display: none; }
+  .print--a { transform: translate(-102%, -50%) rotate(-6deg); }
+  .print--b { transform: translate(2%, -42%) rotate(5deg); }
+  .print--a:hover, .print--a:focus-visible { transform: translate(-102%, -50%) rotate(0deg); }
+  .print--b:hover, .print--b:focus-visible { transform: translate(2%, -42%) rotate(0deg); }
+  .gigas__note { right: max(var(--margin), env(safe-area-inset-right, 0px)); font-size: 15px; }
+}
+
+/* ---------- Stats: aligned on the decimal ---------- */
+.measures { padding-block: var(--gap-section); }
+.measures__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.measures h2 {
+  grid-column: 1 / span 5; align-self: center;
+  font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500;
+}
+.measures h2 span { display: block; color: var(--muted); }
+.figures {
+  grid-column: 7 / span 6;
+  display: grid; grid-template-columns: max-content max-content minmax(0, 1fr);
+  row-gap: 20px; margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.figure { display: contents; }
+.figure__whole, .figure__dec {
+  font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 500;
+  font-size: clamp(64px, 7vw, 112px); line-height: 1;
+}
+.figure__whole { justify-self: end; }
+.figure__dec { justify-self: start; min-width: 0.2em; }
+.figure__cap { align-self: end; padding: 0 0 0.6em 20px; font-size: 16px; line-height: 1.35; max-width: 30ch; margin: 0; }
+@media (max-width: 760px) {
+  .measures__grid { display: block; }
+  .measures h2 { font-size: 1.75rem; margin-bottom: 40px; }
+  .figures { grid-template-columns: 52% minmax(0, 1fr); row-gap: 6px; }
+  .figure__whole, .figure__dec { font-size: 15vw; }
+  .figure__cap { grid-column: 1 / -1; padding: 0 0 22px; font-size: 15px; }
+}
+
+/* ---------- Footer: the name returns ---------- */
+.foot { min-height: clamp(560px, 90svh, 900px); display: flex; flex-direction: column; padding-block: 40px 28px; }
+.foot__top { display: flex; justify-content: space-between; gap: 32px; font-size: 15px; color: var(--muted-on-ink); }
+.foot__notes { display: grid; gap: 6px; max-width: 58ch; }
+.foot__notes b { color: var(--paper); font-weight: 500; }
+.foot__top a { color: var(--paper); white-space: nowrap; }
+.foot__name {
+  margin-top: auto;
+  font-family: var(--display); font-variation-settings: "opsz" 100; font-weight: 600;
+  text-transform: uppercase; line-height: 0.8; letter-spacing: -0.01em;
+  font-size: clamp(120px, 38vw, 620px);
+  margin-left: -0.03em;
+  color: var(--paper); text-decoration: none; display: block;
+  transition: color 240ms ease;
+}
+.foot__name:hover { color: var(--brass); }
+.foot__meta { display: flex; justify-content: space-between; gap: 24px; font-size: 14px; color: var(--muted-on-ink); margin-top: 28px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .foot__top { flex-direction: column; }
+  .foot__meta { flex-direction: column; gap: 6px; font-size: 13px; }
+}
+
+/* ---------- Entrances: scroll-linked, visible without support ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 55%; }
+    .rise-2 { animation-range: entry 15% entry 65%; }
+    .rise-3 { animation-range: entry 25% entry 75%; }
+    .settle { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .ledger tbody tr { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .print--a { animation: drop-a linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .print--b { animation: drop-b linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes settle { from { opacity: 0; transform: scale(0.96); } }
+@keyframes drop-a { from { opacity: 0; translate: 0 -60px; rotate: -6deg; } }
+@keyframes drop-b { from { opacity: 0; translate: 0 -90px; rotate: 6deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .slot .strip { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head wrap" id="site-head" data-ground="paper">
+  <a class="wordmark" href="#top" aria-label="The Codex, back to top">Codex</a>
+  <nav class="site-nav" aria-label="Chapters">
+    <a href="#before">Before</a>
+    <a href="#fold">The fold</a>
+    <a href="#where">Where they are</a>
+    <a href="#measures">Measures</a>
+  </nav>
+  <a class="btn" href="#library">Open the book</a>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero" data-ground="paper" aria-labelledby="hero-title">
+  <h1 class="sr-only" id="hero-title">The scroll, folded.</h1>
+  <div class="hero__field hero__field--top" aria-hidden="true">
+    <div class="hero__title display">
+      <span class="hero__line">The<span class="slot"><svg viewBox="0 0 132 35" preserveAspectRatio="xMidYMid slice"><use href="#scroll-strip"/></svg></span></span>
+      <span class="hero__line">Folded.</span>
+    </div>
+  </div>
+  <div class="hero__field hero__field--bottom" data-ground="ink" aria-hidden="true">
+    <div class="hero__title display">
+      <span class="hero__line">The<span class="slot"><svg viewBox="0 0 132 35" preserveAspectRatio="xMidYMid slice"><use href="#scroll-strip"/></svg></span></span>
+      <span class="hero__line">Folded.</span>
+    </div>
+  </div>
+  <div class="hero__lede wrap">
+    <p>Someone cut the roll into sheets, folded them and sewed one edge. Every book you own still has that shape: the codex.</p>
+  </div>
+</section>
+
+<!-- Before the book -->
+<section class="band intro wrap" id="before" data-ground="ink" aria-label="Before the book">
+  <div class="intro__grid">
+    <p class="intro__statement rise">For a thousand years, reading meant unrolling. Then the sheets were stacked, folded and sewn along one edge.</p>
+    <div class="intro__figs">
+      <figure class="intro__fig rise">
+        <svg viewBox="0 0 520 220" role="img" aria-labelledby="fig-roll">
+          <title id="fig-roll">Drawing of a papyrus roll, open between two wound ends, showing columns of text</title>
+          <rect x="70" y="40" width="380" height="140" fill="#d6d1bd"/>
+          <g fill="#3a3832">
+            <g id="col">
+              <rect x="0" y="0" width="56" height="5"/><rect x="0" y="12" width="52" height="5"/><rect x="0" y="24" width="56" height="5"/><rect x="0" y="36" width="48" height="5"/><rect x="0" y="48" width="56" height="5"/><rect x="0" y="60" width="54" height="5"/><rect x="0" y="72" width="56" height="5"/><rect x="0" y="84" width="40" height="5"/>
+            </g>
+            <use href="#col" x="96" y="62"/><use href="#col" x="176" y="62"/><use href="#col" x="256" y="62"/><use href="#col" x="336" y="62"/>
+          </g>
+          <rect x="40" y="26" width="44" height="168" rx="22" fill="#c9c3ab"/>
+          <rect x="54" y="26" width="16" height="168" fill="#b7b098"/>
+          <rect x="436" y="26" width="44" height="168" rx="22" fill="#c9c3ab"/>
+          <rect x="450" y="26" width="16" height="168" fill="#b7b098"/>
+          <rect x="58" y="10" width="8" height="200" fill="#bfb21a"/>
+          <rect x="454" y="10" width="8" height="200" fill="#bfb21a"/>
+        </svg>
+        <figcaption><b>The roll.</b> Sheets of papyrus glued end to end, often several metres long. You read one column, wound it away with one hand and unwound the next with the other. Finding a passage meant winding through everything before it.</figcaption>
+      </figure>
+      <figure class="intro__fig rise">
+        <svg viewBox="0 0 360 300" role="img" aria-labelledby="fig-tab">
+          <title id="fig-tab">Drawing of three Roman wax tablets tied together along one edge with cord</title>
+          <g>
+            <rect x="60" y="20" width="240" height="250" fill="#8a6f4a"/>
+            <rect x="78" y="38" width="204" height="214" fill="#2a2825"/>
+            <g fill="#aeada5"><rect x="96" y="66" width="150" height="4"/><rect x="96" y="86" width="168" height="4"/><rect x="96" y="106" width="120" height="4"/><rect x="96" y="126" width="160" height="4"/><rect x="96" y="146" width="96" height="4"/></g>
+          </g>
+                    <g fill="#bfb21a">
+            <rect x="52" y="70" width="22" height="6"/><rect x="52" y="140" width="22" height="6"/><rect x="52" y="210" width="22" height="6"/>
+          </g>
+          <rect x="32" y="20" width="20" height="250" fill="#6e583a"/>
+          <rect x="22" y="20" width="10" height="250" fill="#5d4a31"/>
+        </svg>
+        <figcaption><b>The block.</b> Romans wrote notes on wooden boards spread with wax and tied them together along one edge. A block of wood was a <i>caudex</i>. Around AD 85 the poet Martial was already praising pocket editions of Homer and Virgil on parchment, made the same way.</figcaption>
+      </figure>
+      <figure class="intro__fig rise">
+        <svg viewBox="0 0 460 280" role="img" aria-labelledby="fig-quire">
+          <title id="fig-quire">Drawing of four parchment sheets folded and nested into one quire, sewn through the fold with thread</title>
+          <g fill="none" stroke-linejoin="round">
+            <path d="M230 250 L40 196 L40 40 L230 94 Z" fill="#d6d1bd"/>
+            <path d="M230 250 L420 196 L420 40 L230 94 Z" fill="#e8e8e3"/>
+            <path d="M230 250 L56 200 L56 52 L230 102 Z" fill="#cfc9b3"/>
+            <path d="M230 250 L404 200 L404 52 L230 102 Z" fill="#dcdcd6"/>
+            <path d="M230 250 L72 204 L72 64 L230 110 Z" fill="#c7c1aa"/>
+            <path d="M230 250 L388 204 L388 64 L230 110 Z" fill="#d2d2cb"/>
+            <path d="M230 250 L88 208 L88 76 L230 118 Z" fill="#bfb9a1"/>
+            <path d="M230 250 L372 208 L372 76 L230 118 Z" fill="#c8c8c1"/>
+          </g>
+          <g fill="#bfb21a"><rect x="227" y="132" width="6" height="22"/><rect x="227" y="176" width="6" height="22"/><rect x="227" y="218" width="6" height="22"/></g>
+        </svg>
+        <figcaption><b>The quire.</b> Fold a few sheets of parchment in half, nest them, and sew through the fold. Now any page is a flick away, both sides of the skin can carry text, and a whole gospel fits in one hand.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- The fold -->
+<section class="band fold wrap" id="fold" data-ground="paper" aria-labelledby="fold-title">
+  <div class="fold__stack">
+    <div class="fold__words" role="group" aria-label="Choose a fold">
+      <button class="fold__word" type="button" data-fold="folio" aria-pressed="false">Folio</button>
+      <button class="fold__word" type="button" data-fold="quarto" aria-pressed="true">Quarto</button>
+      <button class="fold__word" type="button" data-fold="octavo" aria-pressed="false">Octavo</button>
+    </div>
+    <div class="fold__object settle" aria-hidden="true">
+      <svg viewBox="0 0 480 360" id="fold-svg">
+        <rect x="40" y="40" width="400" height="280" fill="#d4d4cd"/>
+        <g id="fold-lines" fill="#e8e8e3"></g>
+        <g id="fold-edges" fill="#c9c9c2"></g>
+        <rect id="fold-block" x="40" y="40" width="400" height="280" fill="#181715"/>
+        <text id="fold-label" x="56" y="70" fill="#e8e8e3" font-family="Albert Sans, sans-serif" font-size="16" font-weight="500"></text>
+      </svg>
+    </div>
+  </div>
+  <div class="fold__facts">
+    <div class="fold__facts-inner">
+      <h2 id="fold-title" class="rise">Fold one sheet, get a book</h2>
+      <p class="fold__readout rise rise-2" id="fold-readout" aria-live="polite"><strong>Quarto:</strong> folded twice, 4 leaves, 8 pages.</p>
+      <p class="rise rise-3">Folding is still how book sizes are named. A quire of four sheets folded once gives eight leaves and sixteen pages. Medieval scribes laid the skins so that hair side faced hair side and flesh faced flesh, so each opening matched in colour. Book historians call it Gregory's rule.</p>
+      <p class="fold__hint">Pick a word on the left to fold the sheet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- The book -->
+<section class="band library wrap" id="library" data-ground="ink" aria-labelledby="library-title">
+  <div class="library__head">
+    <h2 id="library-title" class="rise">Four codices, four worlds</h2>
+    <p class="rise rise-2">Turn the leaves. Click the right page to go forward, the left page to go back, or use the arrow keys.</p>
+  </div>
+
+  <div class="book-stage">
+    <div class="book settle" id="book" tabindex="0" role="region" aria-roledescription="book" aria-label="A book of four codices. Use the left and right arrow keys to turn the leaves.">
+      <div class="book__edge book__edge--left" aria-hidden="true"></div>
+      <div class="book__edge book__edge--right" aria-hidden="true"></div>
+
+      <!-- Inside front cover -->
+      <div class="book__base book__base--left" aria-hidden="true">
+        <div class="page">
+          <div class="page__centre">
+            <p class="page__when">This book has five leaves. Each opening shows one codex: a drawing on the left, its story on the right.</p>
+          </div>
+          <div class="page__folio"><span>Inside cover</span><span></span></div>
+        </div>
+      </div>
+
+      <!-- Inside back cover -->
+      <div class="book__base book__base--right" aria-hidden="true">
+        <div class="page">
+          <div class="page__centre">
+            <p class="page__big">Finito libro<small>"The book is finished": the opening of a colophon many medieval scribes copied at the end of their work.</small></p>
+          </div>
+          <div class="page__folio"><span></span><span>Back cover</span></div>
+        </div>
+      </div>
+
+      <!-- Leaf 1 -->
+      <div class="leaf" data-leaf="0">
+        <div class="face face--front">
+          <div class="page">
+            <div class="page__centre">
+              <p class="page__name">Four codices</p>
+              <p class="page__when">Greek, Latin, Maya, Italian. Parchment, bark paper and linen rag. All of them books with pages you turn.</p>
+            </div>
+            <div class="page__folio"><span></span><span>Title</span></div>
+          </div>
+        </div>
+        <div class="face face--back">
+          <div class="page">
+            <div class="page__art">
+              <svg viewBox="0 0 300 380" role="img" aria-label="Drawing of a page laid out like Codex Sinaiticus: four narrow columns of Greek capitals without spaces">
+                <g id="sinai-cols" font-family="Noto Serif, GFS Didot, serif" font-size="10.4" font-weight="500" fill="#181715"></g>
+              </svg>
+            </div>
+            <div class="page__folio"><span>John 1:1–10, drawn in the Sinaiticus layout</span><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaf 2 -->
+      <div class="leaf" data-leaf="1">
+        <div class="face face--front">
+          <div class="page">
+            <p class="page__name">Codex Sinaiticus</p>
+            <p class="page__when">Greek, mid 300s. Parchment.</p>
+            <div class="page__facts">
+              <p>The oldest complete New Testament. Four columns to a page, written in capitals with no spaces between words.</p>
+              <p>About 400 leaves survive, split between London, Leipzig, Sinai and St Petersburg.</p>
+            </div>
+            <div class="page__folio"><span></span><span>i</span></div>
+          </div>
+        </div>
+        <div class="face face--back">
+          <div class="page">
+            <div class="page__art">
+              <svg viewBox="0 0 300 380" role="img" aria-label="To-scale drawing: Codex Gigas at 92 by 50 centimetres beside a paperback at 18 by 11 centimetres">
+                <rect x="40" y="20" width="160" height="294" fill="#181715"/>
+                <rect x="52" y="32" width="136" height="270" fill="#2a2825"/>
+                <rect x="40" y="20" width="10" height="294" fill="#bfb21a"/>
+                <rect x="216" y="256" width="35" height="58" fill="#8f8512"/>
+                <g fill="#5e5d57">
+                  <rect x="20" y="20" width="2" height="294"/>
+                  <rect x="14" y="20" width="14" height="2"/><rect x="14" y="83.9" width="10" height="2"/><rect x="14" y="147.8" width="14" height="2"/><rect x="14" y="211.7" width="10" height="2"/><rect x="14" y="275.6" width="14" height="2"/><rect x="14" y="312" width="14" height="2"/>
+                </g>
+                <g font-family="Albert Sans, sans-serif" font-size="12" fill="#181715">
+                  <text x="40" y="340">Gigas, 92 × 50 cm</text>
+                  <text x="208" y="246">Paperback</text>
+                </g>
+              </svg>
+            </div>
+            <div class="page__folio"><span>Drawn to scale, 1 cm = 3.2 units</span><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaf 3 -->
+      <div class="leaf" data-leaf="2">
+        <div class="face face--front">
+          <div class="page">
+            <p class="page__name">Codex Gigas</p>
+            <p class="page__when">Bohemia, early 1200s. Vellum.</p>
+            <div class="page__facts">
+              <p>The largest medieval manuscript that survives: 92 cm tall, about 75 kg, 310 leaves. One scribe wrote all of it.</p>
+              <p>Swedish soldiers carried it out of Prague in 1648. It has been in Stockholm ever since.</p>
+            </div>
+            <div class="page__folio"><span></span><span>ii</span></div>
+          </div>
+        </div>
+        <div class="face face--back">
+          <div class="page">
+            <div class="page__art">
+              <svg viewBox="0 0 300 380" role="img" aria-label="Drawing of a Maya screenfold book opened like an accordion, and the number 584 in Maya bar-and-dot numerals">
+                <g>
+                  <polygon points="20,40 60,28 60,168 20,180" fill="#dcdcd6"/>
+                  <polygon points="60,28 100,40 100,180 60,168" fill="#c9c9c2"/>
+                  <polygon points="100,40 140,28 140,168 100,180" fill="#dcdcd6"/>
+                  <polygon points="140,28 180,40 180,180 140,168" fill="#c9c9c2"/>
+                  <polygon points="180,40 220,28 220,168 180,180" fill="#dcdcd6"/>
+                  <polygon points="220,28 260,40 260,180 220,168" fill="#c9c9c2"/>
+                  <polygon points="260,40 280,34 280,174 260,180" fill="#dcdcd6"/>
+                </g>
+                <g fill="#8f8512">
+                  <polygon points="24,78 56,68.5 56,72 24,81.5"/><polygon points="64,68.5 96,78 96,81.5 64,72"/><polygon points="104,78 136,68.5 136,72 104,81.5"/><polygon points="144,68.5 176,78 176,81.5 144,72"/><polygon points="184,78 216,68.5 216,72 184,81.5"/><polygon points="224,68.5 256,78 256,81.5 224,72"/>
+                  <polygon points="24,126 56,116.5 56,120 24,129.5"/><polygon points="64,116.5 96,126 96,129.5 64,120"/><polygon points="104,126 136,116.5 136,120 104,129.5"/><polygon points="144,116.5 176,126 176,129.5 144,120"/><polygon points="184,126 216,116.5 216,120 184,129.5"/><polygon points="224,116.5 256,126 256,129.5 224,120"/>
+                </g>
+                <!-- 584 = 1 × 360 + 11 × 20 + 4 -->
+                <g fill="#181715">
+                  <circle cx="150" cy="222" r="7"/>
+                  <circle cx="150" cy="258" r="7"/>
+                  <rect x="112" y="270" width="76" height="11"/>
+                  <rect x="112" y="287" width="76" height="11"/>
+                  <circle cx="117" cy="330" r="7"/><circle cx="139" cy="330" r="7"/><circle cx="161" cy="330" r="7"/><circle cx="183" cy="330" r="7"/>
+                </g>
+                <g font-family="Albert Sans, sans-serif" font-size="11" fill="#5e5d57">
+                  <text x="204" y="226">1 × 360</text>
+                  <text x="204" y="286">11 × 20</text>
+                  <text x="204" y="334">4 × 1</text>
+                </g>
+              </svg>
+            </div>
+            <div class="page__folio"><span>584, written the Maya way</span><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaf 4 -->
+      <div class="leaf" data-leaf="3">
+        <div class="face face--front">
+          <div class="page">
+            <p class="page__name">Dresden Codex</p>
+            <p class="page__when">Maya, 1000s to 1100s. Fig-bark paper coated with lime.</p>
+            <div class="page__facts">
+              <p>One of four Maya books known to survive. Folded like a screen, it opens to 3.56 metres.</p>
+              <p>Its tables track Venus through a cycle of 584 days and warn of coming eclipses.</p>
+            </div>
+            <div class="page__folio"><span></span><span>iii</span></div>
+          </div>
+        </div>
+        <div class="face face--back">
+          <div class="page">
+            <div class="page__art">
+              <svg viewBox="0 0 300 380" role="img" aria-label="Diagram of earthshine: sunlight reflects off the Earth onto the dark part of the Moon, with a line of Leonardo's mirror writing">
+                <circle cx="40" cy="110" r="26" fill="#bfb21a"/>
+                <g fill="#bfb21a" opacity="0.55">
+                  <polygon points="66,104 200,150 200,156 66,116"/>
+                  <polygon points="200,150 248,68 252,72 204,156"/>
+                </g>
+                <circle cx="206" cy="168" r="30" fill="#5e5d57"/>
+                <path d="M206 138 a30 30 0 0 0 0 60 a22 30 0 0 1 0 -60z" fill="#dcdcd6"/>
+                <circle cx="252" cy="58" r="18" fill="#c9c9c2"/>
+                <path d="M252 40 a18 18 0 0 0 0 36 a12 18 0 0 0 0 -36z" fill="#e8e8e3"/>
+                <path d="M252 40 a18 18 0 0 1 0 36 a12 18 0 0 1 0 -36z" fill="#181715"/>
+                <g font-family="Albert Sans, sans-serif" font-size="11" fill="#5e5d57">
+                  <text x="20" y="160">Sun</text><text x="186" y="216">Earth</text><text x="226" y="96">Moon</text>
+                </g>
+                <g transform="translate(280 0) scale(-1 1)" font-family="Imbue, Georgia, serif" font-size="22" fill="#181715">
+                  <text x="20" y="282">Del moto</text>
+                  <text x="20" y="310">delle acque</text>
+                </g>
+              </svg>
+            </div>
+            <div class="page__folio"><span>Earthshine, and Leonardo's backwards hand</span><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaf 5 -->
+      <div class="leaf" data-leaf="4">
+        <div class="face face--front">
+          <div class="page">
+            <p class="page__name">Codex Leicester</p>
+            <p class="page__when">Leonardo da Vinci, about 1506 to 1510. Paper.</p>
+            <div class="page__facts">
+              <p>72 pages on water, fossils and why the dark part of a crescent moon still glows: sunlight bounced off the Earth.</p>
+              <p>Written right to left in mirror script. Sold in 1994 for $30.8 million.</p>
+            </div>
+            <div class="page__folio"><span></span><span>iv</span></div>
+          </div>
+        </div>
+        <div class="face face--back">
+          <div class="page">
+            <div class="page__centre">
+              <p class="page__big">Explicit<small>Scribes ended a book with <i>explicit</i>, "it is unrolled". The codex kept the scroll's last word.</small></p>
+            </div>
+            <div class="page__folio"><span>Colophon</span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-controls">
+      <button class="btn" type="button" id="prev">Previous leaf</button>
+      <button class="btn" type="button" id="next">Next leaf</button>
+    </div>
+    <div class="book-index" id="book-index" role="group" aria-label="Go to an opening"></div>
+    <div class="book-caption"><p id="book-caption" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<!-- Where they are -->
+<section class="band ledger wrap" id="where" data-ground="paper" aria-labelledby="where-title">
+  <h2 id="where-title" class="rise">Twelve codices and where they sit today</h2>
+  <div class="ledger__body">
+    <p class="ledger__name">Holdings</p>
+    <table>
+      <caption class="sr-only">Twelve codices, when they were made and where they are held</caption>
+      <thead class="sr-only"><tr><th scope="col">Made</th><th scope="col">Codex</th><th scope="col">Held by</th></tr></thead>
+      <tbody>
+        <tr><td>300s</td><td>Nag Hammadi codices</td><td>Coptic Museum, Cairo</td></tr>
+        <tr><td>300s</td><td>Codex Vaticanus</td><td>Vatican Library, Rome</td></tr>
+        <tr><td>300s</td><td>Codex Sinaiticus</td><td>London, Leipzig, Sinai, St Petersburg</td></tr>
+        <tr><td>400s</td><td>Codex Alexandrinus</td><td>British Library, London</td></tr>
+        <tr class="group"><td>500s</td><td>Codex Argenteus</td><td>Uppsala University Library</td></tr>
+        <tr><td>c. 700</td><td>St Cuthbert Gospel</td><td>British Library, London</td></tr>
+        <tr><td>c. 800</td><td>Book of Kells</td><td>Trinity College Dublin</td></tr>
+        <tr><td>1000s–1100s</td><td>Dresden Codex</td><td>SLUB, Dresden</td></tr>
+        <tr class="group"><td>1200s</td><td>Codex Gigas</td><td>National Library of Sweden, Stockholm</td></tr>
+        <tr><td>1506–1510</td><td>Codex Leicester</td><td>Private collection, Bill Gates</td></tr>
+        <tr><td>1540s</td><td>Codex Mendoza</td><td>Bodleian Libraries, Oxford</td></tr>
+        <tr><td>1981</td><td>Codex Seraphinianus</td><td>Still in print</td></tr>
+      </tbody>
+    </table>
+    <p class="ledger__note">The St Cuthbert Gospel is the oldest European book whose original binding is still intact. It was found in the saint's coffin in 1104.</p>
+  </div>
+</section>
+
+<!-- Codex Gigas -->
+<section class="band gigas wrap" data-ground="brass" aria-labelledby="gigas-title">
+  <h2 id="gigas-title"><span>The Devil's</span><span>Bible</span></h2>
+  <div class="prints">
+    <figure class="print print--a" tabindex="0">
+      <svg viewBox="0 0 300 400" role="img" aria-label="Drawing of a Codex Gigas page: two columns of text with a tall coloured initial">
+        <rect x="0" y="0" width="300" height="400" fill="#e8e8e3"/>
+        <rect x="0" y="0" width="300" height="400" fill="#dcdcd6" opacity="0.6"/>
+        <g id="gig-col" fill="#2a2825"></g>
+        <rect x="28" y="40" width="34" height="96" fill="#8f8512"/>
+        <rect x="36" y="48" width="18" height="80" fill="#e8e8e3"/>
+        <rect x="40" y="52" width="10" height="72" fill="#181715"/>
+        <rect x="160" y="196" width="26" height="52" fill="#181715"/>
+        <rect x="166" y="202" width="14" height="40" fill="#bfb21a"/>
+      </svg>
+      <figcaption>Every page is laid out in two columns, with tall painted initials. One scribe kept the hand steady for all 620 pages.</figcaption>
+    </figure>
+    <figure class="print print--b" tabindex="0">
+      <svg viewBox="0 0 300 400" role="img" aria-label="To-scale drawing of the Codex Gigas page against a person 1.7 metres tall">
+        <rect x="0" y="0" width="300" height="400" fill="#e8e8e3"/>
+                <!-- 1 cm = 2 units; person 170 cm = 340 tall, book 92 x 50 cm closed, 22 cm thick -->
+        <rect x="130" y="196" width="100" height="184" fill="#181715"/>
+        <rect x="230" y="210" width="44" height="170" fill="#5e5d57"/>
+        <polygon points="230,196 274,210 230,210" fill="#2a2825"/>
+        <rect x="40" y="40" width="54" height="340" fill="#c9c9c2"/>
+        <circle cx="67" cy="62" r="20" fill="#c9c9c2"/>
+        <rect x="16" y="379" width="268" height="2" fill="#181715"/>
+        <g font-family="Albert Sans, sans-serif" font-size="13" fill="#181715">
+          <text x="130" y="186">92 cm</text>
+          <text x="16" y="398" font-size="11">1.7 m reader, to the same scale</text>
+        </g>
+      </svg>
+      <figcaption>Closed, it reaches a reader's hip and weighs about as much as one.</figcaption>
+    </figure>
+  </div>
+  <p class="gigas__note">Codex Gigas, Bohemia, early 1200s. Legend says a monk wrote it in one night with the devil's help. The handwriting points to a single scribe working for perhaps twenty years.</p>
+</section>
+
+<!-- Measures -->
+<section class="band measures wrap" id="measures" data-ground="paper" aria-labelledby="measures-title">
+  <div class="measures__grid">
+    <h2 id="measures-title" class="rise"><span>The codex,</span>by its measures</h2>
+    <dl class="figures">
+      <div class="figure rise"><dt class="sr-only">Height of the Codex Gigas</dt><dd class="figure__whole" style="margin:0">92</dd><dd class="figure__dec" style="margin:0"></dd><dd class="figure__cap">centimetres tall, the Codex Gigas</dd></div>
+      <div class="figure rise"><dt class="sr-only">Length of the Dresden Codex unfolded</dt><dd class="figure__whole" style="margin:0">3</dd><dd class="figure__dec" style="margin:0">.56</dd><dd class="figure__cap">metres, the Dresden Codex opened out</dd></div>
+      <div class="figure rise"><dt class="sr-only">Leaves in the Codex Gigas</dt><dd class="figure__whole" style="margin:0">310</dd><dd class="figure__dec" style="margin:0"></dd><dd class="figure__cap">leaves of vellum left in the Gigas</dd></div>
+      <div class="figure rise"><dt class="sr-only">Price of the Codex Leicester</dt><dd class="figure__whole" style="margin:0">30</dd><dd class="figure__dec" style="margin:0">.8</dd><dd class="figure__cap">million dollars for the Codex Leicester, 1994</dd></div>
+      <div class="figure rise"><dt class="sr-only">Length of the Venus cycle</dt><dd class="figure__whole" style="margin:0">584</dd><dd class="figure__dec" style="margin:0"></dd><dd class="figure__cap">days in the Venus cycle of the Dresden tables</dd></div>
+      <div class="figure rise"><dt class="sr-only">Pages in an octavo gathering</dt><dd class="figure__whole" style="margin:0">16</dd><dd class="figure__dec" style="margin:0"></dd><dd class="figure__cap">pages from one sheet folded three times</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot wrap" data-ground="ink">
+  <div class="foot__top">
+    <div class="foot__notes">
+      <p><b>Codex</b>, from Latin <i>caudex</i>: a tree trunk, a block of wood, then a book.</p>
+      <p>Every picture on this page is drawn from published measurements. None is a photograph of the original.</p>
+    </div>
+    <a href="#top">Back to the top</a>
+  </div>
+  <a class="foot__name" href="#top" aria-label="Codex, back to the top">Codex</a>
+  <div class="foot__meta">
+    <span>Sources: British Library, SLUB Dresden, National Library of Sweden, Codex Sinaiticus Project</span>
+    <span>Set in Imbue and Albert Sans</span>
+    <span>2026</span>
+  </div>
+</footer>
+
+<!-- Shared drawing: the strip of a scroll that moves inside the headline -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="scroll-strip">
+      <rect x="0" y="0" width="132" height="35" fill="#181715"/>
+      <g class="strip">
+        <rect x="0" y="5" width="600" height="25" fill="#d6d1bd"/>
+        <g fill="#3a3832" id="strip-text"></g>
+      </g>
+      <rect x="0" y="2" width="12" height="31" rx="6" fill="#c9c3ab"/>
+      <rect x="4" y="0" width="4" height="35" fill="#bfb21a"/>
+      <rect x="120" y="2" width="12" height="31" rx="6" fill="#c9c3ab"/>
+      <rect x="124" y="0" width="4" height="35" fill="#bfb21a"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (name, attrs) => {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  };
+
+  /* Columns of text inside the scroll in the headline: repeat every 200 units so the loop is seamless */
+  const strip = document.getElementById("strip-text");
+  if (strip) {
+    const lens = [16, 14, 16, 12, 15, 16, 10];
+    for (let c = 0; c < 15; c++) {
+      for (let r = 0; r < 7; r++) {
+        strip.appendChild(el("rect", { x: 6 + c * 40, y: 8 + r * 3.1, width: lens[(r + c) % 7] + 8, height: 1.5 }));
+      }
+    }
+  }
+
+  /* Sinaiticus page: four columns of continuous capitals (John 1:1–10) */
+  const sinai = document.getElementById("sinai-cols");
+  if (sinai) {
+    const text = "ΕΝΑΡΧΗΗΝΟΛΟΓΟΣΚΑΙΟΛΟΓΟΣΗΝΠΡΟΣΤΟΝΘΕΟΝΚΑΙΘΕΟΣΗΝΟΛΟΓΟΣΟΥΤΟΣΗΝΕΝΑΡΧΗΠΡΟΣΤΟΝΘΕΟΝΠΑΝΤΑΔΙΑΥΤΟΥΕΓΕΝΕΤΟΚΑΙΧΩΡΙΣΑΥΤΟΥΕΓΕΝΕΤΟΟΥΔΕΕΝΟΓΕΓΟΝΕΝΕΝΑΥΤΩΖΩΗΗΝΚΑΙΗΖΩΗΗΝΤΟΦΩΣΤΩΝΑΝΘΡΩΠΩΝΚΑΙΤΟΦΩΣΕΝΤΗΣΚΟΤΙΑΦΑΙΝΕΙΚΑΙΗΣΚΟΤΙΑΑΥΤΟΟΥΚΑΤΕΛΑΒΕΝΕΓΕΝΕΤΟΑΝΘΡΩΠΟΣΑΠΕΣΤΑΛΜΕΝΟΣΠΑΡΑΘΕΟΥΟΝΟΜΑΑΥΤΩΙΩΑΝΝΗΣΟΥΤΟΣΗΛΘΕΝΕΙΣΜΑΡΤΥΡΙΑΝΙΝΑΜΑΡΤΥΡΗΣΗΠΕΡΙΤΟΥΦΩΤΟΣΙΝΑΠΑΝΤΕΣΠΙΣΤΕΥΣΩΣΙΝΔΙΑΥΤΟΥΟΥΚΗΝΕΚΕΙΝΟΣΤΟΦΩΣΑΛΛΙΝΑΜΑΡΤΥΡΗΣΗΠΕΡΙΤΟΥΦΩΤΟΣΗΝΤΟΦΩΣΤΟΑΛΗΘΙΝΟΝΟΦΩΤΙΖΕΙΠΑΝΤΑΑΝΘΡΩΠΟΝΕΡΧΟΜΕΝΟΝΕΙΣΤΟΝΚΟΣΜΟΝΕΝΤΩΚΟΣΜΩΗΝΚΑΙΟΚΟΣΜΟΣΔΙΑΥΤΟΥΕΓΕΝΕΤΟΚΑΙΟΚΟΣΜΟΣΑΥΤΟΝΟΥΚΕΓΝΩ";
+    const per = 8, rows = 26, colX = [4, 80, 156, 232];
+    let i = 0;
+    for (let c = 0; c < 4 && i < text.length; c++) {
+      for (let r = 0; r < rows && i < text.length; r++) {
+        const t = el("text", { x: colX[c], y: 14 + r * 14, textLength: 62, lengthAdjust: "spacingAndGlyphs" });
+        t.textContent = text.slice(i, i + per);
+        i += per;
+        sinai.appendChild(t);
+      }
+    }
+  }
+
+  /* Codex Gigas page: two columns of lines, leaving room for the initials */
+  const gig = document.getElementById("gig-col");
+  if (gig) {
+    for (let c = 0; c < 2; c++) {
+      for (let r = 0; r < 44; r++) {
+        const x0 = c ? 160 : 28, y = 40 + r * 8;
+        let x = x0, w = 112;
+        if (!c && y < 140) { x = 70; w = 70; }
+        if (c && y > 190 && y < 252) { x = 192; w = 80; }
+        gig.appendChild(el("rect", { x, y, width: w - ((r * 7 + c * 3) % 5 === 0 ? 30 : 0), height: 3 }));
+      }
+    }
+  }
+
+  /* Header takes the ink of the chapter beneath it */
+  const head = document.getElementById("site-head");
+  const bands = document.querySelectorAll("[data-ground]:not(#site-head)");
+  const pick = () => {
+    const y = head.getBoundingClientRect().bottom - 24;
+    let ground = "paper";
+    for (const b of bands) {
+      const r = b.getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) ground = b.dataset.ground;
+    }
+    if (head.dataset.ground !== ground) head.dataset.ground = ground;
+  };
+  let queued = false;
+  addEventListener("scroll", () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; pick(); });
+  }, { passive: true });
+  addEventListener("resize", pick);
+  pick();
+
+  /* The fold */
+  const folds = {
+    folio:  { cols: 2, rows: 1, leaves: 2, pages: 4, times: "once" },
+    quarto: { cols: 2, rows: 2, leaves: 4, pages: 8, times: "twice" },
+    octavo: { cols: 4, rows: 2, leaves: 8, pages: 16, times: "three times" }
+  };
+  const W = 400, H = 280, X = 40, Y = 40;
+  const block = document.getElementById("fold-block");
+  const lines = document.getElementById("fold-lines");
+  const edges = document.getElementById("fold-edges");
+  const label = document.getElementById("fold-label");
+  const readout = document.getElementById("fold-readout");
+  const words = document.querySelectorAll(".fold__word");
+  const setFold = (name) => {
+    const f = folds[name];
+    const w = W / f.cols, h = H / f.rows;
+    block.setAttribute("width", w);
+    block.setAttribute("height", h);
+    lines.replaceChildren();
+    for (let c = 1; c < f.cols; c++) lines.appendChild(el("rect", { x: X + c * w - 1.5, y: Y, width: 3, height: H }));
+    for (let r = 1; r < f.rows; r++) lines.appendChild(el("rect", { x: X, y: Y + r * h - 1.5, width: W, height: 3 }));
+    edges.replaceChildren();
+    for (let k = f.leaves - 1; k > 0; k--) {
+      edges.appendChild(el("rect", { x: X + k * 5, y: Y + k * 5, width: w, height: h, fill: k % 2 ? "#c9c9c2" : "#b5b5ad" }));
+    }
+    label.textContent = f.pages + " pages";
+    readout.innerHTML = "<strong>" + name[0].toUpperCase() + name.slice(1) + ":</strong> folded " + f.times + ", " + f.leaves + " leaves, " + f.pages + " pages.";
+    words.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fold === name)));
+  };
+  words.forEach(b => b.addEventListener("click", () => setFold(b.dataset.fold)));
+  setFold("quarto");
+
+  /* The book */
+  const book = document.getElementById("book");
+  const leaves = [...book.querySelectorAll(".leaf")];
+  const N = leaves.length;
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const index = document.getElementById("book-index");
+  const caption = document.getElementById("book-caption");
+  const openings = [
+    { name: "Title", text: "Four books from four worlds. What they share is the form: sheets folded, stacked and fixed along one edge, so a reader can open any page directly." },
+    { name: "Sinaiticus", text: "Codex Sinaiticus was copied in the mid 300s, when Christians had already chosen the codex over the roll for their scriptures. In 1844 and 1859 Constantin von Tischendorf took leaves from St Catherine's Monastery at Sinai; the British Museum bought the largest part from the Soviet government in 1933. The leaves were reunited online in 2009." },
+    { name: "Gigas", text: "The Codex Gigas holds the whole Latin Bible, Josephus, a chronicle of Bohemia, medical texts and charms, on 310 leaves. Folio 290 recto is a full-page portrait of the devil, which gave the book its nickname. It survived a palace fire in Stockholm in 1697, thrown from a window." },
+    { name: "Dresden", text: "The Dresden Codex is painted on bark paper coated in lime, folded like a screen. Its Venus table runs five cycles of 584 days, 2,920 days in all, which is also eight solar years. The Dresden royal library bought it in Vienna in 1739; water damaged it during the bombing of the city in 1945." },
+    { name: "Leicester", text: "Leonardo filled 18 folded sheets, 72 pages, with notes on rivers, tides, fossils and the moon. He saw that the faint glow on the dark part of a crescent moon is sunlight reflected from Earth, decades before astronomers accepted the idea. Thomas Coke, later Earl of Leicester, bought it in 1719." },
+    { name: "Colophon", text: "Explicit comes from explicitus est liber, 'the book is unrolled'. Scribes went on writing it at the end of codices for a thousand years after the last roll was wound." }
+  ];
+  let at = 0;
+
+  const zFor = (k, turned) => turned ? k + 1 : N - k;
+  leaves.forEach((leaf, k) => { leaf.style.zIndex = zFor(k, false); });
+
+  const renderIndex = () => {
+    index.replaceChildren();
+    openings.forEach((o, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o.name;
+      if (n === at) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", () => go(n));
+      index.appendChild(b);
+    });
+  };
+
+  const go = (n) => {
+    n = Math.max(0, Math.min(N, n));
+    if (n === at) return;
+    const forward = n > at;
+    leaves.forEach((leaf, k) => {
+      const turned = k < n;
+      const was = leaf.classList.contains("is-turned");
+      if (turned !== was) {
+        const order = forward ? k - at : at - 1 - k;
+        leaf.style.transitionDelay = (order * 90) + "ms";
+        leaf.style.zIndex = 40 + (forward ? k : N - k);
+        leaf.classList.remove("is-moving");
+        void leaf.offsetWidth;
+        leaf.classList.add("is-moving");
+        leaf.classList.toggle("is-turned", turned);
+        const done = (e) => {
+          if (e.propertyName !== "transform") return;
+          leaf.removeEventListener("transitionend", done);
+          leaf.classList.remove("is-moving");
+          leaf.style.transitionDelay = "0ms";
+          leaf.style.zIndex = zFor(k, leaf.classList.contains("is-turned"));
+        };
+        leaf.addEventListener("transitionend", done);
+      }
+    });
+    at = n;
+    prev.disabled = at === 0;
+    next.disabled = at === N;
+    caption.textContent = openings[at].text;
+    caption.classList.remove("is-swapping");
+    void caption.offsetWidth;
+    caption.classList.add("is-swapping");
+    renderIndex();
+  };
+
+  book.addEventListener("click", (e) => {
+    const r = book.getBoundingClientRect();
+    if (e.clientX - r.left > r.width / 2) go(at + 1); else go(at - 1);
+  });
+  book.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+  });
+  prev.addEventListener("click", () => go(at - 1));
+  next.addEventListener("click", () => go(at + 1));
+
+  caption.textContent = openings[0].text;
+  prev.disabled = true;
+  renderIndex();
+})();
+</script>
+</body>
+</html>
