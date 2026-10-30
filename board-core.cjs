@@ -21,6 +21,10 @@ function apply(board,op,now=new Date()){
         state('captured','blocked','failed','interrupted','paused');
         if(task.attempt&&!task.attempt.reconciled)throw Error('Previous attempt must be reconciled');
         task.acceptance=required(op.acceptance,'acceptance');task.nextAction=required(op.nextAction,'nextAction');task.authorization=required(op.authorization,'authorization');task.owner=op.owner||task.owner;task.state='ready';break;
+      case 'request_execution':
+        state('ready');if(task.executionRequest)throw Error('Execution request already exists');
+        if(!/^[a-f0-9]{64}$/.test(op.profileHash||''))throw Error('Exact registered profileHash required');
+        task.executionRequest={profile:required(op.profile,'profile'),profileHash:op.profileHash,requestId:op.opId,requestedBy:op.actor,authorization:required(op.authorization,'authorization'),time};break;
       case 'claim':
         state('ready');if(!['acer','cloud','grok'].includes(op.executor))throw Error('Unknown executor');
         if(task.workKind==='visual'&&op.executor!=='grok')throw Error('Visual decisions belong to Grok');
