@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
+Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -34,6 +34,7 @@ Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | running | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
+| SETUP-003 | Verify cloud-originated board request reaches Acer | ready | ChatGPT | Submit registered verification profile | Current setup run |
 
 ## Captured for triage
 
@@ -144,7 +145,7 @@ Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:04:18.420Z",
+  "updatedAt": "2026-10-30T04:08:31.179Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2926,6 +2927,54 @@ Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
         "expiresAt": "2026-10-30T04:30:31.370Z",
         "receipt": "https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e"
       }
+    },
+    {
+      "id": "SETUP-003",
+      "title": "Verify cloud-originated board request reaches Acer",
+      "source": "Founder-authorized workflow completion test",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "ready",
+      "nextAction": "Submit registered verification profile",
+      "acceptance": "Exactly one existing-queue job prints FAAI_CLOUD_BOARD_ACER_OK with exit 0; independent parent review required",
+      "checkpoint": "Current setup run",
+      "revision": 3,
+      "history": [
+        {
+          "opId": "cloud-acer-test:intake",
+          "type": "intake",
+          "actor": "Main Cloud Coordinator",
+          "time": "2026-10-30T04:08:31.176Z",
+          "state": "captured",
+          "evidence": null
+        },
+        {
+          "opId": "cloud-acer-test:ready",
+          "type": "ready",
+          "actor": "Main Cloud Coordinator",
+          "time": "2026-10-30T04:08:31.178Z",
+          "state": "ready",
+          "evidence": null
+        },
+        {
+          "opId": "cloud-acer-test:submit",
+          "type": "request_execution",
+          "actor": "Main Cloud Coordinator",
+          "time": "2026-10-30T04:08:31.179Z",
+          "state": "ready",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T04:08:31.179Z",
+      "authorization": "Founder explicitly authorized workflow completion and this harmless verification",
+      "executionRequest": {
+        "profile": "verify-workflow",
+        "profileHash": "bd07d5c619388deaa070400c519fd299a7b930d8ac4473aa95c1d1e45e2afc98",
+        "requestId": "cloud-acer-test:submit",
+        "requestedBy": "Main Cloud Coordinator",
+        "authorization": "Same bounded verification authorization",
+        "time": "2026-10-30T04:08:31.179Z"
+      }
     }
   ],
   "operations": {
@@ -3082,6 +3131,30 @@ Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
         "state": "running",
         "revision": 5
       }
+    },
+    "cloud-acer-test:intake": {
+      "digest": "914ae53a8f7c5a4ce9c11a5915f0e9de4adc6b652f948db9169179259557bb08",
+      "result": {
+        "taskId": "SETUP-003",
+        "state": "captured",
+        "revision": 1
+      }
+    },
+    "cloud-acer-test:ready": {
+      "digest": "8cc5c1e0959c62603a143f935b5debdb029146c099b960f2bdc40669d8e027ef",
+      "result": {
+        "taskId": "SETUP-003",
+        "state": "ready",
+        "revision": 2
+      }
+    },
+    "cloud-acer-test:submit": {
+      "digest": "f76e48888891b7f80ca9a353c3cf32b31808ed7463ea37ef35a7018d63cd65e4",
+      "result": {
+        "taskId": "SETUP-003",
+        "state": "ready",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -3217,6 +3290,27 @@ Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
       "type": "start",
       "time": "2026-10-30T04:04:18.420Z",
       "actor": "ChatGPT"
+    },
+    {
+      "opId": "cloud-acer-test:intake",
+      "taskId": "SETUP-003",
+      "type": "intake",
+      "time": "2026-10-30T04:08:31.176Z",
+      "actor": "Main Cloud Coordinator"
+    },
+    {
+      "opId": "cloud-acer-test:ready",
+      "taskId": "SETUP-003",
+      "type": "ready",
+      "time": "2026-10-30T04:08:31.178Z",
+      "actor": "Main Cloud Coordinator"
+    },
+    {
+      "opId": "cloud-acer-test:submit",
+      "taskId": "SETUP-003",
+      "type": "request_execution",
+      "time": "2026-10-30T04:08:31.179Z",
+      "actor": "Main Cloud Coordinator"
     }
   ]
 }
