@@ -1,6 +1,6 @@
 # FAAI Labs — Operations Home
 
-**[Open the shared task board](BOARD.md)** · [Coordinator instructions](COORDINATOR.md) · [Execution and recovery](RUNBOOK.md)
+**[Open the shared task board](BOARD.md)** · **[Main cloud coordinator](https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e)** · [Execution bridge](BRIDGE.md) · [Execution and recovery](RUNBOOK.md)
 
 Assign work through ChatGPT Work or Alfred. ChatGPT owns priorities and final review. Alfred coordinates Grok; Grok creates the visual direction. Codex CLI and Claude Code perform technical execution on the Acer. Eligible cloud work uses a separately claimed Codex Cloud task.
 
@@ -19,4 +19,4 @@ node acer.cjs review TASK-ID "Independent verification evidence"
 
 Existing GitHub authentication is required for updates. No new token or subscription is needed on the configured Acer. Cloud access must be verified in the actual cloud run.
 
-No business task is automatically dispatched merely because it is on the board. The existing final website stays frozen. The previous hourly follow-up remains paused. See evidence/setup-results.md for verified capabilities and exact remaining blockers.
+No business task is automatically dispatched merely because it is on the board. An explicitly submitted, digest-pinned local profile can be delivered automatically by the bridge; see BRIDGE.md. The existing final website stays frozen. The previous hourly follow-up remains paused. See evidence/setup-results.md for verified capabilities and exact remaining blockers.

@@ -1,0 +1,11 @@
+{
+  "verify-workflow": {
+    "title": "Verify cloud-board-Acer delivery",
+    "owner": "ChatGPT",
+    "cwd": "D:\\FA-ai-Labs\\test-workspace",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "args": ["-e", "console.log('FAAI_CLOUD_BOARD_ACER_OK')"],
+    "acceptance": "Exactly one queue receipt and FAAI_CLOUD_BOARD_ACER_OK with exit 0",
+    "timeoutSeconds": 30
+  }
+}

@@ -1,0 +1,15 @@
+# Explicit cloud-to-Acer execution
+
+The bridge reads the shared board every 30 seconds while available and dispatches only a ready task with a `request_execution` record. It accepts a profile name and an exact SHA-256 digest of an existing local command profile. It never accepts arbitrary executable paths, command arguments or scripts from the online board. Imported inventory has no execution requests and is not executed. The existing queue is unchanged.
+
+The only initially registered profile is `verify-workflow`, digest `bd07d5c619388deaa070400c519fd299a7b930d8ac4473aa95c1d1e45e2afc98`. It prints `FAAI_CLOUD_BOARD_ACER_OK` in the test workspace. New client work needs a scoped, locally registered profile; this is deliberate setup for each client/job, not permission for the cloud to invent shell commands.
+
+To register a future reviewed Codex CLI or Claude Code job, prepare the normal queue-compatible JSON spec with existing executable/cwd, args, acceptance and bounded timeout, then run `node register-profile.cjs unique-versioned-name spec.json` on Acer. It never overwrites an existing profile. Keep CLI permission defaults and protect the frozen website. Record the returned name/digest in the task brief; do not put credentials or sensitive prompts on the shared board. Explicitly ready the task, then submit a `request_execution` operation with stable opId, actor, taskId, authorization, profile and profileHash. Both Alfred and the cloud coordinator can use the same protocol.
+
+The bridge claims the task, pins the exact local spec digest, checks queue receipts and dispatches through acer.cjs. If Acer is busy it leaves new requests ready. Cloud overflow remains a coordinator decision; a running or uncertain Acer attempt cannot be redirected. Results synchronize to needs_review/failed; independent review is required for done. Recovery retains old receipts and never automatically retries uncertain effects.
+
+Local files: D:\FA-ai-Labs\operations\execution-profiles.json, board-bridge.lock, board-bridge-heartbeat.json, board-bridge.stdout.log and board-bridge.stderr.log. Start-BoardBridge.ps1 launches hidden at user sign-in through the FAAI Labs Board Bridge shortcut. There is no public listener or credential copied into a new service. The bridge uses the existing authenticated GitHub CLI and current user's queue access.
+
+After three consecutive access/worker errors the bridge stops with a blocked heartbeat. Inspect the exact error and prior receipts before an explicit restart. A live process is never replaced by the launcher. A stale bridge lock may be removed only after its PID is confirmed absent; queue recovery is separate. Automatic restart after arbitrary crashes is not claimed. Start at sign-in is configured; persistence after Windows shutdown is not possible.
+
+The previous hourly AI follow-up remains paused. This local bridge is a transport for explicitly submitted jobs, not an agent that invents tasks or resumes historical campaigns. The cloud coordinator still runs when invoked; no perpetual reasoning or automatic cross-chat messaging is implied.

@@ -20,6 +20,10 @@ function apply(board,op,now=new Date()){
       case 'ready':
         state('captured','blocked','failed','interrupted','paused');
         if(task.attempt&&!task.attempt.reconciled)throw Error('Previous attempt must be reconciled');
+        if(op.workKind)task.workKind=op.workKind;
+        if(!['technical','visual','approved-design'].includes(task.workKind))throw Error('Classify workKind before making imported work ready');
+        if(task.workKind==='approved-design')task.designApproval=required(op.designApproval||task.designApproval,'Grok designApproval');
+        if(task.executionRequest){(task.previousRequests??=[]).push(task.executionRequest);delete task.executionRequest;}
         task.acceptance=required(op.acceptance,'acceptance');task.nextAction=required(op.nextAction,'nextAction');task.authorization=required(op.authorization,'authorization');task.owner=op.owner||task.owner;task.state='ready';break;
       case 'request_execution':
         state('ready');if(task.executionRequest)throw Error('Execution request already exists');
@@ -34,6 +38,8 @@ function apply(board,op,now=new Date()){
         state('claimed','running');token(true);required(op.receipt,'receipt');if(task.attempt.receipt&&task.attempt.receipt!==op.receipt)throw Error('Attempt already has a different execution receipt');task.attempt.receipt=op.receipt;task.state='running';break;
       case 'heartbeat':
         state('claimed','running');token(true);task.attempt.heartbeatAt=time;task.attempt.expiresAt=new Date(now.getTime()+30*60000).toISOString();break;
+      case 'receipt':
+        token();required(op.receipt,'receipt');required(op.evidence,'evidence');if(task.attempt.receipt&&task.attempt.receipt!==op.receipt)throw Error('Attempt already has a different execution receipt');task.attempt.receipt=op.receipt;break;
       case 'finish':
         state('claimed','running');token();if(!['needs_review','failed','interrupted'].includes(op.outcome))throw Error('Invalid outcome');task.evidence=required(op.evidence,'evidence');task.state=op.outcome;task.attempt.finishedAt=time;break;
       case 'submit_evidence':

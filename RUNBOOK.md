@@ -25,10 +25,12 @@ If board-dispatch.lock exists, inspect its PID and the matching board attempt/qu
 
 Board recovery operation: `type: recover`, `previousStopped: true`, and concrete `evidence`, followed by a separately authorized ready operation. Keep the historical receipt; the next attempt gets a fresh token. A missing cloud receipt or unknown external side effect is a blocker, not permission to retry.
 
+After recovery, ready archives the old execution request; a new request_execution with a fresh operation ID is required. Imported unclassified work must explicitly set workKind when readied. approved-design implementation additionally requires the Grok designApproval reference.
+
 ## Cloud overflow
 Choose cloud only for eligible work with repository access and no dependency on unavailable local resources. Claim it once on the same board; never redirect an active Acer attempt. Supported Codex Cloud creation produces its own task ID/URL, which must be stored as the receipt. An unanswered request has unknown outcome: list cloud tasks before retrying. Do not silently fall back to another provider, local chat, paid service or elevated permissions.
 
 ## Board maintenance
 The board CLI uses GitHub's content SHA to reject stale writes and reconciles operation receipts after ambiguous responses. Actor names are not security identities. Keep repository access restricted. Do not force-push the board or update it from an old checkout. At 900KB the tool stops writes and requests a deliberate history archive preserving all operation receipts; do not delete receipts to get under the limit.
 
-There is no automatic chat-message ingestion, cloud-to-Acer transport or hourly task monitor unless explicitly evidenced in setup-results.md. Existing hourly follow-up stays paused. This avoids a forgotten external blocker triggering repeated setup work.
+BRIDGE.md describes the verified cloud-board-Acer transport for explicitly submitted registered profiles. There is no automatic chat-message ingestion, cloud-to-Alfred messaging or hourly AI task monitor. Existing hourly follow-up stays paused. Uncertain cloud creation is no longer the blocker: the canonical browser-created coordinator is linked from README.md.

@@ -39,6 +39,8 @@ function main(){
     }finally{fs.unlinkSync(lock);}
   }else if(cmd==='reconcile'){
     const task=getTask();if(!task?.attempt)throw Error('No attempt');const matches=jobs().filter(j=>j.boardTaskId===taskId&&j.boardAttemptToken===task.attempt.token);if(matches.length!==1)throw Error('Missing or duplicate receipt: inspect before recovery');const j=matches[0];
+    if(j.boardCommandHash!==task.attempt.commandHash)throw Error('Queue receipt command digest mismatch');
+    if(!task.attempt.receipt)online.transact({opId:`receipt:${task.attempt.token}:${j.id}`,actor:'Acer reconciler',type:'receipt',taskId,token:task.attempt.token,receipt:j.id,evidence:'Matched queue attempt token and exact command digest'});
     if(['queued','running'].includes(j.status)){
       if(j.status==='running')online.transact({opId:`pulse:${task.attempt.token}:${j.id}:${Math.floor(Date.now()/60000)}`,actor:'Acer reconciler',type:'heartbeat',taskId,token:task.attempt.token});
       console.log(JSON.stringify({taskId,jobId:j.id,queueState:j.status}));return;
