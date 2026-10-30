@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
+Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
 
 ## Needs attention
 
@@ -38,7 +38,7 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | running | Grok QA under ChatGPT | Grok QA bounded urgent review received through Alfred at11:51:54 IST | Current explicitly resumed supervised run |
 | STUDIO-002 | Install archived bot knowledge and terminal entry point on D | running | ChatGPT | Install D-local terminal studio and verify without paid model calls | Current local installation run |
-| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | claimed | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
+| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | running | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
 
 ## Captured for triage
 
@@ -153,7 +153,7 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T07:38:12.881Z",
+  "updatedAt": "2026-10-30T07:38:17.193Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3890,11 +3890,11 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
       "source": "Explicit local deployment acceptance check; no AI/model calls",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "claimed",
+      "state": "running",
       "nextAction": "Run the locally registered no-model installation verification profile once",
       "acceptance": "FAAI_TERMINAL_STUDIO_INSTALL_OK; archive and skill hashes pass; six core /23 bot profiles; source-pinned selected packet; no model or external action",
       "checkpoint": "This installation run",
-      "revision": 4,
+      "revision": 5,
       "history": [
         {
           "opId": "studio002:check:intake",
@@ -3927,9 +3927,17 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
           "time": "2026-10-30T07:38:12.881Z",
           "state": "claimed",
           "evidence": null
+        },
+        {
+          "opId": "bridge:studio002:check:request:start",
+          "type": "start",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T07:38:17.193Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T07:38:12.881Z",
+      "updatedAt": "2026-10-30T07:38:17.193Z",
       "authorization": "Founder-approved local deployment verification only; no model inference, spending, deployment or client action",
       "executionRequest": {
         "profile": "terminal-studio-install-check-v1",
@@ -3947,7 +3955,7 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
         "claimedAt": "2026-10-30T07:38:12.881Z",
         "heartbeatAt": "2026-10-30T07:38:12.881Z",
         "expiresAt": "2026-10-30T08:08:12.881Z",
-        "receipt": null
+        "receipt": "e7b9b368-3764-4c6a-891b-caaeecd64035"
       }
     }
   ],
@@ -4786,6 +4794,14 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
         "state": "claimed",
         "revision": 4
       }
+    },
+    "bridge:studio002:check:request:start": {
+      "digest": "af532cdd156979ac919108da7e4f66a8bc6937a9f29152ab9c18fbce3d9b0201",
+      "result": {
+        "taskId": "STUDIO-002-CHECK",
+        "state": "running",
+        "revision": 5
+      }
     }
   },
   "events": [
@@ -5508,6 +5524,13 @@ Updated: 2026-10-30T07:38:12.881Z · 117 tracked commitments
       "taskId": "STUDIO-002-CHECK",
       "type": "claim",
       "time": "2026-10-30T07:38:12.881Z",
+      "actor": "Acer bridge"
+    },
+    {
+      "opId": "bridge:studio002:check:request:start",
+      "taskId": "STUDIO-002-CHECK",
+      "type": "start",
+      "time": "2026-10-30T07:38:17.193Z",
       "actor": "Acer bridge"
     }
   ]
