@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:59:35.156Z · 110 tracked commitments
+Updated: 2026-10-30T05:26:26.523Z · 111 tracked commitments
 
 ## Needs attention
 
@@ -80,6 +80,7 @@ Updated: 2026-10-30T04:59:35.156Z · 110 tracked commitments
 | AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
+| DEMO-001 | Northstar Ceramics sample: brief to delivery | captured | ChatGPT | Triage | Current supervised demo; no periodic automation |
 
 ## Paused or closed
 
@@ -141,7 +142,7 @@ Updated: 2026-10-30T04:59:35.156Z · 110 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:59:35.156Z",
+  "updatedAt": "2026-10-30T05:26:26.523Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3184,6 +3185,29 @@ Updated: 2026-10-30T04:59:35.156Z · 110 tracked commitments
         "evidence": "Accepted on independent studio_research review, local tests and observed recipient receipts. Build/owner source 3e450a13fcc731f203e6b2fe25451cd659b22d46; final adoption evidence af405be2724229005c97ad7aa7dcbbb8617488b4. 12 existing-role profiles, 13 skills, 7 routes, 26 passing tests; real CrewAI 1.15.33 discovery/activation and Agent field validated offline. Independent reviewer accepted implementation (evidence/STUDIO-SKILLS-REVIEW.md). Cloud and Alfred adopted; Alfred final 10:25:06 receipt confirms all ten recipients, with direct head verification of QA/design/social exchanges. Permission-preserving text relay resolved local-path reading gaps. Actual external limits remain documented in evidence/STUDIO-BUILD.md: direct folder gates, some agent board access, client Instagram/Meta APIs, optional CrewAI+ CLI login. Final website clean/frozen; queue unchanged; hourly followup paused.",
         "time": "2026-10-30T04:59:07.661Z"
       }
+    },
+    {
+      "id": "DEMO-001",
+      "title": "Northstar Ceramics sample: brief to delivery",
+      "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "Current supervised demo; no periodic automation",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "demo001:intake:DEMO-001",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:26:26.523Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T05:26:26.523Z"
     }
   ],
   "operations": {
@@ -3510,6 +3534,14 @@ Updated: 2026-10-30T04:59:35.156Z · 110 tracked commitments
         "state": "done",
         "revision": 8
       }
+    },
+    "demo001:intake:DEMO-001": {
+      "digest": "2fdebeecd48ab3d321d2477859f3365a2cf5a6c9588f814a2faea5195cab8d8b",
+      "result": {
+        "taskId": "DEMO-001",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3791,6 +3823,13 @@ Updated: 2026-10-30T04:59:35.156Z · 110 tracked commitments
       "taskId": "STUDIO-001",
       "type": "note",
       "time": "2026-10-30T04:59:35.156Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:intake:DEMO-001",
+      "taskId": "DEMO-001",
+      "type": "intake",
+      "time": "2026-10-30T05:26:26.523Z",
       "actor": "ChatGPT"
     }
   ]
