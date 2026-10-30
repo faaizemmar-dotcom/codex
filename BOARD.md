@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -80,7 +80,7 @@ Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
 | AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
-| AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify board, execution handoffs, recovery and cloud coordinator | Next coordinator review; do not silently close |
+| AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify actual cloud startup and supported board/Alfred/Acer access; no background timer | Current setup run; pause on external blocker |
 
 ## Paused or closed
 
@@ -138,7 +138,7 @@ Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:19.275Z",
+  "updatedAt": "2026-10-30T04:00:22.472Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2757,11 +2757,21 @@ Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
       "owner": "ChatGPT",
       "workKind": "technical",
       "state": "captured",
-      "nextAction": "Verify board, execution handoffs, recovery and cloud coordinator",
-      "checkpoint": "Next coordinator review; do not silently close",
+      "nextAction": "Verify actual cloud startup and supported board/Alfred/Acer access; no background timer",
+      "checkpoint": "Current setup run; pause on external blocker",
       "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
-      "revision": 0,
-      "history": []
+      "revision": 1,
+      "history": [
+        {
+          "opId": "setup-progress-v1:AUD-06:note",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:22.472Z",
+          "state": "captured",
+          "evidence": "Shared board and Acer adapter implemented; live test reviewed done. Alfred adopted board. Cloud coordinator creation pending through browser, client-new-thread:e6c809c0-2d96-427a-8bef-45de029f511b; desktop creation calls gave no acknowledgment."
+        }
+      ],
+      "updatedAt": "2026-10-30T04:00:22.472Z"
     },
     {
       "id": "SETUP-001",
@@ -2951,6 +2961,14 @@ Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "setup-progress-v1:AUD-06:note": {
+      "digest": "d7eebadd6bb6fcf5e6e344aed47fcc66dfb3f07307d9777e2b8fb779377d3585",
+      "result": {
+        "taskId": "AUD-06",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3043,6 +3061,13 @@ Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
       "taskId": "ARCH-05",
       "type": "note",
       "time": "2026-10-30T04:00:19.275Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:AUD-06:note",
+      "taskId": "AUD-06",
+      "type": "note",
+      "time": "2026-10-30T04:00:22.472Z",
       "actor": "ChatGPT"
     }
   ]
