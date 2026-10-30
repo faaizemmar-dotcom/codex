@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T03:46:39.134Z · 106 tracked commitments
+Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -83,6 +83,7 @@ Updated: 2026-10-30T03:46:39.134Z · 106 tracked commitments
 | AUD-04 | Reconcile ChatGPT decisions | captured | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify board, execution handoffs, recovery and cloud coordinator | Next coordinator review; do not silently close |
+| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | captured | ChatGPT | Triage | This setup run |
 
 ## Paused or closed
 
@@ -137,7 +138,7 @@ Updated: 2026-10-30T03:46:39.134Z · 106 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T03:46:39.134Z",
+  "updatedAt": "2026-10-30T03:51:49.798Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2685,10 +2686,50 @@ Updated: 2026-10-30T03:46:39.134Z · 106 tracked commitments
       "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
       "revision": 0,
       "history": []
+    },
+    {
+      "id": "SETUP-001",
+      "title": "Verify shared board to Acer handoff and duplicate prevention",
+      "source": "Founder authorization: complete workflow setup, 30 October 2026",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "This setup run",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "setup-001:intake",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T03:51:49.798Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T03:51:49.798Z"
     }
   ],
-  "operations": {},
-  "events": []
+  "operations": {
+    "setup-001:intake": {
+      "digest": "963f515c1746bb140f6a2476ba8cebfa3a360ae45269baab7953fe373babff20",
+      "result": {
+        "taskId": "SETUP-001",
+        "state": "captured",
+        "revision": 1
+      }
+    }
+  },
+  "events": [
+    {
+      "opId": "setup-001:intake",
+      "taskId": "SETUP-001",
+      "type": "intake",
+      "time": "2026-10-30T03:51:49.798Z",
+      "actor": "ChatGPT"
+    }
+  ]
 }
 ```
 <!-- FAAI-STATE-END -->
