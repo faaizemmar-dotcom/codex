@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
+Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:13:09.793Z",
+  "updatedAt": "2026-10-30T06:13:12.570Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3328,7 +3328,7 @@ Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
       "nextAction": "Single registered v3 correction in existing Acer queue",
       "acceptance": "Correct form source ID/label/error association; regression tests; A1-A9 independent final review",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 28,
+      "revision": 29,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3553,9 +3553,17 @@ Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
           "time": "2026-10-30T06:13:09.793Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "demo001:v3:submit",
+          "type": "request_execution",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T06:13:12.570Z",
+          "state": "ready",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:13:09.793Z",
+      "updatedAt": "2026-10-30T06:13:12.570Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder approved sample-only workspace-write and resume; correct browser-discovered defect within same scope, no gate changes.",
       "attempt": {
@@ -3616,7 +3624,15 @@ Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
             "time": "2026-10-30T05:45:01.154Z"
           }
         }
-      ]
+      ],
+      "executionRequest": {
+        "profile": "demo001-codex-build-v3",
+        "profileHash": "d52d709d3695b8b6b90eac2d0b4994a1af3b91694d596d0c152fe86ea9f52c2e",
+        "requestId": "demo001:v3:submit",
+        "requestedBy": "ChatGPT",
+        "authorization": "Founder approved sample-only workspace-write and resume; correct browser-discovered defect within same scope, no gate changes.",
+        "time": "2026-10-30T06:13:12.570Z"
+      }
     },
     {
       "id": "DEMO-001-QA",
@@ -4386,6 +4402,14 @@ Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
         "state": "ready",
         "revision": 28
       }
+    },
+    "demo001:v3:submit": {
+      "digest": "a8473584c8a7decc07292a50cb7588ef6276180f6521958909aed7f1cee42d12",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "ready",
+        "revision": 29
+      }
     }
   },
   "events": [
@@ -4975,6 +4999,13 @@ Updated: 2026-10-30T06:13:09.793Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "ready",
       "time": "2026-10-30T06:13:09.793Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:v3:submit",
+      "taskId": "DEMO-001-BUILD",
+      "type": "request_execution",
+      "time": "2026-10-30T06:13:12.570Z",
       "actor": "ChatGPT"
     }
   ]
