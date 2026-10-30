@@ -1,0 +1,12 @@
+{
+  "taskId":"DEMO-001",
+  "client":"Northstar Ceramics — fictional sample",
+  "service":"app",
+  "outcome":"Demonstrate a traceable brief-to-delivery workflow with a working local enquiry desk",
+  "scope":"Local synthetic enquiry management, duplicate prevention, recoverable mock sync and complete delivery pack; see BRIEF.md A1–A9",
+  "acceptance":["A1–A9 in BRIEF.md pass with actual evidence","Grok provides accepted design before one Codex queue implementation","Alfred and ChatGPT reconcile final handoffs"],
+  "dataSources":["Synthetic six-enquiry fixture only"],
+  "constraints":["Zero new spend, no external API/model calls, no messages or publication","Final FAAI website untouched; normal permission gates preserved"],
+  "checkpoint":"Current supervised sample run",
+  "mode":"plan"
+}
