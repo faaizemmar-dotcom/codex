@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
+Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -28,6 +28,7 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | failed | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | blocked | ChatGPT / Grok QA | Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion. | Current explicitly resumed supervised run |
 | DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion. | Current explicitly resumed supervised run |
 
@@ -36,7 +37,6 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:12:14.750Z",
+  "updatedAt": "2026-10-30T06:12:51.707Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3324,11 +3324,11 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "needs_review",
+      "state": "failed",
       "nextAction": "Submit registered v2 sample-only profile through existing bridge; one executor",
       "acceptance": "Implement A1-A9 using accepted Grok DESIGN v1.3 and acceptance rev1, meaningful tests and independent QA; normal workspace-write scoped to the Northstar implementation worktree only",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 25,
+      "revision": 26,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3529,9 +3529,17 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
           "time": "2026-10-30T06:12:14.750Z",
           "state": "needs_review",
           "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\2dbb034c-fd3b-4aff-90e0-569ca9fe8a54.log"
+        },
+        {
+          "opId": "demo001:v2:browser-review",
+          "type": "review",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T06:12:51.707Z",
+          "state": "failed",
+          "evidence": "Chrome discovered duplicate source IDs and misassociated form label/error target; 32 automated tests missed real DOM issue. Rework required."
         }
       ],
-      "updatedAt": "2026-10-30T06:12:14.750Z",
+      "updatedAt": "2026-10-30T06:12:51.707Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026.",
       "attempt": {
@@ -3545,12 +3553,12 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
         "receipt": "2dbb034c-fd3b-4aff-90e0-569ca9fe8a54",
         "finishedAt": "2026-10-30T06:12:14.750Z"
       },
-      "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\2dbb034c-fd3b-4aff-90e0-569ca9fe8a54.log",
+      "evidence": "Chrome discovered duplicate source IDs and misassociated form label/error target; 32 automated tests missed real DOM issue. Rework required.",
       "review": {
         "by": "ChatGPT",
         "passed": false,
-        "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
-        "time": "2026-10-30T05:44:58.319Z"
+        "evidence": "Chrome discovered duplicate source IDs and misassociated form label/error target; 32 automated tests missed real DOM issue. Rework required.",
+        "time": "2026-10-30T06:12:51.707Z"
       },
       "previousRequests": [
         {
@@ -4333,6 +4341,14 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
         "state": "needs_review",
         "revision": 25
       }
+    },
+    "demo001:v2:browser-review": {
+      "digest": "2ca237a9e33efe3f5a9c17c8d0672238f75c2e50620fa3ac891fdf618e761475",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "failed",
+        "revision": 26
+      }
     }
   },
   "events": [
@@ -4902,6 +4918,13 @@ Updated: 2026-10-30T06:12:14.750Z · 115 tracked commitments
       "type": "finish",
       "time": "2026-10-30T06:12:14.750Z",
       "actor": "Acer reconciler"
+    },
+    {
+      "opId": "demo001:v2:browser-review",
+      "taskId": "DEMO-001-BUILD",
+      "type": "review",
+      "time": "2026-10-30T06:12:51.707Z",
+      "actor": "ChatGPT"
     }
   ]
 }
