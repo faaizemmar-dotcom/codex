@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
+Updated: 2026-10-30T05:43:06.881Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | claimed | ChatGPT / Codex CLI | Main Cloud Coordinator submits only locally registered demo001-codex-build-v1 at exact digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530; Acer bridge owns claim/execution | Current supervised demo; no periodic automation |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | running | ChatGPT / Codex CLI | Main Cloud Coordinator submits only locally registered demo001-codex-build-v1 at exact digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530; Acer bridge owns claim/execution | Current supervised demo; no periodic automation |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:43:02.963Z",
+  "updatedAt": "2026-10-30T05:43:06.881Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3306,11 +3306,11 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "claimed",
+      "state": "running",
       "nextAction": "Main Cloud Coordinator submits only locally registered demo001-codex-build-v1 at exact digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530; Acer bridge owns claim/execution",
       "acceptance": "Implement BRIEF A1-A9, ACCEPTANCE-DETAILS revision 1, Grok DESIGN v1.3; meaningful tests, committed source and honest delivery evidence; independent review required",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 4,
+      "revision": 5,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3343,9 +3343,17 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
           "time": "2026-10-30T05:43:02.963Z",
           "state": "claimed",
           "evidence": null
+        },
+        {
+          "opId": "bridge:demo001:cloud:build:submit:start",
+          "type": "start",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T05:43:06.881Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T05:43:02.963Z",
+      "updatedAt": "2026-10-30T05:43:06.881Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly authorized zero-additional-spend isolated sample workflow; one existing Codex CLI execution with normal permission gates, no final website change",
       "executionRequest": {
@@ -3364,7 +3372,7 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
         "claimedAt": "2026-10-30T05:43:02.963Z",
         "heartbeatAt": "2026-10-30T05:43:02.963Z",
         "expiresAt": "2026-10-30T06:13:02.963Z",
-        "receipt": null
+        "receipt": "5cc28d4b-f64d-4993-abcd-eebf53a6cf6f"
       }
     },
     {
@@ -3844,6 +3852,14 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
         "state": "claimed",
         "revision": 4
       }
+    },
+    "bridge:demo001:cloud:build:submit:start": {
+      "digest": "8b13d839fbe0b51f390987c3789c3c3df2f735d518934e1285bff20a0d9805d0",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "running",
+        "revision": 5
+      }
     }
   },
   "events": [
@@ -4216,6 +4232,13 @@ Updated: 2026-10-30T05:43:02.963Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "claim",
       "time": "2026-10-30T05:43:02.963Z",
+      "actor": "Acer bridge"
+    },
+    {
+      "opId": "bridge:demo001:cloud:build:submit:start",
+      "taskId": "DEMO-001-BUILD",
+      "type": "start",
+      "time": "2026-10-30T05:43:06.881Z",
       "actor": "Acer bridge"
     }
   ]
