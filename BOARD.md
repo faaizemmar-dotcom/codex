@@ -4,13 +4,12 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
 
 ## Needs attention
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| ARCH-04 | One shared online task board | blocked | UNKNOWN (no owner assigned) | Design/spec | UNKNOWN |
 | ARCH-08 | Budgets | blocked | Finance & Admin | Founder sets budgets | UNKNOWN |
 | WEB-08 | P6 tag hidden &lt;430px | blocked | Faaiz | Faaiz confirm | UNKNOWN |
 | WEB-09 | P9 two-column cards (spec: directive-003/P9-card-titles-768-spec.md) | blocked | Faaiz | Faaiz confirm | UNKNOWN |
@@ -29,6 +28,12 @@ Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Ready and in progress
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| ARCH-04 | One shared online task board | needs_review | UNKNOWN (no owner assigned) | Design/spec | UNKNOWN |
 
 ## Captured for triage
 
@@ -138,7 +143,7 @@ Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T03:52:37.590Z",
+  "updatedAt": "2026-10-30T04:00:01.222Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -221,14 +226,23 @@ Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
       "source": "t79u",
       "owner": "UNKNOWN (no owner assigned)",
       "workKind": "unclassified",
-      "state": "blocked",
+      "state": "needs_review",
       "reportedStatus": "blocked: approved direction, NOT implemented",
       "verification": "Imported report; see source and corrections",
       "nextAction": "Design/spec",
       "checkpoint": "UNKNOWN",
       "acceptance": "",
-      "revision": 0,
-      "history": [],
+      "revision": 1,
+      "history": [
+        {
+          "opId": "setup-progress-v1:ARCH-04:submit_evidence",
+          "type": "submit_evidence",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:01.222Z",
+          "state": "needs_review",
+          "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST."
+        }
+      ],
       "sourceRecord": {
         "ID": "ARCH-04",
         "Decision": "One shared online task board",
@@ -238,7 +252,9 @@ Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
         "Exists vs missing": "Exists: none. Stale Command Board only (see AGT-08)",
         "Next action": "Design/spec",
         "Checkpoint (IST)": "UNKNOWN"
-      }
+      },
+      "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST.",
+      "updatedAt": "2026-10-30T04:00:01.222Z"
     },
     {
       "id": "ARCH-05",
@@ -2819,6 +2835,14 @@ Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
         "state": "done",
         "revision": 6
       }
+    },
+    "setup-progress-v1:ARCH-04:submit_evidence": {
+      "digest": "eaa25cf0b825bccf152f9bff191452064566fdbaf8e27c49ab3d5045ea14a60e",
+      "result": {
+        "taskId": "ARCH-04",
+        "state": "needs_review",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -2862,6 +2886,13 @@ Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
       "taskId": "SETUP-001",
       "type": "review",
       "time": "2026-10-30T03:52:37.590Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:ARCH-04:submit_evidence",
+      "taskId": "ARCH-04",
+      "type": "submit_evidence",
+      "time": "2026-10-30T04:00:01.222Z",
       "actor": "ChatGPT"
     }
   ]
