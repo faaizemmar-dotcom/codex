@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
+Updated: 2026-10-30T03:52:00.510Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -34,7 +34,7 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | claimed | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
+| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | running | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 
 ## Captured for triage
 
@@ -143,7 +143,7 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T03:51:56.120Z",
+  "updatedAt": "2026-10-30T03:52:00.510Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2698,11 +2698,11 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
       "source": "Founder authorization: complete workflow setup, 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "claimed",
+      "state": "running",
       "nextAction": "Dispatch installed Node with a harmless output command",
       "acceptance": "One queue job prints FAAI_BOARD_ACER_OK; repeated dispatch returns same job; independent review passes",
       "checkpoint": "This setup run",
-      "revision": 3,
+      "revision": 4,
       "history": [
         {
           "opId": "setup-001:intake",
@@ -2727,9 +2727,17 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
           "time": "2026-10-30T03:51:56.120Z",
           "state": "claimed",
           "evidence": null
+        },
+        {
+          "opId": "setup-001-dispatch:start",
+          "type": "start",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T03:52:00.510Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T03:51:56.120Z",
+      "updatedAt": "2026-10-30T03:52:00.510Z",
       "authorization": "Founder requested workflow completion; harmless read-only verification",
       "attempt": {
         "token": "5cd829a4-343e-4435-8768-597faac74330",
@@ -2739,7 +2747,7 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
         "claimedAt": "2026-10-30T03:51:56.120Z",
         "heartbeatAt": "2026-10-30T03:51:56.120Z",
         "expiresAt": "2026-10-30T04:21:56.120Z",
-        "receipt": null
+        "receipt": "5bd02937-4f1c-4cd3-8e71-7bc5453c717a"
       }
     }
   ],
@@ -2768,6 +2776,14 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
         "state": "claimed",
         "revision": 3
       }
+    },
+    "setup-001-dispatch:start": {
+      "digest": "38b9e82525a1bb249c5b476b4a65fed2a552684c821a0663958c9ae8d3218adf",
+      "result": {
+        "taskId": "SETUP-001",
+        "state": "running",
+        "revision": 4
+      }
     }
   },
   "events": [
@@ -2790,6 +2806,13 @@ Updated: 2026-10-30T03:51:56.120Z · 107 tracked commitments
       "taskId": "SETUP-001",
       "type": "claim",
       "time": "2026-10-30T03:51:56.120Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-001-dispatch:start",
+      "taskId": "SETUP-001",
+      "type": "start",
+      "time": "2026-10-30T03:52:00.510Z",
       "actor": "ChatGPT"
     }
   ]
