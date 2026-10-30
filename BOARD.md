@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:26:29.491Z · 112 tracked commitments
+Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
 
 ## Needs attention
 
@@ -82,6 +82,7 @@ Updated: 2026-10-30T05:26:29.491Z · 112 tracked commitments
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | captured | ChatGPT | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | captured | Alfred / figma bro | Triage | Current supervised demo; no periodic automation |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | captured | ChatGPT / Codex CLI | Triage | Current supervised demo; no periodic automation |
 
 ## Paused or closed
 
@@ -143,7 +144,7 @@ Updated: 2026-10-30T05:26:29.491Z · 112 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:26:29.491Z",
+  "updatedAt": "2026-10-30T05:26:32.516Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3232,6 +3233,29 @@ Updated: 2026-10-30T05:26:29.491Z · 112 tracked commitments
         }
       ],
       "updatedAt": "2026-10-30T05:26:29.491Z"
+    },
+    {
+      "id": "DEMO-001-BUILD",
+      "title": "One Codex CLI implementation through Acer queue",
+      "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
+      "owner": "ChatGPT / Codex CLI",
+      "workKind": "approved-design",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "Current supervised demo; no periodic automation",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "demo001:intake:DEMO-001-BUILD",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:26:32.516Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T05:26:32.516Z"
     }
   ],
   "operations": {
@@ -3574,6 +3598,14 @@ Updated: 2026-10-30T05:26:29.491Z · 112 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "demo001:intake:DEMO-001-BUILD": {
+      "digest": "a5af863c6f3d1758f839fad91ffc19a21ec09cc920139066325b8efd31d29b6a",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3869,6 +3901,13 @@ Updated: 2026-10-30T05:26:29.491Z · 112 tracked commitments
       "taskId": "DEMO-001-DESIGN",
       "type": "intake",
       "time": "2026-10-30T05:26:29.491Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:intake:DEMO-001-BUILD",
+      "taskId": "DEMO-001-BUILD",
+      "type": "intake",
+      "time": "2026-10-30T05:26:32.516Z",
       "actor": "ChatGPT"
     }
   ]
