@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
+Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
 
 ## Needs attention
 
@@ -38,7 +38,7 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | running | Grok QA under ChatGPT | Grok QA bounded urgent review received through Alfred at11:51:54 IST | Current explicitly resumed supervised run |
 | STUDIO-002 | Install archived bot knowledge and terminal entry point on D | running | ChatGPT | Install D-local terminal studio and verify without paid model calls | Current local installation run |
-| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | running | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
+| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | needs_review | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
 
 ## Captured for triage
 
@@ -153,7 +153,7 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T07:38:17.193Z",
+  "updatedAt": "2026-10-30T07:38:53.231Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3890,11 +3890,11 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
       "source": "Explicit local deployment acceptance check; no AI/model calls",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "running",
+      "state": "needs_review",
       "nextAction": "Run the locally registered no-model installation verification profile once",
       "acceptance": "FAAI_TERMINAL_STUDIO_INSTALL_OK; archive and skill hashes pass; six core /23 bot profiles; source-pinned selected packet; no model or external action",
       "checkpoint": "This installation run",
-      "revision": 5,
+      "revision": 6,
       "history": [
         {
           "opId": "studio002:check:intake",
@@ -3935,9 +3935,17 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
           "time": "2026-10-30T07:38:17.193Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "finish:6b6e1391-54a0-447d-949d-13d72b167cb2:e7b9b368-3764-4c6a-891b-caaeecd64035",
+          "type": "finish",
+          "actor": "Acer reconciler",
+          "time": "2026-10-30T07:38:53.231Z",
+          "state": "needs_review",
+          "evidence": "Queue job e7b9b368-3764-4c6a-891b-caaeecd64035; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\e7b9b368-3764-4c6a-891b-caaeecd64035.log"
         }
       ],
-      "updatedAt": "2026-10-30T07:38:17.193Z",
+      "updatedAt": "2026-10-30T07:38:53.231Z",
       "authorization": "Founder-approved local deployment verification only; no model inference, spending, deployment or client action",
       "executionRequest": {
         "profile": "terminal-studio-install-check-v1",
@@ -3955,8 +3963,10 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
         "claimedAt": "2026-10-30T07:38:12.881Z",
         "heartbeatAt": "2026-10-30T07:38:12.881Z",
         "expiresAt": "2026-10-30T08:08:12.881Z",
-        "receipt": "e7b9b368-3764-4c6a-891b-caaeecd64035"
-      }
+        "receipt": "e7b9b368-3764-4c6a-891b-caaeecd64035",
+        "finishedAt": "2026-10-30T07:38:53.231Z"
+      },
+      "evidence": "Queue job e7b9b368-3764-4c6a-891b-caaeecd64035; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\e7b9b368-3764-4c6a-891b-caaeecd64035.log"
     }
   ],
   "operations": {
@@ -4802,6 +4812,14 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
         "state": "running",
         "revision": 5
       }
+    },
+    "finish:6b6e1391-54a0-447d-949d-13d72b167cb2:e7b9b368-3764-4c6a-891b-caaeecd64035": {
+      "digest": "3935f3b1e70f10fe6122248f213035578cdc11aa039ed8aa97895e2e59e6bca5",
+      "result": {
+        "taskId": "STUDIO-002-CHECK",
+        "state": "needs_review",
+        "revision": 6
+      }
     }
   },
   "events": [
@@ -5532,6 +5550,13 @@ Updated: 2026-10-30T07:38:17.193Z · 117 tracked commitments
       "type": "start",
       "time": "2026-10-30T07:38:17.193Z",
       "actor": "Acer bridge"
+    },
+    {
+      "opId": "finish:6b6e1391-54a0-447d-949d-13d72b167cb2:e7b9b368-3764-4c6a-891b-caaeecd64035",
+      "taskId": "STUDIO-002-CHECK",
+      "type": "finish",
+      "time": "2026-10-30T07:38:53.231Z",
+      "actor": "Acer reconciler"
     }
   ]
 }
