@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
+Updated: 2026-10-30T04:24:11.406Z · 110 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| STUDIO-001 | Research and build AI-studio agent skills and role bindings | ready | ChatGPT | Research and build portable skills without changing website, gates or queue | This build; precise external blockers remain visible |
+| STUDIO-001 | Research and build AI-studio agent skills and role bindings | claimed | ChatGPT | Research and build portable skills without changing website, gates or queue | This build; precise external blockers remain visible |
 
 ## Captured for triage
 
@@ -146,7 +146,7 @@ Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:24:08.560Z",
+  "updatedAt": "2026-10-30T04:24:11.406Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3098,11 +3098,11 @@ Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
       "source": "Founder request 30 October 2026: engineering-suite-research, CrewAI skills, apps/websites/automations/AI/Instagram-Meta",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "ready",
+      "state": "claimed",
       "nextAction": "Research and build portable skills without changing website, gates or queue",
       "acceptance": "Primary-source research; validated reusable skills; existing-role mappings; runtime capability checks; routing and handoff tests; cloud/Alfred adoption or precise blockers",
       "checkpoint": "This build; precise external blockers remain visible",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "studio001:intake",
@@ -3119,10 +3119,28 @@ Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
           "time": "2026-10-30T04:24:08.560Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "studio001:claim",
+          "type": "claim",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:24:11.406Z",
+          "state": "claimed",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:24:08.560Z",
-      "authorization": "Founder explicitly requested research then final build"
+      "updatedAt": "2026-10-30T04:24:11.406Z",
+      "authorization": "Founder explicitly requested research then final build",
+      "attempt": {
+        "token": "146ab3c8-0222-4f85-b024-8241b8a1900d",
+        "executor": "acer",
+        "owner": "ChatGPT",
+        "commandHash": "bounded-local-studio-skill-build-v1",
+        "claimedAt": "2026-10-30T04:24:11.406Z",
+        "heartbeatAt": "2026-10-30T04:24:11.406Z",
+        "expiresAt": "2026-10-30T04:54:11.406Z",
+        "receipt": null
+      }
     }
   ],
   "operations": {
@@ -3400,6 +3418,15 @@ Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
         "state": "ready",
         "revision": 2
       }
+    },
+    "studio001:claim": {
+      "digest": "8dced204c9251dc934a958fc99c9353f1434c114550837e5d9a4fc850e0aa87c",
+      "result": {
+        "taskId": "STUDIO-001",
+        "token": "146ab3c8-0222-4f85-b024-8241b8a1900d",
+        "state": "claimed",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -3639,6 +3666,13 @@ Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
       "taskId": "STUDIO-001",
       "type": "ready",
       "time": "2026-10-30T04:24:08.560Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio001:claim",
+      "taskId": "STUDIO-001",
+      "type": "claim",
+      "time": "2026-10-30T04:24:11.406Z",
       "actor": "ChatGPT"
     }
   ]
