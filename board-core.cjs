@@ -24,6 +24,7 @@ function apply(board,op,now=new Date()){
       case 'claim':
         state('ready');if(!['acer','cloud','grok'].includes(op.executor))throw Error('Unknown executor');
         if(task.workKind==='visual'&&op.executor!=='grok')throw Error('Visual decisions belong to Grok');
+        if(task.attempt)(task.previousAttempts??=[]).push(structuredClone(task.attempt));
         task.attempt={token:crypto.randomUUID(),executor:op.executor,owner:op.actor,commandHash:op.commandHash||null,claimedAt:time,heartbeatAt:time,expiresAt:new Date(now.getTime()+30*60000).toISOString(),receipt:null};task.state='claimed';result.token=task.attempt.token;break;
       case 'start':
         state('claimed','running');token(true);required(op.receipt,'receipt');if(task.attempt.receipt&&task.attempt.receipt!==op.receipt)throw Error('Attempt already has a different execution receipt');task.attempt.receipt=op.receipt;task.state='running';break;
@@ -31,6 +32,8 @@ function apply(board,op,now=new Date()){
         state('claimed','running');token(true);task.attempt.heartbeatAt=time;task.attempt.expiresAt=new Date(now.getTime()+30*60000).toISOString();break;
       case 'finish':
         state('claimed','running');token();if(!['needs_review','failed','interrupted'].includes(op.outcome))throw Error('Invalid outcome');task.evidence=required(op.evidence,'evidence');task.state=op.outcome;task.attempt.finishedAt=time;break;
+      case 'submit_evidence':
+        state('captured','ready','blocked');task.evidence=required(op.evidence,'evidence');task.state='needs_review';break;
       case 'review':
         state('needs_review');task.evidence=required(op.evidence,'evidence');if(typeof op.passed!=='boolean')throw Error('passed must be boolean');task.review={by:op.actor,passed:op.passed,evidence:op.evidence,time};task.state=op.passed?'done':'failed';break;
       case 'recover':

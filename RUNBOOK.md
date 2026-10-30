@@ -7,6 +7,8 @@ Write a UTF-8 JSON operation file, then run `node board.cjs op file.json`. Every
 
 Intake adds `title`, `source`, `owner`, `workKind` (`technical`, `visual`, or `approved-design`) and a checkpoint. `ready` requires explicit `authorization`, `acceptance`, `nextAction`. Merely importing an old plan does not authorize it. Terminal failures and blocked intake remain visible. Paused work requires a specific resume authorization. Cancelled/superseded work requires a successor record and fresh scope, never silent reactivation.
 
+For an already-produced artifact or a documented decision, `submit_evidence` records concrete proof and moves captured/ready/blocked to needs_review. A separate `review` records the reviewer, evidence and passed boolean. This avoids fabricating an execution receipt for documentation work.
+
 ## Acer execution
 Use the existing D:\FA-ai-Labs\operations\tools.json executables and queue-compatible job spec: title, owner, absolute cwd, absolute executable, string args array, acceptance, timeoutSeconds. For Codex/Claude use their normal CLI permission settings and scoped prompts; never add permission-bypass flags. Capture the reviewed scope before submitting any business task.
 
