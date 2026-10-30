@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
 
 ## Needs attention
 
@@ -81,6 +81,7 @@ Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify actual cloud startup and supported board/Alfred/Acer access; no background timer | Current setup run; pause on external blocker |
+| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | captured | ChatGPT | Triage | Current setup run |
 
 ## Paused or closed
 
@@ -138,7 +139,7 @@ Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:22.472Z",
+  "updatedAt": "2026-10-30T04:00:25.408Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2854,6 +2855,29 @@ Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
         "evidence": "Independently inspected queue log: exactly FAAI_BOARD_ACER_OK, exit 0. Repeated dispatch returned the same job ID 5bd02937-4f1c-4cd3-8e71-7bc5453c717a; only one matching attempt exists.",
         "time": "2026-10-30T03:52:37.590Z"
       }
+    },
+    {
+      "id": "SETUP-002",
+      "title": "Bootstrap and verify the main Codex Cloud coordinator",
+      "source": "Founder request to create main cloud agent; browser submission 30 October 2026",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "Current setup run",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "setup-progress-v1:SETUP-002:intake",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:25.408Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T04:00:25.408Z"
     }
   ],
   "operations": {
@@ -2969,6 +2993,14 @@ Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "setup-progress-v1:SETUP-002:intake": {
+      "digest": "7af847a7ba29b8aae9dee928fa0442c8d6f46dab04a5b0742ceac493f680c193",
+      "result": {
+        "taskId": "SETUP-002",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3068,6 +3100,13 @@ Updated: 2026-10-30T04:00:22.472Z · 107 tracked commitments
       "taskId": "AUD-06",
       "type": "note",
       "time": "2026-10-30T04:00:22.472Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:SETUP-002:intake",
+      "taskId": "SETUP-002",
+      "type": "intake",
+      "time": "2026-10-30T04:00:25.408Z",
       "actor": "ChatGPT"
     }
   ]
