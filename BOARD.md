@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
+Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
 
 ## Needs attention
 
@@ -146,7 +146,7 @@ Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:24:14.285Z",
+  "updatedAt": "2026-10-30T04:42:46.674Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3102,7 +3102,7 @@ Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
       "nextAction": "Research and build portable skills without changing website, gates or queue",
       "acceptance": "Primary-source research; validated reusable skills; existing-role mappings; runtime capability checks; routing and handoff tests; cloud/Alfred adoption or precise blockers",
       "checkpoint": "This build; precise external blockers remain visible",
-      "revision": 4,
+      "revision": 5,
       "history": [
         {
           "opId": "studio001:intake",
@@ -3135,9 +3135,17 @@ Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
           "time": "2026-10-30T04:24:14.285Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "studio001:heartbeat:1",
+          "type": "heartbeat",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:42:46.674Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:24:14.285Z",
+      "updatedAt": "2026-10-30T04:42:46.674Z",
       "authorization": "Founder explicitly requested research then final build",
       "attempt": {
         "token": "146ab3c8-0222-4f85-b024-8241b8a1900d",
@@ -3145,8 +3153,8 @@ Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
         "owner": "ChatGPT",
         "commandHash": "bounded-local-studio-skill-build-v1",
         "claimedAt": "2026-10-30T04:24:11.406Z",
-        "heartbeatAt": "2026-10-30T04:24:11.406Z",
-        "expiresAt": "2026-10-30T04:54:11.406Z",
+        "heartbeatAt": "2026-10-30T04:42:46.674Z",
+        "expiresAt": "2026-10-30T05:12:46.674Z",
         "receipt": "ChatGPT local coordination chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5; control repository build"
       }
     }
@@ -3443,6 +3451,14 @@ Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
         "state": "running",
         "revision": 4
       }
+    },
+    "studio001:heartbeat:1": {
+      "digest": "566330473c69c448d3b0ed12baf10e6974a6991ea9c468cf774855b28bf2ab95",
+      "result": {
+        "taskId": "STUDIO-001",
+        "state": "running",
+        "revision": 5
+      }
     }
   },
   "events": [
@@ -3696,6 +3712,13 @@ Updated: 2026-10-30T04:24:14.285Z · 110 tracked commitments
       "taskId": "STUDIO-001",
       "type": "start",
       "time": "2026-10-30T04:24:14.285Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio001:heartbeat:1",
+      "taskId": "STUDIO-001",
+      "type": "heartbeat",
+      "time": "2026-10-30T04:42:46.674Z",
       "actor": "ChatGPT"
     }
   ]
