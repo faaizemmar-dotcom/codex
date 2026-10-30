@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: A1: exactly six approved fixtures, two per status, UTC and synthetic contacts
+ok 1 - A1: exactly six approved fixtures, two per status, UTC and synthetic contacts
+  ---
+  duration_ms: 6.8944
+  type: 'test'
+  ...
+# Subtest: A2: valid input trims and collapses payload; immutable New record and time
+ok 2 - A2: valid input trims and collapses payload; immutable New record and time
+  ---
+  duration_ms: 0.5791
+  type: 'test'
+  ...
+# Subtest: A2: every required blank rejected together without mutation
+ok 3 - A2: every required blank rejected together without mutation
+  ---
+  duration_ms: 0.3798
+  type: 'test'
+  ...
+# Subtest: A2: contact and event ID boundaries, enumerated fields
+ok 4 - A2: contact and event ID boundaries, enumerated fields
+  ---
+  duration_ms: 0.4998
+  type: 'test'
+  ...
+# Subtest: A3: same normalized payload is no-op despite received time/status change
+ok 5 - A3: same normalized payload is no-op despite received time/status change
+  ---
+  duration_ms: 1.1645
+  type: 'test'
+  ...
+# Subtest: A3: changed payload conflict lists fields; case-sensitive IDs remain distinct
+ok 6 - A3: changed payload conflict lists fields; case-sensitive IDs remain distinct
+  ---
+  duration_ms: 0.2812
+  type: 'test'
+  ...
+# Subtest: A4: case-insensitive search across each field intersects both filters; global counts
+ok 7 - A4: case-insensitive search across each field intersects both filters; global counts
+  ---
+  duration_ms: 17.4043
+  type: 'test'
+  ...
+# Subtest: A4: newest-first ordering and forward-only transition including terminal Booked
+ok 8 - A4: newest-first ordering and forward-only transition including terminal Booked
+  ---
+  duration_ms: 0.6011
+  type: 'test'
+  ...
+# Subtest: A4/A6: one versioned snapshot survives refresh with UI, records and failed ledger
+ok 9 - A4/A6: one versioned snapshot survives refresh with UI, records and failed ledger
+  ---
+  duration_ms: 0.7649
+  type: 'test'
+  ...
+# Subtest: A4: storage failure never changes durable snapshot or caller state
+ok 10 - A4: storage failure never changes durable snapshot or caller state
+  ---
+  duration_ms: 0.5053
+  type: 'test'
+  ...
+# Subtest: A4: corrupt, unsupported and malformed snapshots preserved, no automatic overwrite
+ok 11 - A4: corrupt, unsupported and malformed snapshots preserved, no automatic overwrite
+  ---
+  duration_ms: 0.4264
+  type: 'test'
+  ...
+# Subtest: A5: exact deterministic templates for all statuses and UTC date independent of clock
+ok 12 - A5: exact deterministic templates for all statuses and UTC date independent of clock
+  ---
+  duration_ms: 0.3207
+  type: 'test'
+  ...
+# Subtest: A6: deliberate first failure, same-op retry success, repeated success is no-op
+ok 13 - A6: deliberate first failure, same-op retry success, repeated success is no-op
+  ---
+  duration_ms: 0.6224
+  type: 'test'
+  ...
+# Subtest: A6: lost acknowledgement persists effect and refresh retry reconciles exactly once
+ok 14 - A6: lost acknowledgement persists effect and refresh retry reconciles exactly once
+  ---
+  duration_ms: 0.9329
+  type: 'test'
+  ...
+# Subtest: A6: rejected persistence of mock effect leaves failed operation safely retryable
+ok 15 - A6: rejected persistence of mock effect leaves failed operation safely retryable
+  ---
+  duration_ms: 1.2034
+  type: 'test'
+  ...
+# Subtest: A7: CSV exact header, visible-only export and RFC4180 quoting
+ok 16 - A7: CSV exact header, visible-only export and RFC4180 quoting
+  ---
+  duration_ms: 0.8047
+  type: 'test'
+  ...
+# Subtest: A7: all formula prefixes escaped, including whitespace before markers and controls
+ok 17 - A7: all formula prefixes escaped, including whitespace before markers and controls
+  ---
+  duration_ms: 1.4673
+  type: 'test'
+  ...
+# Subtest: A7: cancel is non-mutating; confirmed seed reset clears history and UI
+ok 18 - A7: cancel is non-mutating; confirmed seed reset clears history and UI
+  ---
+  duration_ms: 3.2534
+  type: 'test'
+  ...
+# Subtest: A8: approved design hash is pinned and text/control contrast reaches requirements
+ok 19 - A8: approved design hash is pinned and text/control contrast reaches requirements
+  ---
+  duration_ms: 19.1348
+  type: 'test'
+  ...
+# Subtest: A5/A8: source safeguards and responsive/focus hooks exist (not browser evidence)
+ok 20 - A5/A8: source safeguards and responsive/focus hooks exist (not browser evidence)
+  ---
+  duration_ms: 2.4228
+  type: 'test'
+  ...
+# Subtest: A9: localhost HTTP serves only allowlisted app assets, no traversal or repository exposure
+ok 21 - A9: localhost HTTP serves only allowlisted app assets, no traversal or repository exposure
+  ---
+  duration_ms: 109.8895
+  type: 'test'
+  ...
+# Subtest: A2/A8 regression: unique connected IDs and associated form labels/errors through reopen
+ok 22 - A2/A8 regression: unique connected IDs and associated form labels/errors through reopen
+  ---
+  duration_ms: 48.7537
+  type: 'test'
+  ...
+# Subtest: A2 regression: source-only validation focuses form source and preserves toolbar filter
+ok 23 - A2 regression: source-only validation focuses form source and preserves toolbar filter
+  ---
+  duration_ms: 15.2372
+  type: 'test'
+  ...
+# Subtest: A1/A2/A3 UI: six rows, first invalid focus, plain-text add, duplicate and conflict
+ok 24 - A1/A2/A3 UI: six rows, first invalid focus, plain-text add, duplicate and conflict
+  ---
+  duration_ms: 25.1822
+  type: 'test'
+  ...
+# Subtest: A4 UI: storage write error rolls back, Try again commits pending filter
+ok 25 - A4 UI: storage write error rolls back, Try again commits pending filter
+  ---
+  duration_ms: 7.5302
+  type: 'test'
+  ...
+# Subtest: A4 UI: corrupt storage is untouched until confirmed reset; Escape cancels
+ok 26 - A4 UI: corrupt storage is untouched until confirmed reset; Escape cancels
+  ---
+  duration_ms: 4.5628
+  type: 'test'
+  ...
+# Subtest: A6 UI: same sync DOM button survives failure, unknown outcome and reconciliation with focus
+ok 27 - A6 UI: same sync DOM button survives failure, unknown outcome and reconciliation with focus
+  ---
+  duration_ms: 9.0621
+  type: 'test'
+  ...
+# Subtest: A6 UI: refresh with lost acknowledgement reconciles existing effect
+ok 28 - A6 UI: refresh with lost acknowledgement reconciles existing effect
+  ---
+  duration_ms: 3.7761
+  type: 'test'
+  ...
+# Subtest: A7 UI: reset Cancel preserves ledger and records; confirm clears and returns focus
+ok 29 - A7 UI: reset Cancel preserves ledger and records; confirm clears and returns focus
+  ---
+  duration_ms: 14.4383
+  type: 'test'
+  ...
+# Subtest: A7 UI: failed reset keeps previous durable state and exposes recovery
+ok 30 - A7 UI: failed reset keeps previous durable state and exposes recovery
+  ---
+  duration_ms: 9.2301
+  type: 'test'
+  ...
+# Subtest: A8 UI: listbox roving focus Home/End/Arrows and Enter, mobile back focus
+ok 31 - A8 UI: listbox roving focus Home/End/Arrows and Enter, mobile back focus
+  ---
+  duration_ms: 10.3954
+  type: 'test'
+  ...
+# Subtest: A4 UI: status controls roll back rejected write and advance only after retry saves
+ok 32 - A4 UI: status controls roll back rejected write and advance only after retry saves
+  ---
+  duration_ms: 13.9319
+  type: 'test'
+  ...
+# Subtest: A6 UI: storage failure during retry preserves failed state and actionable same button
+ok 33 - A6 UI: storage failure during retry preserves failed state and actionable same button
+  ---
+  duration_ms: 14.1411
+  type: 'test'
+  ...
+# Subtest: A6/A7 UI: confirmed reset cancels an in-flight simulated sync without resurrecting history
+ok 34 - A6/A7 UI: confirmed reset cancels an in-flight simulated sync without resurrecting history
+  ---
+  duration_ms: 9.9578
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 447.4448
