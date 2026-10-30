@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
+Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -29,7 +29,7 @@ Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | blocked | ChatGPT / Grok QA | Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion. | Current explicitly resumed supervised run |
-| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | On explicit user resume: resolve normal Codex worktree write gate, build and independently test; Alfred reconciles actual QA/Client Support recipient receipts before delivery. | Externally blocked; hourly follow-up PAUSED; no automatic retry |
+| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion. | Current explicitly resumed supervised run |
 
 ## Ready and in progress
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:01:54.831Z",
+  "updatedAt": "2026-10-30T06:01:58.242Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3519,10 +3519,10 @@ Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
       "owner": "Alfred",
       "workKind": "technical",
       "state": "blocked",
-      "nextAction": "On explicit user resume: resolve normal Codex worktree write gate, build and independently test; Alfred reconciles actual QA/Client Support recipient receipts before delivery.",
+      "nextAction": "Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion.",
       "acceptance": "",
-      "checkpoint": "Externally blocked; hourly follow-up PAUSED; no automatic retry",
-      "revision": 3,
+      "checkpoint": "Current explicitly resumed supervised run",
+      "revision": 4,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-HANDOFF",
@@ -3547,9 +3547,17 @@ Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
           "time": "2026-10-30T05:50:20.664Z",
           "state": "blocked",
           "evidence": "Final report control commit 2b61344; Alfred saved sample source 02a7b9e, paths and queue blocker 11:16:43 IST; cloud readback 11:17. Client Support recipient reply not observed; QA failure-handoff reply pending direct verification. No delivery or timers."
+        },
+        {
+          "opId": "demo001:v2:dependency:DEMO-001-HANDOFF",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T06:01:58.242Z",
+          "state": "blocked",
+          "evidence": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026."
         }
       ],
-      "updatedAt": "2026-10-30T05:50:20.664Z",
+      "updatedAt": "2026-10-30T06:01:58.242Z",
       "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
     }
   ],
@@ -4095,6 +4103,14 @@ Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
         "state": "blocked",
         "revision": 3
       }
+    },
+    "demo001:v2:dependency:DEMO-001-HANDOFF": {
+      "digest": "df9ad3db72b4c978fc5a1dbca16daa73f3b8a17a7335a0d8b66586559acfc6f0",
+      "result": {
+        "taskId": "DEMO-001-HANDOFF",
+        "state": "blocked",
+        "revision": 4
+      }
     }
   },
   "events": [
@@ -4565,6 +4581,13 @@ Updated: 2026-10-30T06:01:54.831Z · 115 tracked commitments
       "taskId": "DEMO-001-QA",
       "type": "note",
       "time": "2026-10-30T06:01:54.831Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:v2:dependency:DEMO-001-HANDOFF",
+      "taskId": "DEMO-001-HANDOFF",
+      "type": "note",
+      "time": "2026-10-30T06:01:58.242Z",
       "actor": "ChatGPT"
     }
   ]
