@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
+Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
 
 ## Needs attention
 
@@ -37,6 +37,7 @@ Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | running | Grok QA under ChatGPT | Grok QA bounded urgent review received through Alfred at11:51:54 IST | Current explicitly resumed supervised run |
+| STUDIO-002 | Install archived bot knowledge and terminal entry point on D | running | ChatGPT | Install D-local terminal studio and verify without paid model calls | Current local installation run |
 
 ## Captured for triage
 
@@ -151,7 +152,7 @@ Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:26:10.757Z",
+  "updatedAt": "2026-10-30T07:33:11.022Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3823,6 +3824,64 @@ Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
       ],
       "updatedAt": "2026-10-30T06:01:58.242Z",
       "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
+    },
+    {
+      "id": "STUDIO-002",
+      "title": "Install archived bot knowledge and terminal entry point on D",
+      "source": "Founder 30 Oct authorized terminal use and D installation; preserve final website and existing gates",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "running",
+      "nextAction": "Install D-local terminal studio and verify without paid model calls",
+      "acceptance": "Verified archive import; six core and preserved specialists; existing CLI/queue reuse; guarded task packets/submission; offline and no-model queue checks; precise cloud/auth limitations; no final website or permission changes",
+      "checkpoint": "Current local installation run",
+      "revision": 4,
+      "history": [
+        {
+          "opId": "studio002:local-install:intake",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:33:11.004Z",
+          "state": "captured",
+          "evidence": null
+        },
+        {
+          "opId": "studio002:local-install:ready",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:33:11.013Z",
+          "state": "ready",
+          "evidence": null
+        },
+        {
+          "opId": "studio002:local-install:claim",
+          "type": "claim",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:33:11.014Z",
+          "state": "claimed",
+          "evidence": null
+        },
+        {
+          "opId": "studio002:local-install:start",
+          "type": "start",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:33:11.022Z",
+          "state": "running",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T07:33:11.022Z",
+      "authorization": "Founder explicitly approved terminal use and local D installation in this chat",
+      "attempt": {
+        "token": "9a284511-c7ee-4f27-bdd8-539ac8057ae7",
+        "executor": "acer",
+        "owner": "ChatGPT",
+        "commandHash": "local-terminal-studio-install-v1",
+        "claimedAt": "2026-10-30T07:33:11.014Z",
+        "heartbeatAt": "2026-10-30T07:33:11.014Z",
+        "expiresAt": "2026-10-30T08:03:11.014Z",
+        "receipt": "ChatGPT local installation chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5"
+      }
     }
   ],
   "operations": {
@@ -4594,6 +4653,39 @@ Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
         "state": "running",
         "revision": 6
       }
+    },
+    "studio002:local-install:intake": {
+      "digest": "390f924dc2eb41e62aae7118237cc76e29e3448281231758a27858406483154e",
+      "result": {
+        "taskId": "STUDIO-002",
+        "state": "captured",
+        "revision": 1
+      }
+    },
+    "studio002:local-install:ready": {
+      "digest": "08a209a3a15fe74428f2bf629f5d728e461ba68db15cf04c6645aed8b8975282",
+      "result": {
+        "taskId": "STUDIO-002",
+        "state": "ready",
+        "revision": 2
+      }
+    },
+    "studio002:local-install:claim": {
+      "digest": "1d4439cbb2ead6aad0b4d25a144e994ad6ed08b7bd8d071dd0284dc66833a649",
+      "result": {
+        "taskId": "STUDIO-002",
+        "token": "9a284511-c7ee-4f27-bdd8-539ac8057ae7",
+        "state": "claimed",
+        "revision": 3
+      }
+    },
+    "studio002:local-install:start": {
+      "digest": "ae6e93639d94cc822f1ddcf0667dc84577c8f29c9df8710d9905abff1b009e27",
+      "result": {
+        "taskId": "STUDIO-002",
+        "state": "running",
+        "revision": 4
+      }
     }
   },
   "events": [
@@ -5261,6 +5353,34 @@ Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
       "type": "start",
       "time": "2026-10-30T06:26:10.757Z",
       "actor": "Grok QA via Alfred"
+    },
+    {
+      "opId": "studio002:local-install:intake",
+      "taskId": "STUDIO-002",
+      "type": "intake",
+      "time": "2026-10-30T07:33:11.004Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:local-install:ready",
+      "taskId": "STUDIO-002",
+      "type": "ready",
+      "time": "2026-10-30T07:33:11.013Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:local-install:claim",
+      "taskId": "STUDIO-002",
+      "type": "claim",
+      "time": "2026-10-30T07:33:11.014Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:local-install:start",
+      "taskId": "STUDIO-002",
+      "type": "start",
+      "time": "2026-10-30T07:33:11.022Z",
+      "actor": "ChatGPT"
     }
   ]
 }
@@ -5268,3 +5388,4 @@ Updated: 2026-10-30T06:26:10.757Z · 115 tracked commitments
 <!-- FAAI-STATE-END -->
 
 </details>
+
