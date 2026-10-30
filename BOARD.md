@@ -1,0 +1,2696 @@
+# FAAI Labs — Shared Task Board
+
+ChatGPT heads coordination · Alfred coordinates operations · Grok owns design · Codex / Claude Code execute technical work.
+
+This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
+
+Updated: 2026-10-30T03:46:39.134Z · 106 tracked commitments
+
+## Needs attention
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| ARCH-04 | One shared online task board | blocked | UNKNOWN (no owner assigned) | Design/spec | UNKNOWN |
+| ARCH-08 | Budgets | blocked | Finance & Admin | Founder sets budgets | UNKNOWN |
+| WEB-08 | P6 tag hidden &lt;430px | blocked | Faaiz | Faaiz confirm | UNKNOWN |
+| WEB-09 | P9 two-column cards (spec: directive-003/P9-card-titles-768-spec.md) | blocked | Faaiz | Faaiz confirm | UNKNOWN |
+| WEB-11 | Go-live faailabs.com + DNS (currently not our worker) | blocked | Faaiz | Founder + Squarespace 2FA | UNKNOWN |
+| WEB-12 | Legal pages, privacy contact, lead retention, faq/FAQ | blocked | Faaiz | Founder | UNKNOWN |
+| SOC-07 | YouTube channel | blocked | social media manager | Founder | UNKNOWN |
+| WA-01 | WhatsApp 24/7 watch (every 30 min) | blocked | WhatsApp Manager | **Missing:** routine state + a fresh state file. Next: WhatsApp Manager | UNKNOWN |
+| SALES-02 | Batch 1 (5 leads) details lost | blocked | CRM Ops | Faaiz | UNKNOWN |
+| PROF-04 | Gemini vs OpenAI, brand look, monitoring/privacy owners | blocked | Faaiz (brand look → Grok design agents per ARCH-03) | Founder | UNKNOWN |
+| PROF-06 | PR 18: code PASS; launch NO-GO (blockers 5–8: live settings, deployed-version proof, consent/privacy, backup evidence) | blocked | Engineering Lead / QA | Merge decision + blockers 5–8 | UNKNOWN |
+| PROF-07 | Prelaunch checklist (many NO-GO blocker IDs) | blocked | QA | — | UNKNOWN |
+| BT-02 | Projects Mgr cadence (hourly, 27 Oct; twice-daily proposal) | blocked | Projects Manager | Faaiz | UNKNOWN |
+| CRED-02 | MongoDB & AWS | blocked | Finance & Admin | WEB-11 + card | UNKNOWN |
+| CRED-05 | Registration/GST/LinkedIn | blocked | Faaiz | Founder | UNKNOWN |
+| SEC-02 | Backup tarballs containing secret copies | blocked | Faaiz | Founder | UNKNOWN |
+| AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
+| AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
+| INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Captured for triage
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| ARCH-01 | ChatGPT is head; both chats can receive briefs | captured | Faaiz | Spec the protocol at design stage | UNKNOWN |
+| ARCH-02 | Alfred coordinates Grok agents + execution and reports evidence to ChatGPT | captured | Alfred | Spec | UNKNOWN |
+| ARCH-03 | Grok agents own all visual/UI/UX/web/graphics/motion decisions; Codex/Claude Code implement only | captured | Grok design agents (figma bro is the current design role, REPORTED) | Spec | UNKNOWN |
+| ARCH-05 | Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job) | captured | Engineering Lead | none | done 30 Oct 7:05 AM |
+| ARCH-06 | Acer/cloud overflow when the PC is busy | captured | UNKNOWN | Spec only | UNKNOWN |
+| ARCH-07 | Recovery: queue recover/start procedure | captured | Faaiz/ChatGPT (performed) | Spec | UNKNOWN |
+| ARCH-09 | Review gates | captured | QA / Faaiz | Spec | UNKNOWN |
+| WEB-01 | Preserve the final website (v8 + r14 page + r15 worker), FROZEN | captured | Website Ops (guard) | No changes | UNKNOWN |
+| WEB-05 | Push source to a private GitHub repo | captured | Engineering Lead | Faaiz decision | UNKNOWN |
+| WEB-14 | Stale `fa-site/prod/` (do not use) | captured | Website Ops | Deletion is Founder-only | UNKNOWN |
+| WEB-15 | Nine `.secrets` copies across the build folders: cleanup "approved" (REPORTED), status UNCERTAIN | captured | Alfred (security housekeeping, memory 29 Oct) | **Missing:** a listing of the copies' current locations. Next: Alfred/Engineering Lead (read-only check) | UNKNOWN |
+| SOC-06 | Launch post URL changed | captured | social media manager | **Missing:** platform post history. Next: social media manager (read-only) | UNKNOWN |
+| SOC-10 | Made in India reel + red-sun reel | captured | social media manager | **Missing:** a schedule decision and the red-sun file. Next: social media manager | UNKNOWN |
+| SOC-11 | **Stop decision: Faaiz stopped all uploads at 29 Oct 5:22 PM IST**; reels cancelled; boost cancelled, ₹0 spent | captured | Faaiz | Resume only on Founder's word | — |
+| WA-02 | Iotamine: quotes received; thank-you reply | captured | WhatsApp Manager / Faaiz | **Missing:** a draft on file. Next: WhatsApp Manager to confirm whether a reply is still pending | UNKNOWN |
+| WA-03 | Iotamine 5-min reply-watch | captured | WhatsApp Manager | Faaiz may confirm | — |
+| WA-04 | WhatsApp digest ~10 AM/6 PM (10 AM 29 Oct failed on usage) | captured | WhatsApp Manager | **Missing:** routine list. Next: WhatsApp Manager | UNKNOWN |
+| WA-05 | FAQ v1 (37 lines, DRAFT awaiting Faaiz) | captured | Client Support | Faaiz approves | UNKNOWN |
+| WA-06 | Website lead-alert poller (every 5 min; leads API; heaviest poller) | captured | WhatsApp Manager | **Missing:** routine state, usage. Next: WhatsApp Manager | UNKNOWN |
+| SALES-01 | 33 qualified prospects (H9/M15/L9), none contacted | captured | Sales & Proposals | Await Faaiz | UNKNOWN |
+| SALES-03 | Prospect database (§H) | captured | CRM Ops | **Missing:** the 34-row file. Next: CRM Ops to reconcile | UNKNOWN |
+| SALES-04 | Active client projects | captured | Sales & Proposals | — | — |
+| PROF-01 | Test API (Render + Atlas M0); NOT launched | captured | OPERATIONS/Eng Lead/QA | — | UNKNOWN |
+| PROF-03 | Native a11y/motion/provider/APK checklist | captured | Engineering Lead | Within release approvals | UNKNOWN |
+| PROF-08 | Draft PR 13 / web-director branch 149 commits ahead, unmerged | captured | Engineering Lead | **Missing:** current branch state. Next: Engineering Lead (read-only) | UNKNOWN |
+| REM-01 | Remember (in development) | captured | **UNKNOWN: no owner on record** | **Missing:** owner, scope, status. Repos exist (Website Ops: private repo; audit-engineer/remember, rem-*). Next: Faaiz names an owner | UNKNOWN |
+| BT-01 | Bot Tracker live sync (every 30 min) | captured | OPERATIONS → proposed Projects Mgr | **Missing:** routine list. Next: OPERATIONS | UNKNOWN |
+| CRED-01 | Cloudflare for Startups (submitted, agent-reported) | captured | OPERATIONS | Check the decision email | submitted 28 Oct |
+| CRED-03 | Microsoft | captured | Finance & Admin | CRED-05 | UNKNOWN |
+| CRED-04 | Google | captured | Finance & Admin | after the Profit OS launch | UNKNOWN |
+| SEC-01 | Move ops passwords to the vault | captured | OPERATIONS | with Faaiz | UNKNOWN |
+| SEC-04 | Unusual Meta login notice | captured | Faaiz | **Missing:** account review. Next: Faaiz | UNKNOWN |
+| SEC-05 | Iotamine watch file stores a phone number in plain text (not copied here) | captured | WhatsApp Manager | Review retention | UNKNOWN |
+| AGT-03 | Work transfers (reels → social mgr; Bot Tracker → Projects Mgr; BD leads → Sales) | captured | OPERATIONS | **Missing:** ACKs. Next: Projects Mgr | UNKNOWN |
+| AGT-04 | Knowledge summaries | captured | each agent | those agents | UNKNOWN |
+| AGT-06 | WO-4 combined pre-launch report | captured | **[v2 Δ] QA (compiler)**; legal section to QA by 30 Oct 9 AM | QA delivers it | **30 Oct 12:00 PM** |
+| AGT-07 | New hierarchy | captured | Alfred | — | 30 Oct |
+| AGT-08 | **Stale Command Board** (projects-manager/command-board-status.md, 29 Oct 12:32 PM: WO NOT SENT, reels "scheduled", GitHub blocker) | captured | Projects Manager | Refresh, or retire once the board exists | UNKNOWN |
+| AGT-09 | Presentation Designer: no task; asked Faaiz which deck first (unanswered) | captured | Presentation Designer | — | — |
+| INFRA-02 | PC queue = Engineering Lead's mechanism | captured | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| INFRA-05 | Measured versions (Codex 0.165.0 vs earlier 0.166.0) | captured | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| INFRA-08 | Cloud overflow | captured | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| RT-01 | Weekly Operational Health Review, Mon 10 AM | captured | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| AUD-01 | Backfill older transcript history | captured | ChatGPT | Alfred gathers ranges and discovered commitments | Next coordinator review; do not silently close |
+| AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
+| AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
+| AUD-04 | Reconcile ChatGPT decisions | captured | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
+| AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
+| AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify board, execution handoffs, recovery and cloud coordinator | Next coordinator review; do not silently close |
+
+## Paused or closed
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| WEB-02 | Preview 436b595b, rollback beffe7d0 | done | Website Ops | — | 29 Oct 1:30 PM |
+| WEB-03 | Local git baseline @ 850645359161… + review worktree | done | Faaiz/ChatGPT | — | 30 Oct |
+| WEB-04 | Old "no git repo" blocker | superseded | — | — | — |
+| WEB-06 | Round-3b perf build: QA PASS + figma bro sign-off (local) | superseded | Website Ops | Tell Website Ops it's superseded (Alfred, after review) | — |
+| WEB-07 | P8 preview test deploy + PageSpeed | cancelled | Website Ops | — | — |
+| WEB-10 | Matrix concept | cancelled | — | — | — |
+| WEB-13 | WO-2 WhatsApp-button fix | superseded | Website Ops | **Missing:** a record that the fix is in the 436b595b build (qa-wa report vs build diff). Next: Website Ops | UNKNOWN |
+| WEB-16 | Business Development Manager's earlier hero/car redesign files (`fa-site/FA-ai-Labs-site.html`, walkthrough.mp4) | superseded | — | none | — |
+| SOC-01 | Launch image + bio on @fa.ai.labs | done | social media manager | see SOC-06 | 28 Oct ~5:30 PM (REPORTED) |
+| SOC-02 | "Chaos. Sorted." posted ~5:06 PM, deleted by Faaiz | cancelled | OPERATIONS | — | 29 Oct |
+| SOC-03 | Reels at 6/7/8 PM | cancelled | OPERATIONS | Resume only on Faaiz's word | — |
+| SOC-04 | ₹1,000 boost | cancelled | OPERATIONS | — | — |
+| SOC-05 | "Reel posts 29 Oct" routine | paused | OPERATIONS | Keep paused | — |
+| SOC-08 | 30-day strategy/calendar; research playbooks (research/max-views-plan, reel-1m-views-playbook, india-scale-plan, four-reels-captions-timing, instagram-launch-keywords) | paused | social media manager + figma bro (design, ARCH-03) | Await Faaiz | UNKNOWN |
+| SOC-09 | WO-1 verification | done | social media manager | — | 29 Oct 8:15 PM |
+| SOC-12 | Meta ad account re-login + business info (needed for the boost) | superseded | Faaiz | — | — |
+| SALES-05 | Startup-credit pitch copy (pre-launch wording) | done | Sales & Proposals | — | — |
+| SALES-06 | Alfred deadline: prospect list by 30 Oct 6 PM IST | superseded | Sales & Proposals | — | 30 Oct 6 PM |
+| PROF-02 | Security fix PR | superseded | Engineering Lead | none | — |
+| PROF-05 | Nightly Audit one-off run before beta | paused | Faaiz | Approval only | UNKNOWN |
+| CRED-06 | Tool-cost list (we-pay UNKNOWN) | done | Finance & Admin | Faaiz to confirm actual billing | — |
+| CRED-07 | AWS/Google/Microsoft application drafts | done | Finance & Admin | — | — |
+| SEC-03 | Secret folders locked 700/600 | done | Eng Lead | — | 29 Oct |
+| AGT-05 | Order 002 briefings/WO list shows "NOT SENT" | superseded | Alfred | — | — |
+| AGT-10 | Executive Assistant: daily brief blocked on a calendar connection | superseded | — | — | — |
+| AGT-11 | Merged bots (Product Mgr, Paid Media, Customer Proof, Critiquito): intro messages only, no commitments | superseded | — | — | — |
+| AGT-12 | Brand sheet (figma bro reported) | done | figma bro | — | — |
+| AGT-13 | figma bro fidelity checks P2/P6/P7 (P9 held) | done | figma bro | — | 29 Oct |
+| AGT-14 | figma bro legal-page layout | paused | figma bro | — | UNKNOWN |
+| INFRA-01 | D: workspace | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| INFRA-03 | Job b79eab3b | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| INFRA-04 | ChatGPT hourly follow-up | paused | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| INFRA-06 | Codex/Claude "missing / install" | superseded | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| INFRA-09 | Eng Lead competing queue | cancelled | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| RT-02 | OPERATIONS work check | paused | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| RT-03 | Team pending-tasks check | paused | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| RT-04 | Restructuring checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| RT-05 | Terminal checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Source coverage
+
+100 imported commitments plus AUD-01–06. Older transcripts, team rooms and current routine states are still incomplete. See evidence/PLAN-INVENTORY-REVIEW.md. Never reactivate a stopped campaign because it appears here.
+
+<details><summary>Structured record and complete transition history</summary>
+
+<!-- FAAI-STATE-BEGIN -->
+```json
+{
+  "schema": 1,
+  "updatedAt": "2026-10-30T03:46:39.134Z",
+  "tasks": [
+    {
+      "id": "ARCH-01",
+      "title": "ChatGPT is head; both chats can receive briefs",
+      "source": "parent chat t79u; memory (30 Oct)",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (decided)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Spec the protocol at design stage",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-01",
+        "Decision": "ChatGPT is head; both chats can receive briefs",
+        "Source": "parent chat t79u; memory (30 Oct)",
+        "Owner": "Faaiz",
+        "Status": "active (decided)",
+        "Exists vs missing": "Exists: decision in memory. Missing: written brief-routing protocol",
+        "Next action": "Spec the protocol at design stage",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-02",
+      "title": "Alfred coordinates Grok agents + execution and reports evidence to ChatGPT",
+      "source": "t79u; memory",
+      "owner": "Alfred",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Spec",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-02",
+        "Decision": "Alfred coordinates Grok agents + execution and reports evidence to ChatGPT",
+        "Source": "t79u; memory",
+        "Owner": "Alfred",
+        "Status": "active",
+        "Exists vs missing": "Exists: role. Missing: defined report format/channel to ChatGPT",
+        "Next action": "Spec",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-03",
+      "title": "Grok agents own all visual/UI/UX/web/graphics/motion decisions; Codex/Claude Code implement only",
+      "source": "t79u; memory",
+      "owner": "Grok design agents (figma bro is the current design role, REPORTED)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Spec",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-03",
+        "Decision": "Grok agents own all visual/UI/UX/web/graphics/motion decisions; Codex/Claude Code implement only",
+        "Source": "t79u; memory",
+        "Owner": "Grok design agents (figma bro is the current design role, REPORTED)",
+        "Status": "active",
+        "Exists vs missing": "Missing: named design approver per brief",
+        "Next action": "Spec",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-04",
+      "title": "One shared online task board",
+      "source": "t79u",
+      "owner": "UNKNOWN (no owner assigned)",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked: approved direction, NOT implemented",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Design/spec",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-04",
+        "Decision": "One shared online task board",
+        "Source": "t79u",
+        "Owner": "UNKNOWN (no owner assigned)",
+        "Status": "blocked: approved direction, NOT implemented",
+        "Exists vs missing": "Exists: none. Stale Command Board only (see AGT-08)",
+        "Next action": "Design/spec",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-05",
+      "title": "Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job)",
+      "source": "parent chat t74–t78; memory",
+      "owner": "Engineering Lead",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active, VERIFIED (job b79eab3b PASS, reviewed)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "none",
+      "checkpoint": "done 30 Oct 7:05 AM",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-05",
+        "Decision": "Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job)",
+        "Source": "parent chat t74–t78; memory",
+        "Owner": "Engineering Lead",
+        "Status": "active, VERIFIED (job b79eab3b PASS, reviewed)",
+        "Exists vs missing": "Exists: queue, tools.json, Grok submission proven",
+        "Next action": "none",
+        "Checkpoint (IST)": "done 30 Oct 7:05 AM"
+      }
+    },
+    {
+      "id": "ARCH-06",
+      "title": "Acer/cloud overflow when the PC is busy",
+      "source": "t79u",
+      "owner": "UNKNOWN",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred: proposed, NOT verified; no cloud worker exists",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Spec only",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-06",
+        "Decision": "Acer/cloud overflow when the PC is busy",
+        "Source": "t79u",
+        "Owner": "UNKNOWN",
+        "Status": "deferred: proposed, NOT verified; no cloud worker exists",
+        "Exists vs missing": "Missing: everything",
+        "Next action": "Spec only",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-07",
+      "title": "Recovery: queue recover/start procedure",
+      "source": "parent chat t78 (stale PID 17148 → restart as 10836)",
+      "owner": "Faaiz/ChatGPT (performed)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active: procedure exists and was used once",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Spec",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-07",
+        "Decision": "Recovery: queue recover/start procedure",
+        "Source": "parent chat t78 (stale PID 17148 → restart as 10836)",
+        "Owner": "Faaiz/ChatGPT (performed)",
+        "Status": "active: procedure exists and was used once",
+        "Exists vs missing": "Missing: automatic stale-heartbeat alert",
+        "Next action": "Spec",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-08",
+      "title": "Budgets",
+      "source": "memory (Founder approval for any new spend); finance/tool-costs.md (\"we pay\" UNKNOWN)",
+      "owner": "Finance & Admin",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked: no budget set",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder sets budgets",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-08",
+        "Decision": "Budgets",
+        "Source": "memory (Founder approval for any new spend); finance/tool-costs.md (\"we pay\" UNKNOWN)",
+        "Owner": "Finance & Admin",
+        "Status": "blocked: no budget set",
+        "Exists vs missing": "Missing: per-workstream/per-job budget, usage caps",
+        "Next action": "Founder sets budgets",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ARCH-09",
+      "title": "Review gates",
+      "source": "memory (standing rules); queue `needs_review` state (t77–t78); QA independent review",
+      "owner": "QA / Faaiz",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (partial)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Spec",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "ARCH-09",
+        "Decision": "Review gates",
+        "Source": "memory (standing rules); queue `needs_review` state (t77–t78); QA independent review",
+        "Owner": "QA / Faaiz",
+        "Status": "active (partial)",
+        "Exists vs missing": "Exists: QA gate, Founder gate for deploy/spend/publish, queue review state. Missing: written gate list on the board, design-review gate for Grok designs",
+        "Next action": "Spec",
+        "Checkpoint (IST)": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-01",
+      "title": "Preserve the final website (v8 + r14 page + r15 worker), FROZEN",
+      "source": "HANDOFF-LOG §K,§L3; memory 30 Oct",
+      "owner": "Website Ops (guard)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "No changes",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-01",
+        "Title": "Preserve the final website (v8 + r14 page + r15 worker), FROZEN",
+        "Kind": "PLAN",
+        "Source": "HANDOFF-LOG §K,§L3; memory 30 Oct",
+        "Owner": "Website Ops (guard)",
+        "Status": "active",
+        "Next action": "No changes",
+        "Dependency": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-02",
+      "title": "Preview 436b595b, rollback beffe7d0",
+      "source": "HANDOFF-LOG §K",
+      "owner": "Website Ops",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "29 Oct 1:30 PM",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-02",
+        "Title": "Preview 436b595b, rollback beffe7d0",
+        "Kind": "EVIDENCE",
+        "Source": "HANDOFF-LOG §K",
+        "Owner": "Website Ops",
+        "Status": "done",
+        "Next action": "—",
+        "Dependency": "—",
+        "Checkpoint": "29 Oct 1:30 PM"
+      }
+    },
+    {
+      "id": "WEB-03",
+      "title": "Local git baseline @ 850645359161… + review worktree",
+      "source": "t75u; memory",
+      "owner": "Faaiz/ChatGPT",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "30 Oct",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-03",
+        "Title": "Local git baseline @ 850645359161… + review worktree",
+        "Kind": "EVIDENCE",
+        "Source": "t75u; memory",
+        "Owner": "Faaiz/ChatGPT",
+        "Status": "done",
+        "Next action": "—",
+        "Dependency": "—",
+        "Checkpoint": "30 Oct"
+      }
+    },
+    {
+      "id": "WEB-04",
+      "title": "Old \"no git repo\" blocker",
+      "source": "SUMMARY.md §A",
+      "owner": "—",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded → WEB-03",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-04",
+        "Title": "Old \"no git repo\" blocker",
+        "Kind": "—",
+        "Source": "SUMMARY.md §A",
+        "Owner": "—",
+        "Status": "superseded → WEB-03",
+        "Next action": "—",
+        "Dependency": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "WEB-05",
+      "title": "Push source to a private GitHub repo",
+      "source": "Alfred's t73 handoff",
+      "owner": "Engineering Lead",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred (Founder)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz decision",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-05",
+        "Title": "Push source to a private GitHub repo",
+        "Kind": "PLAN",
+        "Source": "Alfred's t73 handoff",
+        "Owner": "Engineering Lead",
+        "Status": "deferred (Founder)",
+        "Next action": "Faaiz decision",
+        "Dependency": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-06",
+      "title": "Round-3b perf build: QA PASS + figma bro sign-off (local)",
+      "source": "HANDOFF-LOG §N; QA, Website Ops, figma bro transcripts",
+      "owner": "Website Ops",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded → WEB-01 freeze. **Conflict:** Website Ops says it's \"holding until Faaiz's yes\", i.e. it still considers it pending",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Tell Website Ops it's superseded (Alfred, after review)",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-06",
+        "Title": "Round-3b perf build: QA PASS + figma bro sign-off (local)",
+        "Kind": "EVIDENCE/PLAN",
+        "Source": "HANDOFF-LOG §N; QA, Website Ops, figma bro transcripts",
+        "Owner": "Website Ops",
+        "Status": "superseded → WEB-01 freeze. **Conflict:** Website Ops says it's \"holding until Faaiz's yes\", i.e. it still considers it pending",
+        "Next action": "Tell Website Ops it's superseded (Alfred, after review)",
+        "Dependency": "Founder",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "WEB-07",
+      "title": "P8 preview test deploy + PageSpeed",
+      "source": "HANDOFF-LOG §N; Build Desk transcript",
+      "owner": "Website Ops",
+      "workKind": "unclassified",
+      "state": "cancelled",
+      "reportedStatus": "cancelled (freeze)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-07",
+        "Title": "P8 preview test deploy + PageSpeed",
+        "Kind": "PLAN",
+        "Source": "HANDOFF-LOG §N; Build Desk transcript",
+        "Owner": "Website Ops",
+        "Status": "cancelled (freeze)",
+        "Next action": "—",
+        "Dependency": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "WEB-08",
+      "title": "P6 tag hidden <430px",
+      "source": "HANDOFF-LOG §M; Build Desk (\"leave as it ships\")",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (Founder; freeze implies as-is)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz confirm",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-08",
+        "Title": "P6 tag hidden <430px",
+        "Kind": "PLAN",
+        "Source": "HANDOFF-LOG §M; Build Desk (\"leave as it ships\")",
+        "Owner": "Faaiz",
+        "Status": "blocked (Founder; freeze implies as-is)",
+        "Next action": "Faaiz confirm",
+        "Dependency": "WEB-01",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-09",
+      "title": "P9 two-column cards (spec: directive-003/P9-card-titles-768-spec.md)",
+      "source": "HANDOFF-LOG §M",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (on hold; freeze)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz confirm",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-09",
+        "Title": "P9 two-column cards (spec: directive-003/P9-card-titles-768-spec.md)",
+        "Kind": "PLAN",
+        "Source": "HANDOFF-LOG §M",
+        "Owner": "Faaiz",
+        "Status": "blocked (on hold; freeze)",
+        "Next action": "Faaiz confirm",
+        "Dependency": "WEB-01",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-10",
+      "title": "Matrix concept",
+      "source": "memory 29 Oct",
+      "owner": "—",
+      "workKind": "unclassified",
+      "state": "cancelled",
+      "reportedStatus": "cancelled",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-10",
+        "Title": "Matrix concept",
+        "Kind": "—",
+        "Source": "memory 29 Oct",
+        "Owner": "—",
+        "Status": "cancelled",
+        "Next action": "—",
+        "Dependency": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "WEB-11",
+      "title": "Go-live faailabs.com + DNS (currently not our worker)",
+      "source": "WEBSITE-BASELINE §6–7",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder + Squarespace 2FA",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-11",
+        "Title": "Go-live faailabs.com + DNS (currently not our worker)",
+        "Kind": "PLAN",
+        "Source": "WEBSITE-BASELINE §6–7",
+        "Owner": "Faaiz",
+        "Status": "blocked",
+        "Next action": "Founder + Squarespace 2FA",
+        "Dependency": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-12",
+      "title": "Legal pages, privacy contact, lead retention, faq/FAQ",
+      "source": "WEBSITE-BASELINE §6; compliance-r13/LEGAL-CHECKLIST.md (overall FAIL)",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-12",
+        "Title": "Legal pages, privacy contact, lead retention, faq/FAQ",
+        "Kind": "PLAN",
+        "Source": "WEBSITE-BASELINE §6; compliance-r13/LEGAL-CHECKLIST.md (overall FAIL)",
+        "Owner": "Faaiz",
+        "Status": "blocked",
+        "Next action": "Founder",
+        "Dependency": "WEB-11",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-13",
+      "title": "WO-2 WhatsApp-button fix",
+      "source": "WEBSITE-BASELINE lists qa-wa PASS WITH FIXES; board says \"NOT SENT\"",
+      "owner": "Website Ops",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "unknown → probably superseded by WEB-01",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** a record that the fix is in the 436b595b build (qa-wa report vs build diff). Next: Website Ops",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-13",
+        "Title": "WO-2 WhatsApp-button fix",
+        "Kind": "EVIDENCE?",
+        "Source": "WEBSITE-BASELINE lists qa-wa PASS WITH FIXES; board says \"NOT SENT\"",
+        "Owner": "Website Ops",
+        "Status": "unknown → probably superseded by WEB-01",
+        "Next action": "**Missing:** a record that the fix is in the 436b595b build (qa-wa report vs build diff). Next: Website Ops",
+        "Dependency": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-14",
+      "title": "Stale `fa-site/prod/` (do not use)",
+      "source": "HANDOFF-LOG §L4",
+      "owner": "Website Ops",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (kept)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Deletion is Founder-only",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-14",
+        "Title": "Stale `fa-site/prod/` (do not use)",
+        "Kind": "PLAN",
+        "Source": "HANDOFF-LOG §L4",
+        "Owner": "Website Ops",
+        "Status": "active (kept)",
+        "Next action": "Deletion is Founder-only",
+        "Dependency": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-15",
+      "title": "Nine `.secrets` copies across the build folders: cleanup \"approved\" (REPORTED), status UNCERTAIN",
+      "source": "WEBSITE-BASELINE §6",
+      "owner": "Alfred (security housekeeping, memory 29 Oct)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** a listing of the copies' current locations. Next: Alfred/Engineering Lead (read-only check)",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-15 [NEW]",
+        "Title": "Nine `.secrets` copies across the build folders: cleanup \"approved\" (REPORTED), status UNCERTAIN",
+        "Kind": "PLAN",
+        "Source": "WEBSITE-BASELINE §6",
+        "Owner": "Alfred (security housekeeping, memory 29 Oct)",
+        "Status": "unknown",
+        "Next action": "**Missing:** a listing of the copies' current locations. Next: Alfred/Engineering Lead (read-only check)",
+        "Dependency": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WEB-16",
+      "title": "Business Development Manager's earlier hero/car redesign files (`fa-site/FA-ai-Labs-site.html`, walkthrough.mp4)",
+      "source": "BD Manager transcript",
+      "owner": "—",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded → WEB-01 (v8 frozen)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "none",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WEB-16 [NEW]",
+        "Title": "Business Development Manager's earlier hero/car redesign files (`fa-site/FA-ai-Labs-site.html`, walkthrough.mp4)",
+        "Kind": "—",
+        "Source": "BD Manager transcript",
+        "Owner": "—",
+        "Status": "superseded → WEB-01 (v8 frozen)",
+        "Next action": "none",
+        "Dependency": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SOC-01",
+      "title": "Launch image + bio on @fa.ai.labs",
+      "source": "social mgr transcript",
+      "owner": "social media manager",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "see SOC-06",
+      "checkpoint": "28 Oct ~5:30 PM (REPORTED)",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-01",
+        "Title": "Launch image + bio on @fa.ai.labs",
+        "Kind": "EVIDENCE",
+        "Source": "social mgr transcript",
+        "Owner": "social media manager",
+        "Status": "done",
+        "Next action": "see SOC-06",
+        "Checkpoint": "28 Oct ~5:30 PM (REPORTED)"
+      }
+    },
+    {
+      "id": "SOC-02",
+      "title": "\"Chaos. Sorted.\" posted ~5:06 PM, deleted by Faaiz",
+      "source": "OPERATIONS transcript",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "cancelled",
+      "reportedStatus": "cancelled (deleted) → SOC-11",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "29 Oct",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-02",
+        "Title": "\"Chaos. Sorted.\" posted ~5:06 PM, deleted by Faaiz",
+        "Kind": "EVIDENCE",
+        "Source": "OPERATIONS transcript",
+        "Owner": "OPERATIONS",
+        "Status": "cancelled (deleted) → SOC-11",
+        "Next action": "—",
+        "Checkpoint": "29 Oct"
+      }
+    },
+    {
+      "id": "SOC-03",
+      "title": "Reels at 6/7/8 PM",
+      "source": "OPERATIONS transcript",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "cancelled",
+      "reportedStatus": "cancelled → SOC-11",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Resume only on Faaiz's word",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-03",
+        "Title": "Reels at 6/7/8 PM",
+        "Kind": "PLAN",
+        "Source": "OPERATIONS transcript",
+        "Owner": "OPERATIONS",
+        "Status": "cancelled → SOC-11",
+        "Next action": "Resume only on Faaiz's word",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SOC-04",
+      "title": "₹1,000 boost",
+      "source": "OPERATIONS, social mgr transcripts",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "cancelled",
+      "reportedStatus": "cancelled, ₹0 → SOC-11",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-04",
+        "Title": "₹1,000 boost",
+        "Kind": "PLAN",
+        "Source": "OPERATIONS, social mgr transcripts",
+        "Owner": "OPERATIONS",
+        "Status": "cancelled, ₹0 → SOC-11",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SOC-05",
+      "title": "\"Reel posts 29 Oct\" routine",
+      "source": "OPERATIONS transcript (\"paused the reel routine\")",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused (last run 5:06 PM 29 Oct; enabled now: paused per OPERATIONS, not seen directly)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Keep paused",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-05",
+        "Title": "\"Reel posts 29 Oct\" routine",
+        "Kind": "PLAN",
+        "Source": "OPERATIONS transcript (\"paused the reel routine\")",
+        "Owner": "OPERATIONS",
+        "Status": "paused (last run 5:06 PM 29 Oct; enabled now: paused per OPERATIONS, not seen directly)",
+        "Next action": "Keep paused",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SOC-06",
+      "title": "Launch post URL changed",
+      "source": "social mgr transcript",
+      "owner": "social media manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** platform post history. Next: social media manager (read-only)",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-06",
+        "Title": "Launch post URL changed",
+        "Kind": "—",
+        "Source": "social mgr transcript",
+        "Owner": "social media manager",
+        "Status": "unknown",
+        "Next action": "**Missing:** platform post history. Next: social media manager (read-only)",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SOC-07",
+      "title": "YouTube channel",
+      "source": "OPERATIONS (\"no channel yet\"); ROUTINES-AND-SOCIAL",
+      "owner": "social media manager",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-07",
+        "Title": "YouTube channel",
+        "Kind": "PLAN",
+        "Source": "OPERATIONS (\"no channel yet\"); ROUTINES-AND-SOCIAL",
+        "Owner": "social media manager",
+        "Status": "blocked",
+        "Next action": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SOC-08",
+      "title": "30-day strategy/calendar; research playbooks (research/max-views-plan, reel-1m-views-playbook, india-scale-plan, four-reels-captions-timing, instagram-launch-keywords)",
+      "source": "files reviewed",
+      "owner": "social media manager + figma bro (design, ARCH-03)",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused (uploads stopped)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Await Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-08",
+        "Title": "30-day strategy/calendar; research playbooks (research/max-views-plan, reel-1m-views-playbook, india-scale-plan, four-reels-captions-timing, instagram-launch-keywords)",
+        "Kind": "PLAN",
+        "Source": "files reviewed",
+        "Owner": "social media manager + figma bro (design, ARCH-03)",
+        "Status": "paused (uploads stopped)",
+        "Next action": "Await Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SOC-09",
+      "title": "WO-1 verification",
+      "source": "/workspace/wo1-checks/ (8 PNGs); social mgr transcript",
+      "owner": "social media manager",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done; routine deleted",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "29 Oct 8:15 PM",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-09",
+        "Title": "WO-1 verification",
+        "Kind": "EVIDENCE",
+        "Source": "/workspace/wo1-checks/ (8 PNGs); social mgr transcript",
+        "Owner": "social media manager",
+        "Status": "done; routine deleted",
+        "Next action": "—",
+        "Checkpoint": "29 Oct 8:15 PM"
+      }
+    },
+    {
+      "id": "SOC-10",
+      "title": "Made in India reel + red-sun reel",
+      "source": "share/FA-MadeInIndia-reel.mp4; Research transcript (red-sun file not found)",
+      "owner": "social media manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** a schedule decision and the red-sun file. Next: social media manager",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-10",
+        "Title": "Made in India reel + red-sun reel",
+        "Kind": "PLAN",
+        "Source": "share/FA-MadeInIndia-reel.mp4; Research transcript (red-sun file not found)",
+        "Owner": "social media manager",
+        "Status": "unknown",
+        "Next action": "**Missing:** a schedule decision and the red-sun file. Next: social media manager",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SOC-11",
+      "title": "**Stop decision: Faaiz stopped all uploads at 29 Oct 5:22 PM IST**; reels cancelled; boost cancelled, ₹0 spent",
+      "source": "OPERATIONS + social mgr transcripts; memory 30 Oct",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (stop in force)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Resume only on Founder's word",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-11 [NEW]",
+        "Title": "**Stop decision: Faaiz stopped all uploads at 29 Oct 5:22 PM IST**; reels cancelled; boost cancelled, ₹0 spent",
+        "Kind": "EVIDENCE",
+        "Source": "OPERATIONS + social mgr transcripts; memory 30 Oct",
+        "Owner": "Faaiz",
+        "Status": "active (stop in force)",
+        "Next action": "Resume only on Founder's word",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SOC-12",
+      "title": "Meta ad account re-login + business info (needed for the boost)",
+      "source": "OPERATIONS transcript",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded → SOC-11",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SOC-12 [NEW]",
+        "Title": "Meta ad account re-login + business info (needed for the boost)",
+        "Kind": "PLAN",
+        "Source": "OPERATIONS transcript",
+        "Owner": "Faaiz",
+        "Status": "superseded → SOC-11",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "WA-01",
+      "title": "WhatsApp 24/7 watch (every 30 min)",
+      "source": "whatsapp-watch/state.md (last 29 Oct 11:29 AM); ROUTINES-AND-SOCIAL",
+      "owner": "WhatsApp Manager",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked/stale; enabled now UNKNOWN",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** routine state + a fresh state file. Next: WhatsApp Manager",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WA-01",
+        "Title": "WhatsApp 24/7 watch (every 30 min)",
+        "Kind": "PLAN",
+        "Source": "whatsapp-watch/state.md (last 29 Oct 11:29 AM); ROUTINES-AND-SOCIAL",
+        "Owner": "WhatsApp Manager",
+        "Status": "blocked/stale; enabled now UNKNOWN",
+        "Next action": "**Missing:** routine state + a fresh state file. Next: WhatsApp Manager",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WA-02",
+      "title": "Iotamine: quotes received; thank-you reply",
+      "source": "wa-manager/iotamine_state.md (\"nothing pending from them\"); WhatsApp Mgr transcript",
+      "owner": "WhatsApp Manager / Faaiz",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "**[v2 Δ] unknown.** A thank-you was already sent 29 Oct 2:37 AM. No pending draft was found in the transcript pages read, and the chat has disappeared from WhatsApp Web",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** a draft on file. Next: WhatsApp Manager to confirm whether a reply is still pending",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WA-02",
+        "Title": "Iotamine: quotes received; thank-you reply",
+        "Kind": "EVIDENCE/PLAN",
+        "Source": "wa-manager/iotamine_state.md (\"nothing pending from them\"); WhatsApp Mgr transcript",
+        "Owner": "WhatsApp Manager / Faaiz",
+        "Status": "**[v2 Δ] unknown.** A thank-you was already sent 29 Oct 2:37 AM. No pending draft was found in the transcript pages read, and the chat has disappeared from WhatsApp Web",
+        "Next action": "**Missing:** a draft on file. Next: WhatsApp Manager to confirm whether a reply is still pending",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WA-03",
+      "title": "Iotamine 5-min reply-watch",
+      "source": "WhatsApp Mgr transcript",
+      "owner": "WhatsApp Manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "**[v2 Δ] paused** (the agent paused it without Faaiz's answer; last run 29 Oct ~3:28 PM per state file)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz may confirm",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WA-03",
+        "Title": "Iotamine 5-min reply-watch",
+        "Kind": "PLAN",
+        "Source": "WhatsApp Mgr transcript",
+        "Owner": "WhatsApp Manager",
+        "Status": "**[v2 Δ] paused** (the agent paused it without Faaiz's answer; last run 29 Oct ~3:28 PM per state file)",
+        "Next action": "Faaiz may confirm",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "WA-04",
+      "title": "WhatsApp digest ~10 AM/6 PM (10 AM 29 Oct failed on usage)",
+      "source": "ROUTINES-AND-SOCIAL",
+      "owner": "WhatsApp Manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown (enabled now unknown)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** routine list. Next: WhatsApp Manager",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WA-04",
+        "Title": "WhatsApp digest ~10 AM/6 PM (10 AM 29 Oct failed on usage)",
+        "Kind": "PLAN",
+        "Source": "ROUTINES-AND-SOCIAL",
+        "Owner": "WhatsApp Manager",
+        "Status": "unknown (enabled now unknown)",
+        "Next action": "**Missing:** routine list. Next: WhatsApp Manager",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WA-05",
+      "title": "FAQ v1 (37 lines, DRAFT awaiting Faaiz)",
+      "source": "support/faq_v1.md (CONFIRMED)",
+      "owner": "Client Support",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (awaiting approval)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz approves",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WA-05",
+        "Title": "FAQ v1 (37 lines, DRAFT awaiting Faaiz)",
+        "Kind": "EVIDENCE",
+        "Source": "support/faq_v1.md (CONFIRMED)",
+        "Owner": "Client Support",
+        "Status": "active (awaiting approval)",
+        "Next action": "Faaiz approves",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "WA-06",
+      "title": "Website lead-alert poller (every 5 min; leads API; heaviest poller)",
+      "source": "ROUTINES-AND-SOCIAL; wa-manager/last_lead_id",
+      "owner": "WhatsApp Manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown (enabled now unknown)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** routine state, usage. Next: WhatsApp Manager",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "WA-06 [NEW]",
+        "Title": "Website lead-alert poller (every 5 min; leads API; heaviest poller)",
+        "Kind": "PLAN",
+        "Source": "ROUTINES-AND-SOCIAL; wa-manager/last_lead_id",
+        "Owner": "WhatsApp Manager",
+        "Status": "unknown (enabled now unknown)",
+        "Next action": "**Missing:** routine state, usage. Next: WhatsApp Manager",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SALES-01",
+      "title": "33 qualified prospects (H9/M15/L9), none contacted",
+      "source": "sales/qualification-summary.md; Sales transcript",
+      "owner": "Sales & Proposals",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred (outreach hold by Faaiz, 27 Oct 1:58 PM, REPORTED)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Await Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SALES-01",
+        "Title": "33 qualified prospects (H9/M15/L9), none contacted",
+        "Kind": "EVIDENCE",
+        "Source": "sales/qualification-summary.md; Sales transcript",
+        "Owner": "Sales & Proposals",
+        "Status": "deferred (outreach hold by Faaiz, 27 Oct 1:58 PM, REPORTED)",
+        "Next action": "Await Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SALES-02",
+      "title": "Batch 1 (5 leads) details lost",
+      "source": "CRM Ops transcript",
+      "owner": "CRM Ops",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (needs re-research or Faaiz to paste)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SALES-02",
+        "Title": "Batch 1 (5 leads) details lost",
+        "Kind": "—",
+        "Source": "CRM Ops transcript",
+        "Owner": "CRM Ops",
+        "Status": "blocked (needs re-research or Faaiz to paste)",
+        "Next action": "Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SALES-03",
+      "title": "Prospect database (§H)",
+      "source": "CRM transcript (prospects_db.csv in CRM's own storage); sales/crm-export-prospects-v2.csv",
+      "owner": "CRM Ops",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "**[v2 Δ] done, with a conflict.** The box export has **16 data rows** (17 lines) and 17 columns: id, business, contact_and_source, category, potential_service, assigned_rep, stage, last_contact, next_approved_action, follow_up_date, outcome, project, fit_score, top_fit_service, reason, notes, last_updated. All rows are \"Qualified – not contacted\". CRM Ops reported 34 rows",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** the 34-row file. Next: CRM Ops to reconcile",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SALES-03",
+        "Title": "Prospect database (§H)",
+        "Kind": "EVIDENCE",
+        "Source": "CRM transcript (prospects_db.csv in CRM's own storage); sales/crm-export-prospects-v2.csv",
+        "Owner": "CRM Ops",
+        "Status": "**[v2 Δ] done, with a conflict.** The box export has **16 data rows** (17 lines) and 17 columns: id, business, contact_and_source, category, potential_service, assigned_rep, stage, last_contact, next_approved_action, follow_up_date, outcome, project, fit_score, top_fit_service, reason, notes, last_updated. All rows are \"Qualified – not contacted\". CRM Ops reported 34 rows",
+        "Next action": "**Missing:** the 34-row file. Next: CRM Ops to reconcile",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SALES-04",
+      "title": "Active client projects",
+      "source": "board; Sales transcript",
+      "owner": "Sales & Proposals",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "none recorded",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SALES-04",
+        "Title": "Active client projects",
+        "Kind": "—",
+        "Source": "board; Sales transcript",
+        "Owner": "Sales & Proposals",
+        "Status": "none recorded",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SALES-05",
+      "title": "Startup-credit pitch copy (pre-launch wording)",
+      "source": "Sales transcript",
+      "owner": "Sales & Proposals",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done (with Finance & Admin)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SALES-05 [NEW]",
+        "Title": "Startup-credit pitch copy (pre-launch wording)",
+        "Kind": "EVIDENCE",
+        "Source": "Sales transcript",
+        "Owner": "Sales & Proposals",
+        "Status": "done (with Finance & Admin)",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SALES-06",
+      "title": "Alfred deadline: prospect list by 30 Oct 6 PM IST",
+      "source": "Sales transcript",
+      "owner": "Sales & Proposals",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "done early (superseded by SALES-03)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "30 Oct 6 PM",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SALES-06 [NEW]",
+        "Title": "Alfred deadline: prospect list by 30 Oct 6 PM IST",
+        "Kind": "PLAN",
+        "Source": "Sales transcript",
+        "Owner": "Sales & Proposals",
+        "Status": "done early (superseded by SALES-03)",
+        "Next action": "—",
+        "Checkpoint": "30 Oct 6 PM"
+      }
+    },
+    {
+      "id": "PROF-01",
+      "title": "Test API (Render + Atlas M0); NOT launched",
+      "source": "profitos-deploy/*; qa/profit-os/results",
+      "owner": "OPERATIONS/Eng Lead/QA",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (testing)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-01",
+        "Title": "Test API (Render + Atlas M0); NOT launched",
+        "Kind": "EVIDENCE",
+        "Source": "profitos-deploy/*; qa/profit-os/results",
+        "Owner": "OPERATIONS/Eng Lead/QA",
+        "Status": "active (testing)",
+        "Next action": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "PROF-02",
+      "title": "Security fix PR",
+      "source": "**[v2 Δ]** Projects Mgr transcript (\"GitHub access was already working; PR #16 already on main\"); qa/profit-os/pr18/REPORT.md (PR 18 code PASS at be63568)",
+      "owner": "Engineering Lead",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "**superseded → PROF-06.** The \"GitHub reconnect\" blocker is contradicted",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "none",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-02",
+        "Title": "Security fix PR",
+        "Kind": "EVIDENCE",
+        "Source": "**[v2 Δ]** Projects Mgr transcript (\"GitHub access was already working; PR #16 already on main\"); qa/profit-os/pr18/REPORT.md (PR 18 code PASS at be63568)",
+        "Owner": "Engineering Lead",
+        "Status": "**superseded → PROF-06.** The \"GitHub reconnect\" blocker is contradicted",
+        "Next action": "none",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "PROF-03",
+      "title": "Native a11y/motion/provider/APK checklist",
+      "source": "profitos-work/tasks/todo.md",
+      "owner": "Engineering Lead",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Within release approvals",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-03",
+        "Title": "Native a11y/motion/provider/APK checklist",
+        "Kind": "PLAN",
+        "Source": "profitos-work/tasks/todo.md",
+        "Owner": "Engineering Lead",
+        "Status": "deferred",
+        "Next action": "Within release approvals",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "PROF-04",
+      "title": "Gemini vs OpenAI, brand look, monitoring/privacy owners",
+      "source": "board",
+      "owner": "Faaiz (brand look → Grok design agents per ARCH-03)",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-04",
+        "Title": "Gemini vs OpenAI, brand look, monitoring/privacy owners",
+        "Kind": "PLAN",
+        "Source": "board",
+        "Owner": "Faaiz (brand look → Grok design agents per ARCH-03)",
+        "Status": "blocked",
+        "Next action": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "PROF-05",
+      "title": "Nightly Audit one-off run before beta",
+      "source": "staff register; audit-engineer/AUDIT_REPORT.md",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Approval only",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-05",
+        "Title": "Nightly Audit one-off run before beta",
+        "Kind": "PLAN",
+        "Source": "staff register; audit-engineer/AUDIT_REPORT.md",
+        "Owner": "Faaiz",
+        "Status": "paused",
+        "Next action": "Approval only",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "PROF-06",
+      "title": "PR 18: code PASS; launch NO-GO (blockers 5–8: live settings, deployed-version proof, consent/privacy, backup evidence)",
+      "source": "qa/profit-os/pr18/REPORT.md; QA transcript",
+      "owner": "Engineering Lead / QA",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (launch)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Merge decision + blockers 5–8",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-06 [NEW]",
+        "Title": "PR 18: code PASS; launch NO-GO (blockers 5–8: live settings, deployed-version proof, consent/privacy, backup evidence)",
+        "Kind": "EVIDENCE",
+        "Source": "qa/profit-os/pr18/REPORT.md; QA transcript",
+        "Owner": "Engineering Lead / QA",
+        "Status": "blocked (launch)",
+        "Next action": "Merge decision + blockers 5–8",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "PROF-07",
+      "title": "Prelaunch checklist (many NO-GO blocker IDs)",
+      "source": "qa/profit-os/prelaunch-checklist.md",
+      "owner": "QA",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-07 [NEW]",
+        "Title": "Prelaunch checklist (many NO-GO blocker IDs)",
+        "Kind": "PLAN",
+        "Source": "qa/profit-os/prelaunch-checklist.md",
+        "Owner": "QA",
+        "Status": "blocked",
+        "Next action": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "PROF-08",
+      "title": "Draft PR 13 / web-director branch 149 commits ahead, unmerged",
+      "source": "audit-engineer/AUDIT_REPORT.md",
+      "owner": "Engineering Lead",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** current branch state. Next: Engineering Lead (read-only)",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "PROF-08 [NEW]",
+        "Title": "Draft PR 13 / web-director branch 149 commits ahead, unmerged",
+        "Kind": "PLAN",
+        "Source": "audit-engineer/AUDIT_REPORT.md",
+        "Owner": "Engineering Lead",
+        "Status": "unknown",
+        "Next action": "**Missing:** current branch state. Next: Engineering Lead (read-only)",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "REM-01",
+      "title": "Remember (in development)",
+      "source": "board; memory (no owner fact)",
+      "owner": "**UNKNOWN: no owner on record**",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** owner, scope, status. Repos exist (Website Ops: private repo; audit-engineer/remember, rem-*). Next: Faaiz names an owner",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "REM-01",
+        "Title": "Remember (in development)",
+        "Kind": "—",
+        "Source": "board; memory (no owner fact)",
+        "Owner": "**UNKNOWN: no owner on record**",
+        "Status": "unknown",
+        "Next action": "**Missing:** owner, scope, status. Repos exist (Website Ops: private repo; audit-engineer/remember, rem-*). Next: Faaiz names an owner",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "BT-01",
+      "title": "Bot Tracker live sync (every 30 min)",
+      "source": "OPERATIONS transcript",
+      "owner": "OPERATIONS → proposed Projects Mgr",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "**[v2 Δ] last run 29 Oct 8:02 PM IST (v25, HTTP 200). Enabled now: UNKNOWN**",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** routine list. Next: OPERATIONS",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "BT-01",
+        "Title": "Bot Tracker live sync (every 30 min)",
+        "Kind": "PLAN",
+        "Source": "OPERATIONS transcript",
+        "Owner": "OPERATIONS → proposed Projects Mgr",
+        "Status": "**[v2 Δ] last run 29 Oct 8:02 PM IST (v25, HTTP 200). Enabled now: UNKNOWN**",
+        "Next action": "**Missing:** routine list. Next: OPERATIONS",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "BT-02",
+      "title": "Projects Mgr cadence (hourly, 27 Oct; twice-daily proposal)",
+      "source": "ROUTINES-AND-SOCIAL; board",
+      "owner": "Projects Manager",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (Founder); hourly enabled-now UNKNOWN",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "BT-02",
+        "Title": "Projects Mgr cadence (hourly, 27 Oct; twice-daily proposal)",
+        "Kind": "PLAN",
+        "Source": "ROUTINES-AND-SOCIAL; board",
+        "Owner": "Projects Manager",
+        "Status": "blocked (Founder); hourly enabled-now UNKNOWN",
+        "Next action": "Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "CRED-01",
+      "title": "Cloudflare for Startups (submitted, agent-reported)",
+      "source": "WO-3 memo; CRM transcript (\"Submitted, awaiting review\")",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active. Finance warns a rejection is likely and the card is auto-billed",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Check the decision email",
+      "checkpoint": "submitted 28 Oct",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-01",
+        "Title": "Cloudflare for Startups (submitted, agent-reported)",
+        "Kind": "EVIDENCE",
+        "Source": "WO-3 memo; CRM transcript (\"Submitted, awaiting review\")",
+        "Owner": "OPERATIONS",
+        "Status": "active. Finance warns a rejection is likely and the card is auto-billed",
+        "Next action": "Check the decision email",
+        "Checkpoint": "submitted 28 Oct"
+      }
+    },
+    {
+      "id": "CRED-02",
+      "title": "MongoDB & AWS",
+      "source": "WO-3 memo; Finance transcript (MongoDB draft not started, at OPERATIONS' request)",
+      "owner": "Finance & Admin",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "WEB-11 + card",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-02",
+        "Title": "MongoDB & AWS",
+        "Kind": "PLAN",
+        "Source": "WO-3 memo; Finance transcript (MongoDB draft not started, at OPERATIONS' request)",
+        "Owner": "Finance & Admin",
+        "Status": "blocked",
+        "Next action": "WEB-11 + card",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "CRED-03",
+      "title": "Microsoft",
+      "source": "WO-3 memo",
+      "owner": "Finance & Admin",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "CRED-05",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-03",
+        "Title": "Microsoft",
+        "Kind": "PLAN",
+        "Source": "WO-3 memo",
+        "Owner": "Finance & Admin",
+        "Status": "deferred",
+        "Next action": "CRED-05",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "CRED-04",
+      "title": "Google",
+      "source": "WO-3 memo",
+      "owner": "Finance & Admin",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "after the Profit OS launch",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-04",
+        "Title": "Google",
+        "Kind": "PLAN",
+        "Source": "WO-3 memo",
+        "Owner": "Finance & Admin",
+        "Status": "deferred",
+        "Next action": "after the Profit OS launch",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "CRED-05",
+      "title": "Registration/GST/LinkedIn",
+      "source": "memo; memory",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-05",
+        "Title": "Registration/GST/LinkedIn",
+        "Kind": "PLAN",
+        "Source": "memo; memory",
+        "Owner": "Faaiz",
+        "Status": "blocked",
+        "Next action": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "CRED-06",
+      "title": "Tool-cost list (we-pay UNKNOWN)",
+      "source": "finance/tool-costs.md",
+      "owner": "Finance & Admin",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done (due 31 Oct, delivered early)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz to confirm actual billing",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-06 [NEW]",
+        "Title": "Tool-cost list (we-pay UNKNOWN)",
+        "Kind": "EVIDENCE",
+        "Source": "finance/tool-costs.md",
+        "Owner": "Finance & Admin",
+        "Status": "done (due 31 Oct, delivered early)",
+        "Next action": "Faaiz to confirm actual billing",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "CRED-07",
+      "title": "AWS/Google/Microsoft application drafts",
+      "source": "Finance transcript",
+      "owner": "Finance & Admin",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done (drafts; none submitted)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "CRED-07 [NEW]",
+        "Title": "AWS/Google/Microsoft application drafts",
+        "Kind": "EVIDENCE",
+        "Source": "Finance transcript",
+        "Owner": "Finance & Admin",
+        "Status": "done (drafts; none submitted)",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "SEC-01",
+      "title": "Move ops passwords to the vault",
+      "source": "terminal-audit/INVENTORY.md; INFRA.md",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (open)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "with Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SEC-01",
+        "Title": "Move ops passwords to the vault",
+        "Kind": "PLAN",
+        "Source": "terminal-audit/INVENTORY.md; INFRA.md",
+        "Owner": "OPERATIONS",
+        "Status": "active (open)",
+        "Next action": "with Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SEC-02",
+      "title": "Backup tarballs containing secret copies",
+      "source": "SUMMARY.md §E",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (deletion decision; memory: no permanent deletion without Founder)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SEC-02",
+        "Title": "Backup tarballs containing secret copies",
+        "Kind": "PLAN",
+        "Source": "SUMMARY.md §E",
+        "Owner": "Faaiz",
+        "Status": "blocked (deletion decision; memory: no permanent deletion without Founder)",
+        "Next action": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SEC-03",
+      "title": "Secret folders locked 700/600",
+      "source": "terminal-audit; QA transcript",
+      "owner": "Eng Lead",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "29 Oct",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SEC-03",
+        "Title": "Secret folders locked 700/600",
+        "Kind": "EVIDENCE",
+        "Source": "terminal-audit; QA transcript",
+        "Owner": "Eng Lead",
+        "Status": "done",
+        "Next action": "—",
+        "Checkpoint": "29 Oct"
+      }
+    },
+    {
+      "id": "SEC-04",
+      "title": "Unusual Meta login notice",
+      "source": "whatsapp-watch/state.md",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** account review. Next: Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SEC-04",
+        "Title": "Unusual Meta login notice",
+        "Kind": "—",
+        "Source": "whatsapp-watch/state.md",
+        "Owner": "Faaiz",
+        "Status": "unknown",
+        "Next action": "**Missing:** account review. Next: Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "SEC-05",
+      "title": "Iotamine watch file stores a phone number in plain text (not copied here)",
+      "source": "wa-manager/iotamine_state.md",
+      "owner": "WhatsApp Manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (privacy hygiene)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Review retention",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "SEC-05 [NEW]",
+        "Title": "Iotamine watch file stores a phone number in plain text (not copied here)",
+        "Kind": "PLAN",
+        "Source": "wa-manager/iotamine_state.md",
+        "Owner": "WhatsApp Manager",
+        "Status": "active (privacy hygiene)",
+        "Next action": "Review retention",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "AGT-01",
+      "title": "8-agent core",
+      "source": "staff register",
+      "owner": "Alfred",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked (Founder)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Faaiz",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-01",
+        "Title": "8-agent core",
+        "Kind": "PLAN",
+        "Source": "staff register",
+        "Owner": "Alfred",
+        "Status": "blocked (Founder)",
+        "Next action": "Faaiz",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "AGT-02",
+      "title": "Hide 5 merged bots; delete retired bots",
+      "source": "staff register (\"Faaiz approved deleting 6\", REPORTED)",
+      "owner": "Faaiz",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked. **Conflict:** memory (29 Oct) says never delete permanently; deletions go as separate recommendations",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Founder",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-02",
+        "Title": "Hide 5 merged bots; delete retired bots",
+        "Kind": "PLAN",
+        "Source": "staff register (\"Faaiz approved deleting 6\", REPORTED)",
+        "Owner": "Faaiz",
+        "Status": "blocked. **Conflict:** memory (29 Oct) says never delete permanently; deletions go as separate recommendations",
+        "Next action": "Founder",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "AGT-03",
+      "title": "Work transfers (reels → social mgr; Bot Tracker → Projects Mgr; BD leads → Sales)",
+      "source": "staff register",
+      "owner": "OPERATIONS",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "unknown. Reels moot (SOC-11); BT still with OPERATIONS (BT-01)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "**Missing:** ACKs. Next: Projects Mgr",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-03",
+        "Title": "Work transfers (reels → social mgr; Bot Tracker → Projects Mgr; BD leads → Sales)",
+        "Kind": "PLAN",
+        "Source": "staff register",
+        "Owner": "OPERATIONS",
+        "Status": "unknown. Reels moot (SOC-11); BT still with OPERATIONS (BT-01)",
+        "Next action": "**Missing:** ACKs. Next: Projects Mgr",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "AGT-04",
+      "title": "Knowledge summaries",
+      "source": "**[v2 Δ]** directive-003/knowledge/ has 11 files (incl. engineering-lead, website-ops, figma-bro, all 29 Oct 1:34 PM). **Missing:** CRM Ops, Client Support, Research, Presentation Designer",
+      "owner": "each agent",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (partial)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "those agents",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-04",
+        "Title": "Knowledge summaries",
+        "Kind": "EVIDENCE",
+        "Source": "**[v2 Δ]** directive-003/knowledge/ has 11 files (incl. engineering-lead, website-ops, figma-bro, all 29 Oct 1:34 PM). **Missing:** CRM Ops, Client Support, Research, Presentation Designer",
+        "Owner": "each agent",
+        "Status": "active (partial)",
+        "Next action": "those agents",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "AGT-05",
+      "title": "Order 002 briefings/WO list shows \"NOT SENT\"",
+      "source": "board",
+      "owner": "Alfred",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded → AGT-08",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-05",
+        "Title": "Order 002 briefings/WO list shows \"NOT SENT\"",
+        "Kind": "—",
+        "Source": "board",
+        "Owner": "Alfred",
+        "Status": "superseded → AGT-08",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "AGT-06",
+      "title": "WO-4 combined pre-launch report",
+      "source": "knowledge/QA.md, website-ops.md, build-desk.md; fa-site/qa-wo4/REPORT.md (audit FAIL)",
+      "owner": "**[v2 Δ] QA (compiler)**; legal section to QA by 30 Oct 9 AM",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active. **No combined report file found**",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "QA delivers it",
+      "checkpoint": "**30 Oct 12:00 PM**",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-06",
+        "Title": "WO-4 combined pre-launch report",
+        "Kind": "PLAN",
+        "Source": "knowledge/QA.md, website-ops.md, build-desk.md; fa-site/qa-wo4/REPORT.md (audit FAIL)",
+        "Owner": "**[v2 Δ] QA (compiler)**; legal section to QA by 30 Oct 9 AM",
+        "Status": "active. **No combined report file found**",
+        "Next action": "QA delivers it",
+        "Checkpoint": "**30 Oct 12:00 PM**"
+      }
+    },
+    {
+      "id": "AGT-07",
+      "title": "New hierarchy",
+      "source": "t79u",
+      "owner": "Alfred",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active → ARCH-01..03",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "30 Oct",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-07",
+        "Title": "New hierarchy",
+        "Kind": "PLAN",
+        "Source": "t79u",
+        "Owner": "Alfred",
+        "Status": "active → ARCH-01..03",
+        "Next action": "—",
+        "Checkpoint": "30 Oct"
+      }
+    },
+    {
+      "id": "AGT-08",
+      "title": "**Stale Command Board** (projects-manager/command-board-status.md, 29 Oct 12:32 PM: WO NOT SENT, reels \"scheduled\", GitHub blocker)",
+      "source": "file reviewed",
+      "owner": "Projects Manager",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (stale) → to be replaced by ARCH-04",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Refresh, or retire once the board exists",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-08 [NEW]",
+        "Title": "**Stale Command Board** (projects-manager/command-board-status.md, 29 Oct 12:32 PM: WO NOT SENT, reels \"scheduled\", GitHub blocker)",
+        "Kind": "—",
+        "Source": "file reviewed",
+        "Owner": "Projects Manager",
+        "Status": "active (stale) → to be replaced by ARCH-04",
+        "Next action": "Refresh, or retire once the board exists",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "AGT-09",
+      "title": "Presentation Designer: no task; asked Faaiz which deck first (unanswered)",
+      "source": "transcript",
+      "owner": "Presentation Designer",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred (on demand)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-09 [NEW]",
+        "Title": "Presentation Designer: no task; asked Faaiz which deck first (unanswered)",
+        "Kind": "PLAN",
+        "Source": "transcript",
+        "Owner": "Presentation Designer",
+        "Status": "deferred (on demand)",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "AGT-10",
+      "title": "Executive Assistant: daily brief blocked on a calendar connection",
+      "source": "transcript",
+      "owner": "—",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "paused (superseded by OPERATIONS)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-10 [NEW]",
+        "Title": "Executive Assistant: daily brief blocked on a calendar connection",
+        "Kind": "PLAN",
+        "Source": "transcript",
+        "Owner": "—",
+        "Status": "paused (superseded by OPERATIONS)",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "AGT-11",
+      "title": "Merged bots (Product Mgr, Paid Media, Customer Proof, Critiquito): intro messages only, no commitments",
+      "source": "transcripts",
+      "owner": "—",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded (merged)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-11 [NEW]",
+        "Title": "Merged bots (Product Mgr, Paid Media, Customer Proof, Critiquito): intro messages only, no commitments",
+        "Kind": "—",
+        "Source": "transcripts",
+        "Owner": "—",
+        "Status": "superseded (merged)",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "AGT-12",
+      "title": "Brand sheet (figma bro reported)",
+      "source": "**CONFIRMED** /workspace/brand/BRAND_SHEET.md + brand_sheet.png (29 Oct 12:32 PM)",
+      "owner": "figma bro",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "—",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-12 [NEW]",
+        "Title": "Brand sheet (figma bro reported)",
+        "Kind": "EVIDENCE",
+        "Source": "**CONFIRMED** /workspace/brand/BRAND_SHEET.md + brand_sheet.png (29 Oct 12:32 PM)",
+        "Owner": "figma bro",
+        "Status": "done",
+        "Next action": "—",
+        "Checkpoint": "—"
+      }
+    },
+    {
+      "id": "AGT-13",
+      "title": "figma bro fidelity checks P2/P6/P7 (P9 held)",
+      "source": "directive-003/fidelity-figma-bro.md; transcript",
+      "owner": "figma bro",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "29 Oct",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-13 [NEW]",
+        "Title": "figma bro fidelity checks P2/P6/P7 (P9 held)",
+        "Kind": "EVIDENCE",
+        "Source": "directive-003/fidelity-figma-bro.md; transcript",
+        "Owner": "figma bro",
+        "Status": "done",
+        "Next action": "—",
+        "Checkpoint": "29 Oct"
+      }
+    },
+    {
+      "id": "AGT-14",
+      "title": "figma bro legal-page layout",
+      "source": "AGENT-REGISTER",
+      "owner": "figma bro",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused (legal items paused)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "—",
+      "checkpoint": "UNKNOWN",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "AGT-14 [NEW]",
+        "Title": "figma bro legal-page layout",
+        "Kind": "PLAN",
+        "Source": "AGENT-REGISTER",
+        "Owner": "figma bro",
+        "Status": "paused (legal items paused)",
+        "Next action": "—",
+        "Checkpoint": "UNKNOWN"
+      }
+    },
+    {
+      "id": "INFRA-01",
+      "title": "D: workspace",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-01",
+        "Title": "D: workspace",
+        "Kind": "EVIDENCE",
+        "Status": "done",
+        "Note": "t71"
+      }
+    },
+    {
+      "id": "INFRA-02",
+      "title": "PC queue = Engineering Lead's mechanism",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (idle, PID 10836)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-02",
+        "Title": "PC queue = Engineering Lead's mechanism",
+        "Kind": "PLAN",
+        "Status": "active (idle, PID 10836)",
+        "Note": "→ ARCH-05. Eng Lead transcript confirms holding"
+      }
+    },
+    {
+      "id": "INFRA-03",
+      "title": "Job b79eab3b",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done (PASS)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-03",
+        "Title": "Job b79eab3b",
+        "Kind": "EVIDENCE",
+        "Status": "done (PASS)",
+        "Note": "30 Oct 7:05 AM"
+      }
+    },
+    {
+      "id": "INFRA-04",
+      "title": "ChatGPT hourly follow-up",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-04",
+        "Title": "ChatGPT hourly follow-up",
+        "Kind": "PLAN",
+        "Status": "paused",
+        "Note": "memory"
+      }
+    },
+    {
+      "id": "INFRA-05",
+      "title": "Measured versions (Codex 0.165.0 vs earlier 0.166.0)",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (discrepancy open)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-05",
+        "Title": "Measured versions (Codex 0.165.0 vs earlier 0.166.0)",
+        "Kind": "—",
+        "Status": "active (discrepancy open)",
+        "Note": "**Missing:** an explanation. Next: Faaiz"
+      }
+    },
+    {
+      "id": "INFRA-06",
+      "title": "Codex/Claude \"missing / install\"",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "superseded",
+      "reportedStatus": "superseded → INFRA-05",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-06",
+        "Title": "Codex/Claude \"missing / install\"",
+        "Kind": "—",
+        "Status": "superseded → INFRA-05",
+        "Note": "—"
+      }
+    },
+    {
+      "id": "INFRA-07",
+      "title": "Shared online board",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "blocked",
+      "reportedStatus": "blocked",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-07",
+        "Title": "Shared online board",
+        "Kind": "PLAN",
+        "Status": "blocked",
+        "Note": "→ ARCH-04"
+      }
+    },
+    {
+      "id": "INFRA-08",
+      "title": "Cloud overflow",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "deferred",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-08",
+        "Title": "Cloud overflow",
+        "Kind": "PLAN",
+        "Status": "deferred",
+        "Note": "→ ARCH-06"
+      }
+    },
+    {
+      "id": "INFRA-09",
+      "title": "Eng Lead competing queue",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "cancelled",
+      "reportedStatus": "cancelled → ARCH-05",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "INFRA-09",
+        "Title": "Eng Lead competing queue",
+        "Kind": "—",
+        "Status": "cancelled → ARCH-05",
+        "Note": "Eng Lead transcript"
+      }
+    },
+    {
+      "id": "RT-01",
+      "title": "Weekly Operational Health Review, Mon 10 AM",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "captured",
+      "reportedStatus": "active (per Alfred)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "RT-01",
+        "Routine": "Weekly Operational Health Review, Mon 10 AM",
+        "Status (enabled now)": "active (per Alfred)",
+        "Last run": "never; next Mon 2 Nov 10 AM"
+      }
+    },
+    {
+      "id": "RT-02",
+      "title": "OPERATIONS work check",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "RT-02",
+        "Routine": "OPERATIONS work check",
+        "Status (enabled now)": "paused",
+        "Last run": "UNKNOWN"
+      }
+    },
+    {
+      "id": "RT-03",
+      "title": "Team pending-tasks check",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "paused",
+      "reportedStatus": "paused",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "RT-03",
+        "Routine": "Team pending-tasks check",
+        "Status (enabled now)": "paused",
+        "Last run": "UNKNOWN"
+      }
+    },
+    {
+      "id": "RT-04",
+      "title": "Restructuring checkpoint",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done (deleted)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "RT-04",
+        "Routine": "Restructuring checkpoint",
+        "Status (enabled now)": "done (deleted)",
+        "Last run": "final run, time UNKNOWN"
+      }
+    },
+    {
+      "id": "RT-05",
+      "title": "Terminal checkpoint",
+      "source": "Grok inventory v2",
+      "owner": "ChatGPT (triage)",
+      "workKind": "unclassified",
+      "state": "done",
+      "reportedStatus": "done (deleted)",
+      "verification": "Imported report; see source and corrections",
+      "nextAction": "Reconcile source before execution",
+      "checkpoint": "Next coordinator review",
+      "acceptance": "",
+      "revision": 0,
+      "history": [],
+      "sourceRecord": {
+        "ID": "RT-05",
+        "Routine": "Terminal checkpoint",
+        "Status (enabled now)": "done (deleted)",
+        "Last run": "final run, time UNKNOWN"
+      }
+    },
+    {
+      "id": "AUD-01",
+      "title": "Backfill older transcript history",
+      "source": "PLAN-INVENTORY-REVIEW.md",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Alfred gathers ranges and discovered commitments",
+      "checkpoint": "Next coordinator review; do not silently close",
+      "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
+      "revision": 0,
+      "history": []
+    },
+    {
+      "id": "AUD-02",
+      "title": "Review Ops Support and Build Desk rooms",
+      "source": "PLAN-INVENTORY-REVIEW.md",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Alfred obtains room identities and coverage",
+      "checkpoint": "Next coordinator review; do not silently close",
+      "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
+      "revision": 0,
+      "history": []
+    },
+    {
+      "id": "AUD-03",
+      "title": "Verify enabled-now routines",
+      "source": "PLAN-INVENTORY-REVIEW.md",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Alfred reports supported state evidence",
+      "checkpoint": "Next coordinator review; do not silently close",
+      "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
+      "revision": 0,
+      "history": []
+    },
+    {
+      "id": "AUD-04",
+      "title": "Reconcile ChatGPT decisions",
+      "source": "PLAN-INVENTORY-REVIEW.md",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Apply founder decisions and inventory corrections",
+      "checkpoint": "Next coordinator review; do not silently close",
+      "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
+      "revision": 0,
+      "history": []
+    },
+    {
+      "id": "AUD-05",
+      "title": "Resolve owners and evidence conflicts",
+      "source": "PLAN-INVENTORY-REVIEW.md",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Assign Remember owner; reconcile CRM counts and WO-4 evidence",
+      "checkpoint": "Next coordinator review; do not silently close",
+      "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
+      "revision": 0,
+      "history": []
+    },
+    {
+      "id": "AUD-06",
+      "title": "Complete shared-board/cloud/recovery setup",
+      "source": "PLAN-INVENTORY-REVIEW.md",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Verify board, execution handoffs, recovery and cloud coordinator",
+      "checkpoint": "Next coordinator review; do not silently close",
+      "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
+      "revision": 0,
+      "history": []
+    }
+  ],
+  "operations": {},
+  "events": []
+}
+```
+<!-- FAAI-STATE-END -->
+
+</details>
