@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
+Updated: 2026-10-30T05:26:44.162Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | ready | Alfred / figma bro | Alfred delegates bounded spec to figma bro; head receives actual text | Current supervised demo; no periodic automation |
+| DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | claimed | Alfred / figma bro | Alfred delegates bounded spec to figma bro; head receives actual text | Current supervised demo; no periodic automation |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:26:41.475Z",
+  "updatedAt": "2026-10-30T05:26:44.162Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3224,11 +3224,11 @@ Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "Alfred / figma bro",
       "workKind": "visual",
-      "state": "ready",
+      "state": "claimed",
       "nextAction": "Alfred delegates bounded spec to figma bro; head receives actual text",
       "acceptance": "Complete versioned Grok DESIGN.md addressing A1-A9, desktop/mobile/states/a11y; actual Alfred/Grok receipt",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-DESIGN",
@@ -3245,10 +3245,28 @@ Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
           "time": "2026-10-30T05:26:41.475Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "demo001:design:claim",
+          "type": "claim",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:26:44.162Z",
+          "state": "claimed",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T05:26:41.475Z",
-      "authorization": "Founder explicitly authorized sample workflow; Grok owns design; no paid generation or production changes"
+      "updatedAt": "2026-10-30T05:26:44.162Z",
+      "authorization": "Founder explicitly authorized sample workflow; Grok owns design; no paid generation or production changes",
+      "attempt": {
+        "token": "1f05b42f-55f2-49e9-96b6-c5c326cf618c",
+        "executor": "grok",
+        "owner": "ChatGPT",
+        "commandHash": "DEMO-001-BRIEF-v1",
+        "claimedAt": "2026-10-30T05:26:44.162Z",
+        "heartbeatAt": "2026-10-30T05:26:44.162Z",
+        "expiresAt": "2026-10-30T05:56:44.162Z",
+        "receipt": null
+      }
     },
     {
       "id": "DEMO-001-BUILD",
@@ -3692,6 +3710,15 @@ Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
         "state": "ready",
         "revision": 2
       }
+    },
+    "demo001:design:claim": {
+      "digest": "1be20a7e2f5eff663f439c6c399829a143c0e1c911c46354cb24352076dcc2f2",
+      "result": {
+        "taskId": "DEMO-001-DESIGN",
+        "token": "1f05b42f-55f2-49e9-96b6-c5c326cf618c",
+        "state": "claimed",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -4015,6 +4042,13 @@ Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
       "taskId": "DEMO-001-DESIGN",
       "type": "ready",
       "time": "2026-10-30T05:26:41.475Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:design:claim",
+      "taskId": "DEMO-001-DESIGN",
+      "type": "claim",
+      "time": "2026-10-30T05:26:44.162Z",
       "actor": "ChatGPT"
     }
   ]
