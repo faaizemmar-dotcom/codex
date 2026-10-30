@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
+Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
 
 ## Needs attention
 
@@ -83,6 +83,7 @@ Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | captured | ChatGPT | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | captured | Alfred / figma bro | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | captured | ChatGPT / Codex CLI | Triage | Current supervised demo; no periodic automation |
+| DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | captured | ChatGPT / Grok QA | Triage | Current supervised demo; no periodic automation |
 
 ## Paused or closed
 
@@ -144,7 +145,7 @@ Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:26:32.516Z",
+  "updatedAt": "2026-10-30T05:26:35.507Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3256,6 +3257,29 @@ Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
         }
       ],
       "updatedAt": "2026-10-30T05:26:32.516Z"
+    },
+    {
+      "id": "DEMO-001-QA",
+      "title": "Independent acceptance A1-A9 and recovery verification",
+      "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
+      "owner": "ChatGPT / Grok QA",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "Current supervised demo; no periodic automation",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "demo001:intake:DEMO-001-QA",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:26:35.507Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T05:26:35.507Z"
     }
   ],
   "operations": {
@@ -3606,6 +3630,14 @@ Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "demo001:intake:DEMO-001-QA": {
+      "digest": "7997430b61d7653177127ff08bb8f8632d8f3ec1962d7b2ec797b13c5488637a",
+      "result": {
+        "taskId": "DEMO-001-QA",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3908,6 +3940,13 @@ Updated: 2026-10-30T05:26:32.516Z · 113 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "intake",
       "time": "2026-10-30T05:26:32.516Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:intake:DEMO-001-QA",
+      "taskId": "DEMO-001-QA",
+      "type": "intake",
+      "time": "2026-10-30T05:26:35.507Z",
       "actor": "ChatGPT"
     }
   ]
