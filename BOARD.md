@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
+Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -34,7 +34,7 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | running | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
-| SETUP-003 | Verify cloud-originated board request reaches Acer | claimed | ChatGPT | Submit registered verification profile | Current setup run |
+| SETUP-003 | Verify cloud-originated board request reaches Acer | needs_review | ChatGPT | Submit registered verification profile | Current setup run |
 
 ## Captured for triage
 
@@ -145,7 +145,7 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:08:47.842Z",
+  "updatedAt": "2026-10-30T04:09:47.487Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2934,11 +2934,11 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
       "source": "Founder-authorized workflow completion test",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "claimed",
+      "state": "needs_review",
       "nextAction": "Submit registered verification profile",
       "acceptance": "Exactly one existing-queue job prints FAAI_CLOUD_BOARD_ACER_OK with exit 0; independent parent review required",
       "checkpoint": "Current setup run",
-      "revision": 4,
+      "revision": 5,
       "history": [
         {
           "opId": "cloud-acer-test:intake",
@@ -2971,9 +2971,17 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
           "time": "2026-10-30T04:08:47.842Z",
           "state": "claimed",
           "evidence": null
+        },
+        {
+          "opId": "finish:89065920-f87e-40ea-86aa-011e029242bb:a63e47af-60f9-48a7-b205-b94b25c163dc",
+          "type": "finish",
+          "actor": "Acer reconciler",
+          "time": "2026-10-30T04:09:47.487Z",
+          "state": "needs_review",
+          "evidence": "Queue job a63e47af-60f9-48a7-b205-b94b25c163dc; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\a63e47af-60f9-48a7-b205-b94b25c163dc.log"
         }
       ],
-      "updatedAt": "2026-10-30T04:08:47.842Z",
+      "updatedAt": "2026-10-30T04:09:47.487Z",
       "authorization": "Founder explicitly authorized workflow completion and this harmless verification",
       "executionRequest": {
         "profile": "verify-workflow",
@@ -2991,8 +2999,10 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
         "claimedAt": "2026-10-30T04:08:47.842Z",
         "heartbeatAt": "2026-10-30T04:08:47.842Z",
         "expiresAt": "2026-10-30T04:38:47.842Z",
-        "receipt": null
-      }
+        "receipt": null,
+        "finishedAt": "2026-10-30T04:09:47.487Z"
+      },
+      "evidence": "Queue job a63e47af-60f9-48a7-b205-b94b25c163dc; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\a63e47af-60f9-48a7-b205-b94b25c163dc.log"
     }
   ],
   "operations": {
@@ -3182,6 +3192,14 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
         "state": "claimed",
         "revision": 4
       }
+    },
+    "finish:89065920-f87e-40ea-86aa-011e029242bb:a63e47af-60f9-48a7-b205-b94b25c163dc": {
+      "digest": "79ee1be84bfa36e6ac2ad7fa6415731cc5d05f953237c2de39853965f0d10e20",
+      "result": {
+        "taskId": "SETUP-003",
+        "state": "needs_review",
+        "revision": 5
+      }
     }
   },
   "events": [
@@ -3345,6 +3363,13 @@ Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
       "type": "claim",
       "time": "2026-10-30T04:08:47.842Z",
       "actor": "Acer bridge"
+    },
+    {
+      "opId": "finish:89065920-f87e-40ea-86aa-011e029242bb:a63e47af-60f9-48a7-b205-b94b25c163dc",
+      "taskId": "SETUP-003",
+      "type": "finish",
+      "time": "2026-10-30T04:09:47.487Z",
+      "actor": "Acer reconciler"
     }
   ]
 }
