@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:19.275Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -36,7 +36,7 @@ Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
 | ARCH-01 | ChatGPT is head; both chats can receive briefs | captured | Faaiz | Spec the protocol at design stage | UNKNOWN |
 | ARCH-02 | Alfred coordinates Grok agents + execution and reports evidence to ChatGPT | captured | Alfred | Spec | UNKNOWN |
 | ARCH-03 | Grok agents own all visual/UI/UX/web/graphics/motion decisions; Codex/Claude Code implement only | captured | Grok design agents (figma bro is the current design role, REPORTED) | Spec | UNKNOWN |
-| ARCH-05 | Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job) | captured | Engineering Lead | none | done 30 Oct 7:05 AM |
+| ARCH-05 | Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job) | captured | Engineering Lead | Use acer.cjs for board-managed tasks; reconcile uncertain attempts before reassignment | Each explicitly submitted job |
 | ARCH-06 | Acer/cloud overflow when the PC is busy | captured | UNKNOWN | Spec only | UNKNOWN |
 | ARCH-07 | Recovery: queue recover/start procedure | captured | Faaiz/ChatGPT (performed) | Spec | UNKNOWN |
 | ARCH-09 | Review gates | captured | QA / Faaiz | Spec | UNKNOWN |
@@ -138,7 +138,7 @@ Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:16.509Z",
+  "updatedAt": "2026-10-30T04:00:19.275Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -282,11 +282,20 @@ Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
       "state": "captured",
       "reportedStatus": "active, VERIFIED (job b79eab3b PASS, reviewed)",
       "verification": "Imported report; see source and corrections",
-      "nextAction": "none",
-      "checkpoint": "done 30 Oct 7:05 AM",
+      "nextAction": "Use acer.cjs for board-managed tasks; reconcile uncertain attempts before reassignment",
+      "checkpoint": "Each explicitly submitted job",
       "acceptance": "",
-      "revision": 0,
-      "history": [],
+      "revision": 1,
+      "history": [
+        {
+          "opId": "setup-progress-v1:ARCH-05:note",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:19.275Z",
+          "state": "captured",
+          "evidence": "SETUP-001 verified online SHA-conditional claim, one queue receipt and repeated dispatch deduplication. Fifteen focused tests pass. Cloud failover and forced process fencing are not verified."
+        }
+      ],
       "sourceRecord": {
         "ID": "ARCH-05",
         "Decision": "Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job)",
@@ -296,7 +305,8 @@ Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
         "Exists vs missing": "Exists: queue, tools.json, Grok submission proven",
         "Next action": "none",
         "Checkpoint (IST)": "done 30 Oct 7:05 AM"
-      }
+      },
+      "updatedAt": "2026-10-30T04:00:19.275Z"
     },
     {
       "id": "ARCH-06",
@@ -2933,6 +2943,14 @@ Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
         "state": "done",
         "revision": 3
       }
+    },
+    "setup-progress-v1:ARCH-05:note": {
+      "digest": "5278bc82ab3e3e019714ba068aab85ce4814f53c641354bb37982a2d42403af4",
+      "result": {
+        "taskId": "ARCH-05",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3018,6 +3036,13 @@ Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
       "taskId": "AUD-04",
       "type": "note",
       "time": "2026-10-30T04:00:16.509Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:ARCH-05:note",
+      "taskId": "ARCH-05",
+      "type": "note",
+      "time": "2026-10-30T04:00:19.275Z",
       "actor": "ChatGPT"
     }
   ]
