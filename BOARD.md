@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
+Updated: 2026-10-30T05:41:33.379Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | running | Alfred / figma bro | Alfred delegates bounded spec to figma bro; head receives actual text | Current supervised demo; no periodic automation |
+| DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | needs_review | Alfred / figma bro | Alfred delegates bounded spec to figma bro; head receives actual text | Current supervised demo; no periodic automation |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:34:23.407Z",
+  "updatedAt": "2026-10-30T05:41:33.379Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3224,11 +3224,11 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "Alfred / figma bro",
       "workKind": "visual",
-      "state": "running",
+      "state": "needs_review",
       "nextAction": "Alfred delegates bounded spec to figma bro; head receives actual text",
       "acceptance": "Complete versioned Grok DESIGN.md addressing A1-A9, desktop/mobile/states/a11y; actual Alfred/Grok receipt",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 4,
+      "revision": 5,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-DESIGN",
@@ -3261,9 +3261,17 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
           "time": "2026-10-30T05:34:23.407Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "demo001:design:finish",
+          "type": "finish",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:41:33.379Z",
+          "state": "needs_review",
+          "evidence": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending."
         }
       ],
-      "updatedAt": "2026-10-30T05:34:23.407Z",
+      "updatedAt": "2026-10-30T05:41:33.379Z",
       "authorization": "Founder explicitly authorized sample workflow; Grok owns design; no paid generation or production changes",
       "attempt": {
         "token": "1f05b42f-55f2-49e9-96b6-c5c326cf618c",
@@ -3273,8 +3281,10 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
         "claimedAt": "2026-10-30T05:26:44.162Z",
         "heartbeatAt": "2026-10-30T05:26:44.162Z",
         "expiresAt": "2026-10-30T05:56:44.162Z",
-        "receipt": "Grok Alfred conversation 2026-10-30 11:03:37 IST; outbound figma bro 11:03:51"
-      }
+        "receipt": "Grok Alfred conversation 2026-10-30 11:03:37 IST; outbound figma bro 11:03:51",
+        "finishedAt": "2026-10-30T05:41:33.379Z"
+      },
+      "evidence": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending."
     },
     {
       "id": "DEMO-001-BUILD",
@@ -3735,6 +3745,14 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
         "state": "running",
         "revision": 4
       }
+    },
+    "demo001:design:finish": {
+      "digest": "95aca932f1d63f2e62e5ed926e22b6496c62f080f33ef75b78b49fe79f021d98",
+      "result": {
+        "taskId": "DEMO-001-DESIGN",
+        "state": "needs_review",
+        "revision": 5
+      }
     }
   },
   "events": [
@@ -4072,6 +4090,13 @@ Updated: 2026-10-30T05:34:23.407Z · 115 tracked commitments
       "taskId": "DEMO-001-DESIGN",
       "type": "start",
       "time": "2026-10-30T05:34:23.407Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:design:finish",
+      "taskId": "DEMO-001-DESIGN",
+      "type": "finish",
+      "time": "2026-10-30T05:41:33.379Z",
       "actor": "ChatGPT"
     }
   ]
