@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
+Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -36,7 +36,7 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | ready | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | claimed | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:13:12.570Z",
+  "updatedAt": "2026-10-30T06:13:22.925Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3324,11 +3324,11 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "ready",
+      "state": "claimed",
       "nextAction": "Single registered v3 correction in existing Acer queue",
       "acceptance": "Correct form source ID/label/error association; regression tests; A1-A9 independent final review",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 29,
+      "revision": 30,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3561,26 +3561,28 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
           "time": "2026-10-30T06:13:12.570Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "bridge:demo001:v3:submit:claim",
+          "type": "claim",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T06:13:22.925Z",
+          "state": "claimed",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:13:12.570Z",
+      "updatedAt": "2026-10-30T06:13:22.925Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder approved sample-only workspace-write and resume; correct browser-discovered defect within same scope, no gate changes.",
       "attempt": {
-        "token": "614cac31-6d14-4392-b964-bbf300706e5a",
+        "token": "b8428259-d5ec-4710-ab53-3cedf7a3133c",
         "executor": "acer",
         "owner": "Acer bridge",
-        "commandHash": "35c6ac7620e8d5873a40554b5c57b9798efd2595bcf0bc22ef6fb34d5e39f6a8",
-        "claimedAt": "2026-10-30T06:02:05.887Z",
-        "heartbeatAt": "2026-10-30T06:11:04.362Z",
-        "expiresAt": "2026-10-30T06:41:04.362Z",
-        "receipt": "2dbb034c-fd3b-4aff-90e0-569ca9fe8a54",
-        "finishedAt": "2026-10-30T06:12:14.750Z",
-        "reconciled": {
-          "by": "ChatGPT",
-          "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
-          "time": "2026-10-30T06:12:56.267Z"
-        }
+        "commandHash": "d52d709d3695b8b6b90eac2d0b4994a1af3b91694d596d0c152fe86ea9f52c2e",
+        "claimedAt": "2026-10-30T06:13:22.925Z",
+        "heartbeatAt": "2026-10-30T06:13:22.925Z",
+        "expiresAt": "2026-10-30T06:43:22.925Z",
+        "receipt": null
       },
       "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
       "review": {
@@ -3622,6 +3624,22 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
             "by": "ChatGPT",
             "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
             "time": "2026-10-30T05:45:01.154Z"
+          }
+        },
+        {
+          "token": "614cac31-6d14-4392-b964-bbf300706e5a",
+          "executor": "acer",
+          "owner": "Acer bridge",
+          "commandHash": "35c6ac7620e8d5873a40554b5c57b9798efd2595bcf0bc22ef6fb34d5e39f6a8",
+          "claimedAt": "2026-10-30T06:02:05.887Z",
+          "heartbeatAt": "2026-10-30T06:11:04.362Z",
+          "expiresAt": "2026-10-30T06:41:04.362Z",
+          "receipt": "2dbb034c-fd3b-4aff-90e0-569ca9fe8a54",
+          "finishedAt": "2026-10-30T06:12:14.750Z",
+          "reconciled": {
+            "by": "ChatGPT",
+            "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
+            "time": "2026-10-30T06:12:56.267Z"
           }
         }
       ],
@@ -4410,6 +4428,15 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
         "state": "ready",
         "revision": 29
       }
+    },
+    "bridge:demo001:v3:submit:claim": {
+      "digest": "e4c7111e4324876a478b7310d1d9bcc8711e68d9070642cf3281b7cc0e52cd61",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "token": "b8428259-d5ec-4710-ab53-3cedf7a3133c",
+        "state": "claimed",
+        "revision": 30
+      }
     }
   },
   "events": [
@@ -5007,6 +5034,13 @@ Updated: 2026-10-30T06:13:12.570Z · 115 tracked commitments
       "type": "request_execution",
       "time": "2026-10-30T06:13:12.570Z",
       "actor": "ChatGPT"
+    },
+    {
+      "opId": "bridge:demo001:v3:submit:claim",
+      "taskId": "DEMO-001-BUILD",
+      "type": "claim",
+      "time": "2026-10-30T06:13:22.925Z",
+      "actor": "Acer bridge"
     }
   ]
 }
