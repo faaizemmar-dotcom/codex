@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
+Updated: 2026-10-30T07:43:15.770Z · 117 tracked commitments
 
 ## Needs attention
 
@@ -37,8 +37,6 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | running | Grok QA under ChatGPT | Grok QA bounded urgent review received through Alfred at11:51:54 IST | Current explicitly resumed supervised run |
-| STUDIO-002 | Install archived bot knowledge and terminal entry point on D | running | ChatGPT | Install D-local terminal studio and verify without paid model calls | Current local installation run |
-| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | needs_review | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
 
 ## Captured for triage
 
@@ -142,6 +140,8 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
 | SETUP-003 | Verify cloud-originated board request reaches Acer | done | ChatGPT | Submit registered verification profile | Current setup run |
 | STUDIO-001 | Research and build AI-studio agent skills and role bindings | done | ChatGPT | Build delivered. Use relevant role packets for the next explicitly assigned client brief; verify client connections before live actions. | On next explicit client assignment or material connection change; no hourly followup |
 | DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | done | Alfred / figma bro | Alfred delegates bounded spec to figma bro; head receives actual text | Current supervised demo; no periodic automation |
+| STUDIO-002 | Install archived bot knowledge and terminal entry point on D | done | ChatGPT | Install D-local terminal studio and verify without paid model calls | Current local installation run |
+| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | done | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
 
 ## Source coverage
 
@@ -153,7 +153,7 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T07:38:53.231Z",
+  "updatedAt": "2026-10-30T07:43:15.770Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3832,11 +3832,11 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
       "source": "Founder 30 Oct authorized terminal use and D installation; preserve final website and existing gates",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "running",
+      "state": "done",
       "nextAction": "Install D-local terminal studio and verify without paid model calls",
       "acceptance": "Verified archive import; six core and preserved specialists; existing CLI/queue reuse; guarded task packets/submission; offline and no-model queue checks; precise cloud/auth limitations; no final website or permission changes",
       "checkpoint": "Current local installation run",
-      "revision": 4,
+      "revision": 6,
       "history": [
         {
           "opId": "studio002:local-install:intake",
@@ -3869,9 +3869,25 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
           "time": "2026-10-30T07:33:11.022Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "studio002:local-install:finish",
+          "type": "finish",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:43:15.768Z",
+          "state": "needs_review",
+          "evidence": "D:/FA-ai-Labs/terminal-studio installed; D:/FAAI.cmd launcher; verified 257-file archive,6 core/23 retained bot profiles/3 groups,13 canonical skills and native copies; existing queue/CLIs reused; guarded pinned packets and subscription-only preflight;33 offline tests plus26 existing tests pass; real no-model queue job e7b9b368-3764-4c6a-891b-caaeecd64035 PASS reviewed. Independent terminal_install_audit accepts local scope. Evidence: terminal-studio/evidence/DEPLOYMENT-RESULT.json and RELEASE-MANIFEST.json. No provider inference or automatic original-Grok integration claimed; partial memory and account allowance limits documented. Final website/gates/paused work unchanged."
+        },
+        {
+          "opId": "studio002:local-install:review",
+          "type": "review",
+          "actor": "ChatGPT on independent terminal_install_audit review",
+          "time": "2026-10-30T07:43:15.770Z",
+          "state": "done",
+          "evidence": "D:/FA-ai-Labs/terminal-studio installed; D:/FAAI.cmd launcher; verified 257-file archive,6 core/23 retained bot profiles/3 groups,13 canonical skills and native copies; existing queue/CLIs reused; guarded pinned packets and subscription-only preflight;33 offline tests plus26 existing tests pass; real no-model queue job e7b9b368-3764-4c6a-891b-caaeecd64035 PASS reviewed. Independent terminal_install_audit accepts local scope. Evidence: terminal-studio/evidence/DEPLOYMENT-RESULT.json and RELEASE-MANIFEST.json. No provider inference or automatic original-Grok integration claimed; partial memory and account allowance limits documented. Final website/gates/paused work unchanged."
         }
       ],
-      "updatedAt": "2026-10-30T07:33:11.022Z",
+      "updatedAt": "2026-10-30T07:43:15.770Z",
       "authorization": "Founder explicitly approved terminal use and local D installation in this chat",
       "attempt": {
         "token": "9a284511-c7ee-4f27-bdd8-539ac8057ae7",
@@ -3881,7 +3897,15 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
         "claimedAt": "2026-10-30T07:33:11.014Z",
         "heartbeatAt": "2026-10-30T07:33:11.014Z",
         "expiresAt": "2026-10-30T08:03:11.014Z",
-        "receipt": "ChatGPT local installation chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5"
+        "receipt": "ChatGPT local installation chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5",
+        "finishedAt": "2026-10-30T07:43:15.768Z"
+      },
+      "evidence": "D:/FA-ai-Labs/terminal-studio installed; D:/FAAI.cmd launcher; verified 257-file archive,6 core/23 retained bot profiles/3 groups,13 canonical skills and native copies; existing queue/CLIs reused; guarded pinned packets and subscription-only preflight;33 offline tests plus26 existing tests pass; real no-model queue job e7b9b368-3764-4c6a-891b-caaeecd64035 PASS reviewed. Independent terminal_install_audit accepts local scope. Evidence: terminal-studio/evidence/DEPLOYMENT-RESULT.json and RELEASE-MANIFEST.json. No provider inference or automatic original-Grok integration claimed; partial memory and account allowance limits documented. Final website/gates/paused work unchanged.",
+      "review": {
+        "by": "ChatGPT on independent terminal_install_audit review",
+        "passed": true,
+        "evidence": "D:/FA-ai-Labs/terminal-studio installed; D:/FAAI.cmd launcher; verified 257-file archive,6 core/23 retained bot profiles/3 groups,13 canonical skills and native copies; existing queue/CLIs reused; guarded pinned packets and subscription-only preflight;33 offline tests plus26 existing tests pass; real no-model queue job e7b9b368-3764-4c6a-891b-caaeecd64035 PASS reviewed. Independent terminal_install_audit accepts local scope. Evidence: terminal-studio/evidence/DEPLOYMENT-RESULT.json and RELEASE-MANIFEST.json. No provider inference or automatic original-Grok integration claimed; partial memory and account allowance limits documented. Final website/gates/paused work unchanged.",
+        "time": "2026-10-30T07:43:15.770Z"
       }
     },
     {
@@ -3890,11 +3914,11 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
       "source": "Explicit local deployment acceptance check; no AI/model calls",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "needs_review",
+      "state": "done",
       "nextAction": "Run the locally registered no-model installation verification profile once",
       "acceptance": "FAAI_TERMINAL_STUDIO_INSTALL_OK; archive and skill hashes pass; six core /23 bot profiles; source-pinned selected packet; no model or external action",
       "checkpoint": "This installation run",
-      "revision": 6,
+      "revision": 7,
       "history": [
         {
           "opId": "studio002:check:intake",
@@ -3943,9 +3967,17 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
           "time": "2026-10-30T07:38:53.231Z",
           "state": "needs_review",
           "evidence": "Queue job e7b9b368-3764-4c6a-891b-caaeecd64035; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\e7b9b368-3764-4c6a-891b-caaeecd64035.log"
+        },
+        {
+          "opId": "studio002:check:review",
+          "type": "review",
+          "actor": "ChatGPT independent review",
+          "time": "2026-10-30T07:43:15.765Z",
+          "state": "done",
+          "evidence": "Reviewed actual queue job e7b9b368-3764-4c6a-891b-caaeecd64035 exit0, matching saved result and current pinned check-script hash; source/skills intact and selected context packet valid. No model calls. Parent and terminal_install_audit agree; result at D:/FA-ai-Labs/terminal-studio/evidence/queue-check-result.json."
         }
       ],
-      "updatedAt": "2026-10-30T07:38:53.231Z",
+      "updatedAt": "2026-10-30T07:43:15.765Z",
       "authorization": "Founder-approved local deployment verification only; no model inference, spending, deployment or client action",
       "executionRequest": {
         "profile": "terminal-studio-install-check-v1",
@@ -3966,7 +3998,13 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
         "receipt": "e7b9b368-3764-4c6a-891b-caaeecd64035",
         "finishedAt": "2026-10-30T07:38:53.231Z"
       },
-      "evidence": "Queue job e7b9b368-3764-4c6a-891b-caaeecd64035; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\e7b9b368-3764-4c6a-891b-caaeecd64035.log"
+      "evidence": "Reviewed actual queue job e7b9b368-3764-4c6a-891b-caaeecd64035 exit0, matching saved result and current pinned check-script hash; source/skills intact and selected context packet valid. No model calls. Parent and terminal_install_audit agree; result at D:/FA-ai-Labs/terminal-studio/evidence/queue-check-result.json.",
+      "review": {
+        "by": "ChatGPT independent review",
+        "passed": true,
+        "evidence": "Reviewed actual queue job e7b9b368-3764-4c6a-891b-caaeecd64035 exit0, matching saved result and current pinned check-script hash; source/skills intact and selected context packet valid. No model calls. Parent and terminal_install_audit agree; result at D:/FA-ai-Labs/terminal-studio/evidence/queue-check-result.json.",
+        "time": "2026-10-30T07:43:15.765Z"
+      }
     }
   ],
   "operations": {
@@ -4820,6 +4858,30 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
         "state": "needs_review",
         "revision": 6
       }
+    },
+    "studio002:check:review": {
+      "digest": "5f6669dfb94f04c7bd70d8dec26d5d8ec3d596525528bccc58c3339708b92e85",
+      "result": {
+        "taskId": "STUDIO-002-CHECK",
+        "state": "done",
+        "revision": 7
+      }
+    },
+    "studio002:local-install:finish": {
+      "digest": "8564e0809aec10004194cbe716666cf59a2ef5599e8adc56826ea8b13762a365",
+      "result": {
+        "taskId": "STUDIO-002",
+        "state": "needs_review",
+        "revision": 5
+      }
+    },
+    "studio002:local-install:review": {
+      "digest": "18707c04efc006c69a5c9d6f3e05c84b8b21cf252ab121ef931adaf8ac868c0d",
+      "result": {
+        "taskId": "STUDIO-002",
+        "state": "done",
+        "revision": 6
+      }
     }
   },
   "events": [
@@ -5557,6 +5619,27 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
       "type": "finish",
       "time": "2026-10-30T07:38:53.231Z",
       "actor": "Acer reconciler"
+    },
+    {
+      "opId": "studio002:check:review",
+      "taskId": "STUDIO-002-CHECK",
+      "type": "review",
+      "time": "2026-10-30T07:43:15.765Z",
+      "actor": "ChatGPT independent review"
+    },
+    {
+      "opId": "studio002:local-install:finish",
+      "taskId": "STUDIO-002",
+      "type": "finish",
+      "time": "2026-10-30T07:43:15.768Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:local-install:review",
+      "taskId": "STUDIO-002",
+      "type": "review",
+      "time": "2026-10-30T07:43:15.770Z",
+      "actor": "ChatGPT on independent terminal_install_audit review"
     }
   ]
 }
@@ -5564,3 +5647,4 @@ Updated: 2026-10-30T07:38:53.231Z · 117 tracked commitments
 <!-- FAAI-STATE-END -->
 
 </details>
+
