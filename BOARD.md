@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -28,12 +28,6 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-
-## Ready and in progress
-
-| ID | Work | State | Owner | Next action | Checkpoint |
-|---|---|---|---|---|---|
-| AUD-04 | Reconcile ChatGPT decisions | needs_review | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
 
 ## Captured for triage
 
@@ -131,6 +125,7 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
 | RT-03 | Team pending-tasks check | paused | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-04 | Restructuring checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-05 | Terminal checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| AUD-04 | Reconcile ChatGPT decisions | done | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
 | SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | done | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 
 ## Source coverage
@@ -143,7 +138,7 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:10.427Z",
+  "updatedAt": "2026-10-30T04:00:13.518Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2692,11 +2687,11 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
       "source": "PLAN-INVENTORY-REVIEW.md",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "needs_review",
+      "state": "done",
       "nextAction": "Apply founder decisions and inventory corrections",
       "checkpoint": "Next coordinator review; do not silently close",
       "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "setup-progress-v1:AUD-04:submit_evidence",
@@ -2705,10 +2700,24 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
           "time": "2026-10-30T04:00:10.427Z",
           "state": "needs_review",
           "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit."
+        },
+        {
+          "opId": "setup-progress-v1:AUD-04:review",
+          "type": "review",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:13.518Z",
+          "state": "done",
+          "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit."
         }
       ],
       "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit.",
-      "updatedAt": "2026-10-30T04:00:10.427Z"
+      "updatedAt": "2026-10-30T04:00:13.518Z",
+      "review": {
+        "by": "ChatGPT",
+        "passed": true,
+        "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit.",
+        "time": "2026-10-30T04:00:13.518Z"
+      }
     },
     {
       "id": "AUD-05",
@@ -2900,6 +2909,14 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
         "state": "needs_review",
         "revision": 1
       }
+    },
+    "setup-progress-v1:AUD-04:review": {
+      "digest": "99c0f12aa8e175d864b682a5e0f735c23211bddab2131565f00d0dbced7a9f3f",
+      "result": {
+        "taskId": "AUD-04",
+        "state": "done",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -2971,6 +2988,13 @@ Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
       "taskId": "AUD-04",
       "type": "submit_evidence",
       "time": "2026-10-30T04:00:10.427Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:AUD-04:review",
+      "taskId": "AUD-04",
+      "type": "review",
+      "time": "2026-10-30T04:00:13.518Z",
       "actor": "ChatGPT"
     }
   ]
