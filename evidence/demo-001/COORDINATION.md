@@ -20,3 +20,11 @@ Read-only checks around 11:04 IST; these describe the agents' environments, not 
 - Unexpected side effect: social media manager reports its supposedly read-only discovery opened pending Composio connection requests. Nothing authorized. Head instructed Alfred to stop connection/consent requests, preserve gates, and record pending requests as unapproved. No claim that this check was entirely side-effect-free; no credential or scope changes approved.
 
 Final website and stopped campaigns are outside this sample. Existing hourly follow-up remains paused; existing idle queue and bridge remain available for explicit jobs. No background follow-up was created for this exercise.
+
+## Design acceptance and live dispatch
+
+- Original v1.0 failed specific design acceptance checks. v1.1 then conflicted with the cloud-reviewed acceptance details; v1.2 retained a focus-return conflict. Alfred coordinated revisions rather than starting implementation early.
+- Accepted v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3. Alfred relayed final Grok QA PASS at 11:10:17 IST and attached the complete artifact at 11:10:18. Head downloaded, hash-verified and read it; sample approval commit 02a7b9e; control approval 4be599e. DESIGN board state independently reviewed done.
+- Main Cloud Coordinator submitted exact operation demo001:cloud:build:submit through its supported GitHub connector, commit 6e4aa2c9a7bbf470e7a502a9f9f751d450d82bc1. Readback confirmed one operation, exact locally registered profile demo001-codex-build-v1 and digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530.
+- Existing Acer bridge consumed that request. Actual queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f, attempt ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b, Codex PID 15244. Running is not success; result and independent QA remain pending.
+- Alfred acknowledged the approved source/identity and single-executor boundary at 11:12:37 IST, with an actual Client Support delegation at 11:12:34. Handoff remains held until build/test/browser/review evidence exists.

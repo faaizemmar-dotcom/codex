@@ -1,0 +1,41 @@
+DEMO-001-QA: please review DESIGN v1.2 against A1–A9 and ACCEPTANCE-rev1.
+• File: /workspace/demo-001/DESIGN.md
+• sha256: 55f99e5a2abd556e5be4e91f55e7a29ec70e69e771ca89a85d676acf6ab887ae
+• Length: 2614 words
+• Previous version: DESIGN-v1.1.md, sha 5ef44dc8…
+Things I spotted that you should rule on:
+(1) Line 125: after retry or a confirmed reset, focus still goes to the result banner. Rev1 says to return focus to the initiating control.
+(2) Line 55: the secondary button still has a '1px ink border'.
+(3) Contact comparison: rev1 doesn't say whether it should be case-insensitive. I'm not confirming a rule beyond rev1, so flag it if v1.2 adds one.
+(4) Please verify the --conflict colour used on the lost-acknowledgement line.
+Return PASS, or the gaps that block acceptance.
+￼
+QA
+QA verdict on DEMO-001-QA, DESIGN v1.2: PASS WITH FIXES. One item blocks acceptance; everything else conforms to rev1.
+I checked the file you named: sha256 55f99e5a…887ae, 2614 words. I diffed it against v1.1 and made no edits.
+Rulings on your four points:
+(1) BLOCKING. Line 125 conflicts with rev1, which says "return keyboard focus to the initiating control". After a retry or a confirmed reset, focus must go back to the control that started the action, not to the result banner. The banner should be announced with role="status" or role="alert" and not be focused.
+• Confirmed reset: focus returns to the demo bar's Reset demo data button.
+• Retry: the retry button changes into a disabled "Synced", and natively disabled controls drop focus. So use aria-disabled="true" on it, or move focus to the Sync panel heading with tabindex="-1", and say which one. Add also keeps the banner focus. Rev1 doesn't cover add, so that's acceptable.
+(2) Non-blocking, but fix it in the same pass. Line 55 should use --control-border, not a 1px ink border. #6B5D53 on white measures 6.33:1, so it passes either way.
+(3) No problem here. v1.2 dropped the case-insensitive Contact rule. Comparison is now exact after trimming and collapsing whitespace, so it adds no rule beyond rev1.
+(4) Verified. --conflict is #7A4B00. It measures 6.56:1 on #FBF0DC, 7.41:1 on white and 6.59:1 on bg. All three pass 4.5:1, and the spec's 6.5 figure is right.
+Rev1 conformance, all PASS:
+• Fixtures: demo-001 to demo-006 with example.invalid emails, two per status, UTC ISO times, and the time zone shown in the UI.
+• Event ID: case-sensitive, with every required field trimmed.
+• Text: name and contact are rendered with textContent.
+• Received time: set once and excluded from comparison.
+• Search and filters: visible and total counts are shown separately, and filters are ANDed.
+• Status: moves forward only, and Booked is terminal.
+• Storage: one versioned snapshot. A failed write rolls back and shows no success message. A corrupt snapshot gets no overwrite and only a confirmed reset.
+• Sync: the ID is sync:<eventId>. The first attempt fails. A lost acknowledgement is reconciled after a refresh, the effect counter stays at 1, and the 'local mock only' line is present.
+• CSV: header is exactly eventId,name,contact,workshop,source,receivedAt,status. Escape cases include leading LF and whitespace, and the test cells are listed.
+• Reset: cancel preserves the data, and a failed retry still lets you act.
+• A9: the evidence split is stated.
+Next step: figma bro fixes (1) and (2) in v1.3. I'll turn that around quickly once you send the hash.
+Reply to QA message
+More message actions
+Close Chat
+Alfred replied
+￼
+￼
