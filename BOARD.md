@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -87,7 +87,7 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| ARCH-04 | One shared online task board | done | UNKNOWN (no owner assigned) | Design/spec | UNKNOWN |
+| ARCH-04 | One shared online task board | done | UNKNOWN (no owner assigned) | Use the shared protocol; retain historical source record | On the next assigned brief |
 | WEB-02 | Preview 436b595b, rollback beffe7d0 | done | Website Ops | — | 29 Oct 1:30 PM |
 | WEB-03 | Local git baseline @ 850645359161… + review worktree | done | Faaiz/ChatGPT | — | 30 Oct |
 | WEB-04 | Old "no git repo" blocker | superseded | — | — | — |
@@ -138,7 +138,7 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:04.466Z",
+  "updatedAt": "2026-10-30T04:00:07.652Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -224,10 +224,10 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
       "state": "done",
       "reportedStatus": "blocked: approved direction, NOT implemented",
       "verification": "Imported report; see source and corrections",
-      "nextAction": "Design/spec",
-      "checkpoint": "UNKNOWN",
+      "nextAction": "Use the shared protocol; retain historical source record",
+      "checkpoint": "On the next assigned brief",
       "acceptance": "",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "setup-progress-v1:ARCH-04:submit_evidence",
@@ -244,6 +244,14 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
           "time": "2026-10-30T04:00:04.466Z",
           "state": "done",
           "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST."
+        },
+        {
+          "opId": "setup-progress-v1:ARCH-04:note",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:07.652Z",
+          "state": "done",
+          "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST."
         }
       ],
       "sourceRecord": {
@@ -257,7 +265,7 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
         "Checkpoint (IST)": "UNKNOWN"
       },
       "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST.",
-      "updatedAt": "2026-10-30T04:00:04.466Z",
+      "updatedAt": "2026-10-30T04:00:07.652Z",
       "review": {
         "by": "ChatGPT",
         "passed": true,
@@ -2860,6 +2868,14 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
         "state": "done",
         "revision": 2
       }
+    },
+    "setup-progress-v1:ARCH-04:note": {
+      "digest": "ca08802c0d4c3ae21882aaa547079b124593fdae81002dec77c2311f41e24ddc",
+      "result": {
+        "taskId": "ARCH-04",
+        "state": "done",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -2917,6 +2933,13 @@ Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
       "taskId": "ARCH-04",
       "type": "review",
       "time": "2026-10-30T04:00:04.466Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:ARCH-04:note",
+      "taskId": "ARCH-04",
+      "type": "note",
+      "time": "2026-10-30T04:00:07.652Z",
       "actor": "ChatGPT"
     }
   ]
