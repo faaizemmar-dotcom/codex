@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
+Updated: 2026-10-30T05:44:17.683Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | running | ChatGPT / Codex CLI | Main Cloud Coordinator submits only locally registered demo001-codex-build-v1 at exact digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530; Acer bridge owns claim/execution | Current supervised demo; no periodic automation |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Main Cloud Coordinator submits only locally registered demo001-codex-build-v1 at exact digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530; Acer bridge owns claim/execution | Current supervised demo; no periodic automation |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:43:42.557Z",
+  "updatedAt": "2026-10-30T05:44:17.683Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3306,11 +3306,11 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "running",
+      "state": "needs_review",
       "nextAction": "Main Cloud Coordinator submits only locally registered demo001-codex-build-v1 at exact digest b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530; Acer bridge owns claim/execution",
       "acceptance": "Implement BRIEF A1-A9, ACCEPTANCE-DETAILS revision 1, Grok DESIGN v1.3; meaningful tests, committed source and honest delivery evidence; independent review required",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 6,
+      "revision": 7,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3359,9 +3359,17 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
           "time": "2026-10-30T05:43:42.557Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "finish:ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b:5cc28d4b-f64d-4993-abcd-eebf53a6cf6f",
+          "type": "finish",
+          "actor": "Acer reconciler",
+          "time": "2026-10-30T05:44:17.683Z",
+          "state": "needs_review",
+          "evidence": "Queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\5cc28d4b-f64d-4993-abcd-eebf53a6cf6f.log"
         }
       ],
-      "updatedAt": "2026-10-30T05:43:42.557Z",
+      "updatedAt": "2026-10-30T05:44:17.683Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly authorized zero-additional-spend isolated sample workflow; one existing Codex CLI execution with normal permission gates, no final website change",
       "executionRequest": {
@@ -3380,8 +3388,10 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
         "claimedAt": "2026-10-30T05:43:02.963Z",
         "heartbeatAt": "2026-10-30T05:43:42.557Z",
         "expiresAt": "2026-10-30T06:13:42.557Z",
-        "receipt": "5cc28d4b-f64d-4993-abcd-eebf53a6cf6f"
-      }
+        "receipt": "5cc28d4b-f64d-4993-abcd-eebf53a6cf6f",
+        "finishedAt": "2026-10-30T05:44:17.683Z"
+      },
+      "evidence": "Queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\5cc28d4b-f64d-4993-abcd-eebf53a6cf6f.log"
     },
     {
       "id": "DEMO-001-QA",
@@ -3876,6 +3886,14 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
         "state": "running",
         "revision": 6
       }
+    },
+    "finish:ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b:5cc28d4b-f64d-4993-abcd-eebf53a6cf6f": {
+      "digest": "82f945048591c622f9a1f39961c268e95d81dc04b9533d37a8cc5adcf055745c",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "needs_review",
+        "revision": 7
+      }
     }
   },
   "events": [
@@ -4262,6 +4280,13 @@ Updated: 2026-10-30T05:43:42.557Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "heartbeat",
       "time": "2026-10-30T05:43:42.557Z",
+      "actor": "Acer reconciler"
+    },
+    {
+      "opId": "finish:ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b:5cc28d4b-f64d-4993-abcd-eebf53a6cf6f",
+      "taskId": "DEMO-001-BUILD",
+      "type": "finish",
+      "time": "2026-10-30T05:44:17.683Z",
       "actor": "Acer reconciler"
     }
   ]
