@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
+Updated: 2026-10-30T03:52:37.590Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -29,12 +29,6 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-
-## Ready and in progress
-
-| ID | Work | State | Owner | Next action | Checkpoint |
-|---|---|---|---|---|---|
-| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | needs_review | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 
 ## Captured for triage
 
@@ -132,6 +126,7 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
 | RT-03 | Team pending-tasks check | paused | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-04 | Restructuring checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-05 | Terminal checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | done | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 
 ## Source coverage
 
@@ -143,7 +138,7 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T03:52:19.980Z",
+  "updatedAt": "2026-10-30T03:52:37.590Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2698,11 +2693,11 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
       "source": "Founder authorization: complete workflow setup, 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "needs_review",
+      "state": "done",
       "nextAction": "Dispatch installed Node with a harmless output command",
       "acceptance": "One queue job prints FAAI_BOARD_ACER_OK; repeated dispatch returns same job; independent review passes",
       "checkpoint": "This setup run",
-      "revision": 5,
+      "revision": 6,
       "history": [
         {
           "opId": "setup-001:intake",
@@ -2743,9 +2738,17 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
           "time": "2026-10-30T03:52:19.980Z",
           "state": "needs_review",
           "evidence": "Queue job 5bd02937-4f1c-4cd3-8e71-7bc5453c717a; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\5bd02937-4f1c-4cd3-8e71-7bc5453c717a.log"
+        },
+        {
+          "opId": "review:5bd02937-4f1c-4cd3-8e71-7bc5453c717a",
+          "type": "review",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T03:52:37.590Z",
+          "state": "done",
+          "evidence": "Independently inspected queue log: exactly FAAI_BOARD_ACER_OK, exit 0. Repeated dispatch returned the same job ID 5bd02937-4f1c-4cd3-8e71-7bc5453c717a; only one matching attempt exists."
         }
       ],
-      "updatedAt": "2026-10-30T03:52:19.980Z",
+      "updatedAt": "2026-10-30T03:52:37.590Z",
       "authorization": "Founder requested workflow completion; harmless read-only verification",
       "attempt": {
         "token": "5cd829a4-343e-4435-8768-597faac74330",
@@ -2758,7 +2761,13 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
         "receipt": "5bd02937-4f1c-4cd3-8e71-7bc5453c717a",
         "finishedAt": "2026-10-30T03:52:19.980Z"
       },
-      "evidence": "Queue job 5bd02937-4f1c-4cd3-8e71-7bc5453c717a; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\5bd02937-4f1c-4cd3-8e71-7bc5453c717a.log"
+      "evidence": "Independently inspected queue log: exactly FAAI_BOARD_ACER_OK, exit 0. Repeated dispatch returned the same job ID 5bd02937-4f1c-4cd3-8e71-7bc5453c717a; only one matching attempt exists.",
+      "review": {
+        "by": "ChatGPT",
+        "passed": true,
+        "evidence": "Independently inspected queue log: exactly FAAI_BOARD_ACER_OK, exit 0. Repeated dispatch returned the same job ID 5bd02937-4f1c-4cd3-8e71-7bc5453c717a; only one matching attempt exists.",
+        "time": "2026-10-30T03:52:37.590Z"
+      }
     }
   ],
   "operations": {
@@ -2802,6 +2811,14 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
         "state": "needs_review",
         "revision": 5
       }
+    },
+    "review:5bd02937-4f1c-4cd3-8e71-7bc5453c717a": {
+      "digest": "d4ef283db31efa34016aebaabd90064b7648b151833891553187f57c27138cdd",
+      "result": {
+        "taskId": "SETUP-001",
+        "state": "done",
+        "revision": 6
+      }
     }
   },
   "events": [
@@ -2839,6 +2856,13 @@ Updated: 2026-10-30T03:52:19.980Z · 107 tracked commitments
       "type": "finish",
       "time": "2026-10-30T03:52:19.980Z",
       "actor": "Acer reconciler"
+    },
+    {
+      "opId": "review:5bd02937-4f1c-4cd3-8e71-7bc5453c717a",
+      "taskId": "SETUP-001",
+      "type": "review",
+      "time": "2026-10-30T03:52:37.590Z",
+      "actor": "ChatGPT"
     }
   ]
 }
