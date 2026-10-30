@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
+Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -84,6 +84,7 @@ Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
 | DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | captured | Alfred / figma bro | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | captured | ChatGPT / Codex CLI | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | captured | ChatGPT / Grok QA | Triage | Current supervised demo; no periodic automation |
+| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | captured | Alfred | Triage | Current supervised demo; no periodic automation |
 
 ## Paused or closed
 
@@ -145,7 +146,7 @@ Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:26:35.507Z",
+  "updatedAt": "2026-10-30T05:26:38.471Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3280,6 +3281,29 @@ Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
         }
       ],
       "updatedAt": "2026-10-30T05:26:35.507Z"
+    },
+    {
+      "id": "DEMO-001-HANDOFF",
+      "title": "Alfred client-success delivery pack and final receipts",
+      "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
+      "owner": "Alfred",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "Current supervised demo; no periodic automation",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "demo001:intake:DEMO-001-HANDOFF",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:26:38.471Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T05:26:38.471Z"
     }
   ],
   "operations": {
@@ -3638,6 +3662,14 @@ Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "demo001:intake:DEMO-001-HANDOFF": {
+      "digest": "afe5440f092b59d173f4a5aac4b419a0f238555a14c76e25970b154547e6787e",
+      "result": {
+        "taskId": "DEMO-001-HANDOFF",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3947,6 +3979,13 @@ Updated: 2026-10-30T05:26:35.507Z · 114 tracked commitments
       "taskId": "DEMO-001-QA",
       "type": "intake",
       "time": "2026-10-30T05:26:35.507Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:intake:DEMO-001-HANDOFF",
+      "taskId": "DEMO-001-HANDOFF",
+      "type": "intake",
+      "time": "2026-10-30T05:26:38.471Z",
       "actor": "ChatGPT"
     }
   ]
