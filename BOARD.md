@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
+Updated: 2026-10-30T04:00:31.370Z · 108 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | ready | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
+| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | claimed | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
 
 ## Captured for triage
 
@@ -144,7 +144,7 @@ Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:28.189Z",
+  "updatedAt": "2026-10-30T04:00:31.370Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2867,11 +2867,11 @@ Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
       "source": "Founder request to create main cloud agent; browser submission 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "ready",
+      "state": "claimed",
       "nextAction": "Read-only coordinator bootstrap and capability audit",
       "acceptance": "Actual cloud chat ID; repository checkout, protocol tests and live-board capability evidence; exact blockers recorded",
       "checkpoint": "Current setup run",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "setup-progress-v1:SETUP-002:intake",
@@ -2888,10 +2888,28 @@ Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
           "time": "2026-10-30T04:00:28.189Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "setup-progress-v1:SETUP-002:claim",
+          "type": "claim",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:31.370Z",
+          "state": "claimed",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:00:28.189Z",
-      "authorization": "Founder explicitly requested main Codex Cloud coordinator and completion of workflow"
+      "updatedAt": "2026-10-30T04:00:31.370Z",
+      "authorization": "Founder explicitly requested main Codex Cloud coordinator and completion of workflow",
+      "attempt": {
+        "token": "e2aab0cd-0749-46d9-833a-e3fd799cbd4a",
+        "executor": "cloud",
+        "owner": "ChatGPT",
+        "commandHash": "read-only-bootstrap-v1",
+        "claimedAt": "2026-10-30T04:00:31.370Z",
+        "heartbeatAt": "2026-10-30T04:00:31.370Z",
+        "expiresAt": "2026-10-30T04:30:31.370Z",
+        "receipt": null
+      }
     }
   ],
   "operations": {
@@ -3023,6 +3041,15 @@ Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
         "state": "ready",
         "revision": 2
       }
+    },
+    "setup-progress-v1:SETUP-002:claim": {
+      "digest": "694d1e87e73f708a38b2cabdbfa3823c801b528391c328d6a7dbb1b1d7f79594",
+      "result": {
+        "taskId": "SETUP-002",
+        "token": "e2aab0cd-0749-46d9-833a-e3fd799cbd4a",
+        "state": "claimed",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -3136,6 +3163,13 @@ Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
       "taskId": "SETUP-002",
       "type": "ready",
       "time": "2026-10-30T04:00:28.189Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:SETUP-002:claim",
+      "taskId": "SETUP-002",
+      "type": "claim",
+      "time": "2026-10-30T04:00:31.370Z",
       "actor": "ChatGPT"
     }
   ]
