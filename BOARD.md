@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
+Updated: 2026-10-30T04:15:29.974Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -28,12 +28,6 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-
-## Ready and in progress
-
-| ID | Work | State | Owner | Next action | Checkpoint |
-|---|---|---|---|---|---|
-| AUD-06 | Complete shared-board/cloud/recovery setup | needs_review | ChatGPT | Verify actual cloud startup and supported board/Alfred/Acer access; no background timer | Current setup run; pause on external blocker |
 
 ## Captured for triage
 
@@ -131,6 +125,7 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
 | RT-04 | Restructuring checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-05 | Terminal checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | AUD-04 | Reconcile ChatGPT decisions | done | ChatGPT | Use the shared protocol; retain historical source record | On the next assigned brief |
+| AUD-06 | Complete shared-board/cloud/recovery setup | done | ChatGPT | Verify actual cloud startup and supported board/Alfred/Acer access; no background timer | Current setup run; pause on external blocker |
 | SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | done | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 | SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | done | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
 | SETUP-003 | Verify cloud-originated board request reaches Acer | done | ChatGPT | Submit registered verification profile | Current setup run |
@@ -145,7 +140,7 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:15:27.115Z",
+  "updatedAt": "2026-10-30T04:15:29.974Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2763,11 +2758,11 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
       "source": "PLAN-INVENTORY-REVIEW.md",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "needs_review",
+      "state": "done",
       "nextAction": "Verify actual cloud startup and supported board/Alfred/Acer access; no background timer",
       "checkpoint": "Current setup run; pause on external blocker",
       "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "setup-progress-v1:AUD-06:note",
@@ -2784,10 +2779,24 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
           "time": "2026-10-30T04:15:27.115Z",
           "state": "needs_review",
           "evidence": "Shared private GitHub board, founder hierarchy, Grok visual ownership, core state machine, registered-profile Acer bridge and canonical cloud coordinator implemented. 20 focused local tests passed. SETUP-001 and SETUP-003 provide real queue receipts, duplicate-safe delivery and recovery from a real lost GitHub response. No new paid service or gate changes. Explicit jobs only; unknown client scopes need local profile registration. Hourly AI follow-up paused; cloud invoked on demand; automatic cross-chat messaging and automatic cloud overflow selection are not claimed."
+        },
+        {
+          "opId": "audit06:review-v1",
+          "type": "review",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:15:29.974Z",
+          "state": "done",
+          "evidence": "Shared private GitHub board, founder hierarchy, Grok visual ownership, core state machine, registered-profile Acer bridge and canonical cloud coordinator implemented. 20 focused local tests passed. SETUP-001 and SETUP-003 provide real queue receipts, duplicate-safe delivery and recovery from a real lost GitHub response. No new paid service or gate changes. Explicit jobs only; unknown client scopes need local profile registration. Hourly AI follow-up paused; cloud invoked on demand; automatic cross-chat messaging and automatic cloud overflow selection are not claimed."
         }
       ],
-      "updatedAt": "2026-10-30T04:15:27.115Z",
-      "evidence": "Shared private GitHub board, founder hierarchy, Grok visual ownership, core state machine, registered-profile Acer bridge and canonical cloud coordinator implemented. 20 focused local tests passed. SETUP-001 and SETUP-003 provide real queue receipts, duplicate-safe delivery and recovery from a real lost GitHub response. No new paid service or gate changes. Explicit jobs only; unknown client scopes need local profile registration. Hourly AI follow-up paused; cloud invoked on demand; automatic cross-chat messaging and automatic cloud overflow selection are not claimed."
+      "updatedAt": "2026-10-30T04:15:29.974Z",
+      "evidence": "Shared private GitHub board, founder hierarchy, Grok visual ownership, core state machine, registered-profile Acer bridge and canonical cloud coordinator implemented. 20 focused local tests passed. SETUP-001 and SETUP-003 provide real queue receipts, duplicate-safe delivery and recovery from a real lost GitHub response. No new paid service or gate changes. Explicit jobs only; unknown client scopes need local profile registration. Hourly AI follow-up paused; cloud invoked on demand; automatic cross-chat messaging and automatic cloud overflow selection are not claimed.",
+      "review": {
+        "by": "ChatGPT",
+        "passed": true,
+        "evidence": "Shared private GitHub board, founder hierarchy, Grok visual ownership, core state machine, registered-profile Acer bridge and canonical cloud coordinator implemented. 20 focused local tests passed. SETUP-001 and SETUP-003 provide real queue receipts, duplicate-safe delivery and recovery from a real lost GitHub response. No new paid service or gate changes. Explicit jobs only; unknown client scopes need local profile registration. Hourly AI follow-up paused; cloud invoked on demand; automatic cross-chat messaging and automatic cloud overflow selection are not claimed.",
+        "time": "2026-10-30T04:15:29.974Z"
+      }
     },
     {
       "id": "SETUP-001",
@@ -3295,6 +3304,14 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
         "state": "needs_review",
         "revision": 2
       }
+    },
+    "audit06:review-v1": {
+      "digest": "d798208b253670a8a491ab74c198b20b4389c6b989c52adc604595c725aabc3d",
+      "result": {
+        "taskId": "AUD-06",
+        "state": "done",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -3499,6 +3516,13 @@ Updated: 2026-10-30T04:15:27.115Z · 109 tracked commitments
       "taskId": "AUD-06",
       "type": "submit_evidence",
       "time": "2026-10-30T04:15:27.115Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "audit06:review-v1",
+      "taskId": "AUD-06",
+      "type": "review",
+      "time": "2026-10-30T04:15:29.974Z",
       "actor": "ChatGPT"
     }
   ]
