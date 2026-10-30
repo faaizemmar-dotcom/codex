@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
+Updated: 2026-10-30T06:02:10.023Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -36,7 +36,7 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | claimed | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | running | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:02:05.887Z",
+  "updatedAt": "2026-10-30T06:02:10.023Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3324,11 +3324,11 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "claimed",
+      "state": "running",
       "nextAction": "Submit registered v2 sample-only profile through existing bridge; one executor",
       "acceptance": "Implement A1-A9 using accepted Grok DESIGN v1.3 and acceptance rev1, meaningful tests and independent QA; normal workspace-write scoped to the Northstar implementation worktree only",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 13,
+      "revision": 14,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3433,9 +3433,17 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
           "time": "2026-10-30T06:02:05.887Z",
           "state": "claimed",
           "evidence": null
+        },
+        {
+          "opId": "bridge:demo001:build:v2:submit:start",
+          "type": "start",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T06:02:10.023Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:02:05.887Z",
+      "updatedAt": "2026-10-30T06:02:10.023Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026.",
       "attempt": {
@@ -3446,7 +3454,7 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
         "claimedAt": "2026-10-30T06:02:05.887Z",
         "heartbeatAt": "2026-10-30T06:02:05.887Z",
         "expiresAt": "2026-10-30T06:32:05.887Z",
-        "receipt": null
+        "receipt": "2dbb034c-fd3b-4aff-90e0-569ca9fe8a54"
       },
       "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
       "review": {
@@ -4140,6 +4148,14 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
         "state": "claimed",
         "revision": 13
       }
+    },
+    "bridge:demo001:build:v2:submit:start": {
+      "digest": "cad07db3b6c6dd9dce4ed6019ef8a923bffadcdea91157251c50a9f3919a9864",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "running",
+        "revision": 14
+      }
     }
   },
   "events": [
@@ -4624,6 +4640,13 @@ Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "claim",
       "time": "2026-10-30T06:02:05.887Z",
+      "actor": "Acer bridge"
+    },
+    {
+      "opId": "bridge:demo001:build:v2:submit:start",
+      "taskId": "DEMO-001-BUILD",
+      "type": "start",
+      "time": "2026-10-30T06:02:10.023Z",
       "actor": "Acer bridge"
     }
   ]
