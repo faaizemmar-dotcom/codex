@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
+Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -31,6 +31,7 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | blocked | ChatGPT | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | interrupted | ChatGPT / Codex CLI | Externally blocked: founder must enable normal Codex CLI write access for only the sample worktree; then explicitly resume with a new reviewed profile/request after reconciliation. No automatic retry or permission change. | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | blocked | ChatGPT / Grok QA | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
+| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
 
 ## Captured for triage
 
@@ -83,7 +84,6 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
 | AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
-| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | captured | Alfred | Triage | Current supervised demo; no periodic automation |
 
 ## Paused or closed
 
@@ -146,7 +146,7 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:45:10.329Z",
+  "updatedAt": "2026-10-30T05:45:13.323Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3470,11 +3470,11 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "Alfred",
       "workKind": "technical",
-      "state": "captured",
-      "nextAction": "Triage",
+      "state": "blocked",
+      "nextAction": "Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved.",
       "acceptance": "",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-HANDOFF",
@@ -3483,9 +3483,18 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
           "time": "2026-10-30T05:26:38.471Z",
           "state": "captured",
           "evidence": null
+        },
+        {
+          "opId": "demo001:block:DEMO-001-HANDOFF",
+          "type": "block",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:45:13.323Z",
+          "state": "blocked",
+          "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
         }
       ],
-      "updatedAt": "2026-10-30T05:26:38.471Z"
+      "updatedAt": "2026-10-30T05:45:13.323Z",
+      "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
     }
   ],
   "operations": {
@@ -3982,6 +3991,14 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
         "state": "blocked",
         "revision": 2
       }
+    },
+    "demo001:block:DEMO-001-HANDOFF": {
+      "digest": "2ebff27840ec0ba7b11932068b706f484cb1e7238f50fbaf33586a2336723b9c",
+      "result": {
+        "taskId": "DEMO-001-HANDOFF",
+        "state": "blocked",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -4410,6 +4427,13 @@ Updated: 2026-10-30T05:45:10.329Z · 115 tracked commitments
       "taskId": "DEMO-001-QA",
       "type": "block",
       "time": "2026-10-30T05:45:10.329Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:block:DEMO-001-HANDOFF",
+      "taskId": "DEMO-001-HANDOFF",
+      "type": "block",
+      "time": "2026-10-30T05:45:13.323Z",
       "actor": "ChatGPT"
     }
   ]
