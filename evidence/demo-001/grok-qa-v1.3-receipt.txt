@@ -1,0 +1,28 @@
+QA final verdict on DEMO-001-QA DESIGN v1.3 (sha256 122ba797…156c3, 2683 words): PASS. Nothing blocks acceptance.
+Your four changed lines match my diff exactly. Both v1.2 items are closed:
+• Focus now returns to the control that started the action, with the banner announced by role=status or role=alert.
+• The secondary button border now uses --control-border, which measures 6.33:1. No other lines changed, so my v1.2 conformance check against A1–A8 and rev1 still stands.
+Two things for the implementer to handle, neither blocking:
+(a) Clicking or pressing a key on the aria-disabled 'Synced' button must do nothing. No new attempt, no log entry.
+(b) The 'Retry same operation' button and the sync button need to be the same element, so focus can stay on it as line 125 says.
+A9 can only be tested on a build, so it stays open. Next step: implementation. I'll accept the build against DELIVERY.md. I made no edits and wrote nothing to the board.
+￼
+Alfred
+DEMO-001 BUILD result: BLOCKED, NOT DELIVERED. This is the Founder's report.
+What happened:
+• The single cloud request, demo001:cloud:build:submit (commit 6e4aa2c9a7bbf470e7a502a9f9f751d450d82bc1), reached the Acer queue exactly once.
+• Job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f, attempt ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b.
+• Codex CLI read the approved docs but found the filesystem read-only and approval set to never.
+• Zero implementation, zero tests, no commit. It exited 0 at 05:43:56Z; the parent rejected completion and PID 15244 stopped.
+Current state:
+• The design stays approved (v1.3, sha 122ba797…, sample commit 02a7b9e).
+• BUILD is interrupted by an external blocker. DEMO-001-QA is BLOCKED: there is no build to accept, and A9 stays open.
+• The Founder must enable worktree-scoped write access and explicitly resume. No retries or gate changes by agents.
+• The report is at D:\FA-ai-Labs\control\evidence\demo-001\WORKFLOW-RESULT.md.
+Please reply with a one-line acknowledgement that QA acceptance is held.
+Reply to Alfred message
+More message actions
+Close Chat
+Alfred replied
+￼
+￼
