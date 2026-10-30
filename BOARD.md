@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:10.427Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -28,6 +28,12 @@ Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Ready and in progress
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| AUD-04 | Reconcile ChatGPT decisions | needs_review | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
 
 ## Captured for triage
 
@@ -79,7 +85,6 @@ Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
 | AUD-01 | Backfill older transcript history | captured | ChatGPT | Alfred gathers ranges and discovered commitments | Next coordinator review; do not silently close |
 | AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
-| AUD-04 | Reconcile ChatGPT decisions | captured | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify board, execution handoffs, recovery and cloud coordinator | Next coordinator review; do not silently close |
 
@@ -138,7 +143,7 @@ Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:07.652Z",
+  "updatedAt": "2026-10-30T04:00:10.427Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2687,12 +2692,23 @@ Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
       "source": "PLAN-INVENTORY-REVIEW.md",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "captured",
+      "state": "needs_review",
       "nextAction": "Apply founder decisions and inventory corrections",
       "checkpoint": "Next coordinator review; do not silently close",
       "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
-      "revision": 0,
-      "history": []
+      "revision": 1,
+      "history": [
+        {
+          "opId": "setup-progress-v1:AUD-04:submit_evidence",
+          "type": "submit_evidence",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:10.427Z",
+          "state": "needs_review",
+          "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit."
+        }
+      ],
+      "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit.",
+      "updatedAt": "2026-10-30T04:00:10.427Z"
     },
     {
       "id": "AUD-05",
@@ -2876,6 +2892,14 @@ Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
         "state": "done",
         "revision": 3
       }
+    },
+    "setup-progress-v1:AUD-04:submit_evidence": {
+      "digest": "c361965f3c15e94b411476f5fef61f531e37c889077b407192f8d9b38069059f",
+      "result": {
+        "taskId": "AUD-04",
+        "state": "needs_review",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -2940,6 +2964,13 @@ Updated: 2026-10-30T04:00:07.652Z · 107 tracked commitments
       "taskId": "ARCH-04",
       "type": "note",
       "time": "2026-10-30T04:00:07.652Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:AUD-04:submit_evidence",
+      "taskId": "AUD-04",
+      "type": "submit_evidence",
+      "time": "2026-10-30T04:00:10.427Z",
       "actor": "ChatGPT"
     }
   ]
