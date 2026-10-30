@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
+Updated: 2026-10-30T03:51:52.469Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -29,6 +29,12 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Ready and in progress
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | ready | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 
 ## Captured for triage
 
@@ -83,7 +89,6 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
 | AUD-04 | Reconcile ChatGPT decisions | captured | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify board, execution handoffs, recovery and cloud coordinator | Next coordinator review; do not silently close |
-| SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | captured | ChatGPT | Triage | This setup run |
 
 ## Paused or closed
 
@@ -138,7 +143,7 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T03:51:49.798Z",
+  "updatedAt": "2026-10-30T03:51:52.469Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2693,11 +2698,11 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
       "source": "Founder authorization: complete workflow setup, 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "captured",
-      "nextAction": "Triage",
-      "acceptance": "",
+      "state": "ready",
+      "nextAction": "Dispatch installed Node with a harmless output command",
+      "acceptance": "One queue job prints FAAI_BOARD_ACER_OK; repeated dispatch returns same job; independent review passes",
       "checkpoint": "This setup run",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "setup-001:intake",
@@ -2706,9 +2711,18 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
           "time": "2026-10-30T03:51:49.798Z",
           "state": "captured",
           "evidence": null
+        },
+        {
+          "opId": "setup-001:ready",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T03:51:52.469Z",
+          "state": "ready",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T03:51:49.798Z"
+      "updatedAt": "2026-10-30T03:51:52.469Z",
+      "authorization": "Founder requested workflow completion; harmless read-only verification"
     }
   ],
   "operations": {
@@ -2719,6 +2733,14 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "setup-001:ready": {
+      "digest": "02c84837d249679f000e886dc799fa0c7c879477c337ff32c1ce99a567a0ae21",
+      "result": {
+        "taskId": "SETUP-001",
+        "state": "ready",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -2727,6 +2749,13 @@ Updated: 2026-10-30T03:51:49.798Z · 107 tracked commitments
       "taskId": "SETUP-001",
       "type": "intake",
       "time": "2026-10-30T03:51:49.798Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-001:ready",
+      "taskId": "SETUP-001",
+      "type": "ready",
+      "time": "2026-10-30T03:51:52.469Z",
       "actor": "ChatGPT"
     }
   ]
