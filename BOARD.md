@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
+Updated: 2026-10-30T05:26:41.475Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -28,6 +28,12 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Ready and in progress
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | ready | Alfred / figma bro | Alfred delegates bounded spec to figma bro; head receives actual text | Current supervised demo; no periodic automation |
 
 ## Captured for triage
 
@@ -81,7 +87,6 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | captured | ChatGPT | Triage | Current supervised demo; no periodic automation |
-| DEMO-001-DESIGN | Grok design and Alfred handoff for sample enquiry desk | captured | Alfred / figma bro | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | captured | ChatGPT / Codex CLI | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | captured | ChatGPT / Grok QA | Triage | Current supervised demo; no periodic automation |
 | DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | captured | Alfred | Triage | Current supervised demo; no periodic automation |
@@ -146,7 +151,7 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:26:38.471Z",
+  "updatedAt": "2026-10-30T05:26:41.475Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3219,11 +3224,11 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "Alfred / figma bro",
       "workKind": "visual",
-      "state": "captured",
-      "nextAction": "Triage",
-      "acceptance": "",
+      "state": "ready",
+      "nextAction": "Alfred delegates bounded spec to figma bro; head receives actual text",
+      "acceptance": "Complete versioned Grok DESIGN.md addressing A1-A9, desktop/mobile/states/a11y; actual Alfred/Grok receipt",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-DESIGN",
@@ -3232,9 +3237,18 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
           "time": "2026-10-30T05:26:29.491Z",
           "state": "captured",
           "evidence": null
+        },
+        {
+          "opId": "demo001:design:ready",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:26:41.475Z",
+          "state": "ready",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T05:26:29.491Z"
+      "updatedAt": "2026-10-30T05:26:41.475Z",
+      "authorization": "Founder explicitly authorized sample workflow; Grok owns design; no paid generation or production changes"
     },
     {
       "id": "DEMO-001-BUILD",
@@ -3670,6 +3684,14 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "demo001:design:ready": {
+      "digest": "37ac09476abc221b7ea94f7553a8e9b95e0017f9caec2e0b61394852cb60f7d1",
+      "result": {
+        "taskId": "DEMO-001-DESIGN",
+        "state": "ready",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -3986,6 +4008,13 @@ Updated: 2026-10-30T05:26:38.471Z · 115 tracked commitments
       "taskId": "DEMO-001-HANDOFF",
       "type": "intake",
       "time": "2026-10-30T05:26:38.471Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:design:ready",
+      "taskId": "DEMO-001-DESIGN",
+      "type": "ready",
+      "time": "2026-10-30T05:26:41.475Z",
       "actor": "ChatGPT"
     }
   ]
