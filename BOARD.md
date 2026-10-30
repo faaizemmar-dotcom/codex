@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
+Updated: 2026-10-30T06:02:05.887Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -36,7 +36,7 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | ready | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | claimed | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:01:58.242Z",
+  "updatedAt": "2026-10-30T06:02:05.887Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3324,11 +3324,11 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "ready",
+      "state": "claimed",
       "nextAction": "Submit registered v2 sample-only profile through existing bridge; one executor",
       "acceptance": "Implement A1-A9 using accepted Grok DESIGN v1.3 and acceptance rev1, meaningful tests and independent QA; normal workspace-write scoped to the Northstar implementation worktree only",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 12,
+      "revision": 13,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3425,26 +3425,28 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
           "time": "2026-10-30T06:01:48.772Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "bridge:demo001:build:v2:submit:claim",
+          "type": "claim",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T06:02:05.887Z",
+          "state": "claimed",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:01:48.772Z",
+      "updatedAt": "2026-10-30T06:02:05.887Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026.",
       "attempt": {
-        "token": "ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b",
+        "token": "614cac31-6d14-4392-b964-bbf300706e5a",
         "executor": "acer",
         "owner": "Acer bridge",
-        "commandHash": "b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530",
-        "claimedAt": "2026-10-30T05:43:02.963Z",
-        "heartbeatAt": "2026-10-30T05:43:42.557Z",
-        "expiresAt": "2026-10-30T06:13:42.557Z",
-        "receipt": "5cc28d4b-f64d-4993-abcd-eebf53a6cf6f",
-        "finishedAt": "2026-10-30T05:44:17.683Z",
-        "reconciled": {
-          "by": "ChatGPT",
-          "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
-          "time": "2026-10-30T05:45:01.154Z"
-        }
+        "commandHash": "35c6ac7620e8d5873a40554b5c57b9798efd2595bcf0bc22ef6fb34d5e39f6a8",
+        "claimedAt": "2026-10-30T06:02:05.887Z",
+        "heartbeatAt": "2026-10-30T06:02:05.887Z",
+        "expiresAt": "2026-10-30T06:32:05.887Z",
+        "receipt": null
       },
       "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
       "review": {
@@ -3470,7 +3472,25 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
         "requestedBy": "ChatGPT",
         "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026.",
         "time": "2026-10-30T06:01:48.772Z"
-      }
+      },
+      "previousAttempts": [
+        {
+          "token": "ca5c2c4d-6c0c-4dbc-a7f6-7c84ba449e5b",
+          "executor": "acer",
+          "owner": "Acer bridge",
+          "commandHash": "b1c70b90cc2f65bfc4c5a80ea6cf7a27781a6b9c3411d054f7f8fdcae816c530",
+          "claimedAt": "2026-10-30T05:43:02.963Z",
+          "heartbeatAt": "2026-10-30T05:43:42.557Z",
+          "expiresAt": "2026-10-30T06:13:42.557Z",
+          "receipt": "5cc28d4b-f64d-4993-abcd-eebf53a6cf6f",
+          "finishedAt": "2026-10-30T05:44:17.683Z",
+          "reconciled": {
+            "by": "ChatGPT",
+            "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
+            "time": "2026-10-30T05:45:01.154Z"
+          }
+        }
+      ]
     },
     {
       "id": "DEMO-001-QA",
@@ -4111,6 +4131,15 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
         "state": "blocked",
         "revision": 4
       }
+    },
+    "bridge:demo001:build:v2:submit:claim": {
+      "digest": "36e052e4aa4099f22dff9bf67923a340987c846e08d6d6d584fef94b30f21ca2",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "token": "614cac31-6d14-4392-b964-bbf300706e5a",
+        "state": "claimed",
+        "revision": 13
+      }
     }
   },
   "events": [
@@ -4589,6 +4618,13 @@ Updated: 2026-10-30T06:01:58.242Z · 115 tracked commitments
       "type": "note",
       "time": "2026-10-30T06:01:58.242Z",
       "actor": "ChatGPT"
+    },
+    {
+      "opId": "bridge:demo001:build:v2:submit:claim",
+      "taskId": "DEMO-001-BUILD",
+      "type": "claim",
+      "time": "2026-10-30T06:02:05.887Z",
+      "actor": "Acer bridge"
     }
   ]
 }
