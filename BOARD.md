@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
+Updated: 2026-10-30T04:59:04.854Z · 110 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| STUDIO-001 | Research and build AI-studio agent skills and role bindings | running | ChatGPT | Research and build portable skills without changing website, gates or queue | This build; precise external blockers remain visible |
+| STUDIO-001 | Research and build AI-studio agent skills and role bindings | needs_review | ChatGPT | Research and build portable skills without changing website, gates or queue | This build; precise external blockers remain visible |
 
 ## Captured for triage
 
@@ -146,7 +146,7 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:42:46.674Z",
+  "updatedAt": "2026-10-30T04:59:04.854Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3098,11 +3098,11 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
       "source": "Founder request 30 October 2026: engineering-suite-research, CrewAI skills, apps/websites/automations/AI/Instagram-Meta",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "running",
+      "state": "needs_review",
       "nextAction": "Research and build portable skills without changing website, gates or queue",
       "acceptance": "Primary-source research; validated reusable skills; existing-role mappings; runtime capability checks; routing and handoff tests; cloud/Alfred adoption or precise blockers",
       "checkpoint": "This build; precise external blockers remain visible",
-      "revision": 5,
+      "revision": 6,
       "history": [
         {
           "opId": "studio001:intake",
@@ -3143,9 +3143,17 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
           "time": "2026-10-30T04:42:46.674Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "studio001:finish:v1",
+          "type": "finish",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:59:04.854Z",
+          "state": "needs_review",
+          "evidence": "Build/owner source 3e450a13fcc731f203e6b2fe25451cd659b22d46; final adoption evidence af405be2724229005c97ad7aa7dcbbb8617488b4. 12 existing-role profiles, 13 skills, 7 routes, 26 passing tests; real CrewAI 1.15.33 discovery/activation and Agent field validated offline. Independent reviewer accepted implementation (evidence/STUDIO-SKILLS-REVIEW.md). Cloud and Alfred adopted; Alfred final 10:25:06 receipt confirms all ten recipients, with direct head verification of QA/design/social exchanges. Permission-preserving text relay resolved local-path reading gaps. Actual external limits remain documented in evidence/STUDIO-BUILD.md: direct folder gates, some agent board access, client Instagram/Meta APIs, optional CrewAI+ CLI login. Final website clean/frozen; queue unchanged; hourly followup paused."
         }
       ],
-      "updatedAt": "2026-10-30T04:42:46.674Z",
+      "updatedAt": "2026-10-30T04:59:04.854Z",
       "authorization": "Founder explicitly requested research then final build",
       "attempt": {
         "token": "146ab3c8-0222-4f85-b024-8241b8a1900d",
@@ -3155,8 +3163,10 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
         "claimedAt": "2026-10-30T04:24:11.406Z",
         "heartbeatAt": "2026-10-30T04:42:46.674Z",
         "expiresAt": "2026-10-30T05:12:46.674Z",
-        "receipt": "ChatGPT local coordination chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5; control repository build"
-      }
+        "receipt": "ChatGPT local coordination chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5; control repository build",
+        "finishedAt": "2026-10-30T04:59:04.854Z"
+      },
+      "evidence": "Build/owner source 3e450a13fcc731f203e6b2fe25451cd659b22d46; final adoption evidence af405be2724229005c97ad7aa7dcbbb8617488b4. 12 existing-role profiles, 13 skills, 7 routes, 26 passing tests; real CrewAI 1.15.33 discovery/activation and Agent field validated offline. Independent reviewer accepted implementation (evidence/STUDIO-SKILLS-REVIEW.md). Cloud and Alfred adopted; Alfred final 10:25:06 receipt confirms all ten recipients, with direct head verification of QA/design/social exchanges. Permission-preserving text relay resolved local-path reading gaps. Actual external limits remain documented in evidence/STUDIO-BUILD.md: direct folder gates, some agent board access, client Instagram/Meta APIs, optional CrewAI+ CLI login. Final website clean/frozen; queue unchanged; hourly followup paused."
     }
   ],
   "operations": {
@@ -3459,6 +3469,14 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
         "state": "running",
         "revision": 5
       }
+    },
+    "studio001:finish:v1": {
+      "digest": "b58ba2fa069d98e6b3190fa8c2e6cd05d5d6fb6a2642c058ba6c919067af7776",
+      "result": {
+        "taskId": "STUDIO-001",
+        "state": "needs_review",
+        "revision": 6
+      }
     }
   },
   "events": [
@@ -3719,6 +3737,13 @@ Updated: 2026-10-30T04:42:46.674Z · 110 tracked commitments
       "taskId": "STUDIO-001",
       "type": "heartbeat",
       "time": "2026-10-30T04:42:46.674Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio001:finish:v1",
+      "taskId": "STUDIO-001",
+      "type": "finish",
+      "time": "2026-10-30T04:59:04.854Z",
       "actor": "ChatGPT"
     }
   ]
