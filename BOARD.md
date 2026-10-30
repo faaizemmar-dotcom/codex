@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
+Updated: 2026-10-30T06:12:56.267Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -28,7 +28,7 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | failed | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | interrupted | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | blocked | ChatGPT / Grok QA | Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion. | Current explicitly resumed supervised run |
 | DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | Await resumed BUILD actual artifact; then independent acceptance and recipient handoff. No premature completion. | Current explicitly resumed supervised run |
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:12:51.707Z",
+  "updatedAt": "2026-10-30T06:12:56.267Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3324,11 +3324,11 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "failed",
+      "state": "interrupted",
       "nextAction": "Submit registered v2 sample-only profile through existing bridge; one executor",
       "acceptance": "Implement A1-A9 using accepted Grok DESIGN v1.3 and acceptance rev1, meaningful tests and independent QA; normal workspace-write scoped to the Northstar implementation worktree only",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 26,
+      "revision": 27,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3537,9 +3537,17 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
           "time": "2026-10-30T06:12:51.707Z",
           "state": "failed",
           "evidence": "Chrome discovered duplicate source IDs and misassociated form label/error target; 32 automated tests missed real DOM issue. Rework required."
+        },
+        {
+          "opId": "demo001:v2:reconcile-stopped",
+          "type": "recover",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T06:12:56.267Z",
+          "state": "interrupted",
+          "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor."
         }
       ],
-      "updatedAt": "2026-10-30T06:12:51.707Z",
+      "updatedAt": "2026-10-30T06:12:56.267Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026.",
       "attempt": {
@@ -3551,9 +3559,14 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
         "heartbeatAt": "2026-10-30T06:11:04.362Z",
         "expiresAt": "2026-10-30T06:41:04.362Z",
         "receipt": "2dbb034c-fd3b-4aff-90e0-569ca9fe8a54",
-        "finishedAt": "2026-10-30T06:12:14.750Z"
+        "finishedAt": "2026-10-30T06:12:14.750Z",
+        "reconciled": {
+          "by": "ChatGPT",
+          "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
+          "time": "2026-10-30T06:12:56.267Z"
+        }
       },
-      "evidence": "Chrome discovered duplicate source IDs and misassociated form label/error target; 32 automated tests missed real DOM issue. Rework required.",
+      "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
       "review": {
         "by": "ChatGPT",
         "passed": false,
@@ -4349,6 +4362,14 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
         "state": "failed",
         "revision": 26
       }
+    },
+    "demo001:v2:reconcile-stopped": {
+      "digest": "dea3f2a61b641dfed747df33d13892ee282168f86cc1eb48c58f0437f0624699",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "interrupted",
+        "revision": 27
+      }
     }
   },
   "events": [
@@ -4924,6 +4945,13 @@ Updated: 2026-10-30T06:12:51.707Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "review",
       "time": "2026-10-30T06:12:51.707Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:v2:reconcile-stopped",
+      "taskId": "DEMO-001-BUILD",
+      "type": "recover",
+      "time": "2026-10-30T06:12:56.267Z",
       "actor": "ChatGPT"
     }
   ]
