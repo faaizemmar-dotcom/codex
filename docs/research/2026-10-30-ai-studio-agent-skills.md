@@ -56,6 +56,8 @@ These are assignments to existing roles, not instructions to launch eleven new a
 
 Native mobile, specialized data engineering, technical SEO, video production and regulated-industry expertise are optional assignments when a client brief requires them. Do not create idle permanent specialists merely to make the organization chart look complete. Grok remains the aesthetic decision owner even when a terminal executor implements a design.
 
+Implementation-time roster correction (Alfred's live report, 30 October 2026, 10:16 IST): the old Paid Media bot is retired and merged into social media manager. The implemented paid-media capability is therefore assigned to that existing successor, while its organic and paid skill scopes remain separate. Consult the current studio/agents.json rather than treating the earlier role labels in this research table as a live bot inventory.
+
 ## Skill package specification
 
 Recommended initial modules: studio coordination; business discovery; Grok design handoff; app/web engineering; automation reliability; AI evaluation; security/accessibility/QA; release operations; Instagram organic; community and lead triage; Meta paid media; measurement; client delivery. Split a module only when its instructions or tool requirements become materially different.
