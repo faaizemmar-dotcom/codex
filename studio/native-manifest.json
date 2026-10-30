@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "files": {
+    ".agents/skills/faai-ai-solutions/SKILL.md": "25386954f04da7e625fd546c244880787427d0a4d7e7c661bf7e92858836df72",
+    ".claude/skills/faai-ai-solutions/SKILL.md": "25386954f04da7e625fd546c244880787427d0a4d7e7c661bf7e92858836df72",
+    ".agents/skills/faai-automation-engineering/SKILL.md": "5f09c653705187f5397eb2fca4f4c28198abfce404a9c035ad9546bf93e8dc2e",
+    ".claude/skills/faai-automation-engineering/SKILL.md": "5f09c653705187f5397eb2fca4f4c28198abfce404a9c035ad9546bf93e8dc2e",
+    ".agents/skills/faai-business-discovery/SKILL.md": "706311dcb5293758c09e53fa36a600f6259487ef26c0c9076868a8d4cd7444fe",
+    ".claude/skills/faai-business-discovery/SKILL.md": "706311dcb5293758c09e53fa36a600f6259487ef26c0c9076868a8d4cd7444fe",
+    ".agents/skills/faai-client-handoff/SKILL.md": "8a2feb223d2ddc64e671d00798c14563ac8fb98b2f393dce49aedef291a6c3f6",
+    ".claude/skills/faai-client-handoff/SKILL.md": "8a2feb223d2ddc64e671d00798c14563ac8fb98b2f393dce49aedef291a6c3f6",
+    ".agents/skills/faai-community-care/SKILL.md": "b82c4e5b7a9c91879b26989478e207aea28aa803e63df5387ce98b76503cf8df",
+    ".claude/skills/faai-community-care/SKILL.md": "b82c4e5b7a9c91879b26989478e207aea28aa803e63df5387ce98b76503cf8df",
+    ".agents/skills/faai-grok-design-direction/SKILL.md": "bd90e9b425f7a81273f8428b66f62db816f0d68abed597697ecd0a4e8ea8a072",
+    ".claude/skills/faai-grok-design-direction/SKILL.md": "bd90e9b425f7a81273f8428b66f62db816f0d68abed597697ecd0a4e8ea8a072",
+    ".agents/skills/faai-growth-measurement/SKILL.md": "9e02188c9c04f5c7a64ff3b5afac934cd91ad87eb744f910372c144bdc403c36",
+    ".claude/skills/faai-growth-measurement/SKILL.md": "9e02188c9c04f5c7a64ff3b5afac934cd91ad87eb744f910372c144bdc403c36",
+    ".agents/skills/faai-instagram-content/SKILL.md": "c214b953e28d52d078786e242bec3c067cf92798ca8cd262d416d88e467de656",
+    ".claude/skills/faai-instagram-content/SKILL.md": "c214b953e28d52d078786e242bec3c067cf92798ca8cd262d416d88e467de656",
+    ".agents/skills/faai-meta-paid-growth/SKILL.md": "9ecc2cb11ec0285ba7e1bc7ce1e8e5822f7e71dab6b3097a064b180abed2db3e",
+    ".claude/skills/faai-meta-paid-growth/SKILL.md": "9ecc2cb11ec0285ba7e1bc7ce1e8e5822f7e71dab6b3097a064b180abed2db3e",
+    ".agents/skills/faai-product-engineering/SKILL.md": "c79170ffe2d80c5af2c1eb5ea58949af889c24138d0df589928c4bf820d05df7",
+    ".claude/skills/faai-product-engineering/SKILL.md": "c79170ffe2d80c5af2c1eb5ea58949af889c24138d0df589928c4bf820d05df7",
+    ".agents/skills/faai-quality-release/SKILL.md": "f5326b05e3a03e284687e58c136e4c248521e06ae7b9884a36697ebdd46ce057",
+    ".claude/skills/faai-quality-release/SKILL.md": "f5326b05e3a03e284687e58c136e4c248521e06ae7b9884a36697ebdd46ce057",
+    ".agents/skills/faai-social-publishing/SKILL.md": "14d14edc1e6b620ffa40f3b6a056ecbe65f75bbc61099ef8257212b0aec12ab2",
+    ".claude/skills/faai-social-publishing/SKILL.md": "14d14edc1e6b620ffa40f3b6a056ecbe65f75bbc61099ef8257212b0aec12ab2",
+    ".agents/skills/faai-studio-orchestration/SKILL.md": "ef764dcd5c5b731fa12e7137a1c00cfaae115a27e707f6235d75f84dcf55c33b",
+    ".claude/skills/faai-studio-orchestration/SKILL.md": "ef764dcd5c5b731fa12e7137a1c00cfaae115a27e707f6235d75f84dcf55c33b"
+  }
+}

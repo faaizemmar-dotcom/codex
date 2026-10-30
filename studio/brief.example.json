@@ -1,0 +1,12 @@
+{
+  "taskId":"CLIENT-EXAMPLE-001",
+  "client":"Example client (replace before use)",
+  "service":"automation",
+  "outcome":"Reduce missed inbound enquiries and measure response time",
+  "scope":"Map the current lead process, produce a bounded automation design and test acceptance criteria",
+  "acceptance":["Repeated webhook delivery creates one CRM record","Failed CRM requests remain visible with an owner","Report response-time baseline and measured result"],
+  "dataSources":["Client-authorized test CRM and synthetic enquiries"],
+  "constraints":["No production deployment or customer messaging from this example"],
+  "checkpoint":"Next agreed client review",
+  "mode":"plan"
+}

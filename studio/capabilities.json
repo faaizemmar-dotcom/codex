@@ -1,0 +1,23 @@
+{
+  "checked_on":"2026-10-30",
+  "meaning":"Snapshot of observed host capabilities, not a permission grant or a claim of client account access.",
+  "tools":{
+    "shared-board":{"status":"verified","note":"Live private GitHub BOARD.md with SHA-conditional writes; cloud uses GitHub connector."},
+    "primary-source-research":{"status":"verified","note":"Web research available; verify source freshness per request."},
+    "grok-coordination":{"status":"verified-mediated","note":"Local head can message Alfred through supported UI; no direct cloud-to-Alfred channel."},
+    "acer-bridge":{"status":"verified-registered-profiles","note":"Existing queue; scoped local profile and exact digest required. Only verification profile initially registered."},
+    "grok-design":{"status":"role-confirmed","note":"Grok owns aesthetics. Skill handoff and actual generated artifacts must be evidenced separately."},
+    "codex-terminal":{"status":"installed-authenticated","note":"Existing Codex CLI; normal permission gates remain."},
+    "claude-terminal":{"status":"installed-authenticated","note":"Existing Claude Code; normal permission gates remain."},
+    "git":{"status":"verified","note":"Existing private control repository and GitHub access."},
+    "browser-testing":{"status":"available-per-session","note":"Use supported browser tools; each target environment needs verification."},
+    "instagram-api":{"status":"unverified-client-connection","note":"No callable authenticated Instagram publishing connector verified in this session. Professional account, chosen login path and required approvals/scopes must be checked."},
+    "instagram-insights":{"status":"unverified-client-connection","note":"No client account metrics access verified. Check selected API/version and available metrics; missing values are not zeros."},
+    "meta-marketing-api":{"status":"unverified-client-connection","note":"Paid ad account access/scopes, client asset ownership, billing and explicit campaign budget are not verified. No spending enabled."},
+    "client-data":{"status":"per-client-required","note":"Use named client sources with purpose, access and retention boundaries; never mix clients."},
+    "client-assets":{"status":"per-client-required","note":"Brand kit, references, source ownership and licensing supplied per brief."},
+    "client-integrations":{"status":"per-client-required","note":"Verify APIs, scopes, webhooks, test environment and rollback per client."},
+    "model-provider":{"status":"per-job-required","note":"Existing subscriptions do not imply API access. Explicit provider, credentials, evaluation and budget needed for a new AI service."},
+    "client-support-channel":{"status":"per-client-required","note":"Target channel and authorized communication scope must be established for each client."}
+  }
+}

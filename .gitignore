@@ -1,1 +1,5 @@
 error.log
+.venv-crewai/
+__pycache__/
+*.pyc
+.pytest_cache/

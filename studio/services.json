@@ -1,0 +1,12 @@
+{
+  "version":"1.0.0",
+  "services":{
+    "app":{"name":"App development","stages":[["discover","business-analyst"],["design","creative-director"],["build","product-engineer"],["verify","quality-lead"],["handoff","client-success"]]},
+    "website":{"name":"Website delivery","stages":[["discover","business-analyst"],["design","creative-director"],["build","product-engineer"],["verify","quality-lead"],["handoff","client-success"]]},
+    "automation":{"name":"Business automation","stages":[["discover","business-analyst"],["build","automation-engineer"],["verify","quality-lead"],["handoff","client-success"]]},
+    "ai-solution":{"name":"AI business solution","stages":[["discover","business-analyst"],["evaluate-and-build","ai-engineer"],["verify","quality-lead"],["handoff","client-success"]]},
+    "instagram-organic":{"name":"Instagram organic growth","stages":[["discover","business-analyst"],["content-plan","instagram-lead"],["visual-direction","creative-director"],["verify","quality-lead"],["publish-if-authorized","instagram-lead"],["measure","growth-analyst"]]},
+    "meta-ads":{"name":"Meta paid campaigns","stages":[["discover","business-analyst"],["measurement-plan","growth-analyst"],["campaign-plan","paid-media"],["creative","creative-director"],["verify","quality-lead"],["launch-if-authorized","paid-media"],["measure","growth-analyst"]]},
+    "client-support":{"name":"Client support and improvement","stages":[["triage","client-success"],["verify-resolution","quality-lead"],["handoff","client-success"]]}
+  }
+}

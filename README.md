@@ -2,6 +2,8 @@
 
 **[Open the shared task board](BOARD.md)** · **[Main cloud coordinator](https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e)** · [Execution bridge](BRIDGE.md) · [Execution and recovery](RUNBOOK.md)
 
+**[Studio roles and skill packages](STUDIO.md)** cover app/web development, automation, AI solutions, Instagram organic, Meta paid growth and client delivery. Use the existing team with role-specific instructions and explicit capability checks.
+
 Assign work through ChatGPT Work or Alfred. ChatGPT owns priorities and final review. Alfred coordinates Grok; Grok creates the visual direction. Codex CLI and Claude Code perform technical execution on the Acer. Eligible cloud work uses a separately claimed Codex Cloud task.
 
 The board preserves 100 imported commitments and six coverage follow-ups. Imported completion claims are labelled as reports. Paused/cancelled work remains stopped. New live setup tests are recorded separately.

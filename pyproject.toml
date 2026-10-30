@@ -1,0 +1,11 @@
+[project]
+name = "faai-studio-skills"
+version = "1.0.0"
+description = "Portable FAAI Labs skill packages and explicit role bindings; existing board remains authoritative"
+requires-python = ">=3.10,<3.14"
+dependencies = ["crewai==1.15.33"]
+
+[tool.faai]
+skill-root = "skills"
+role-manifest = "studio/agents.json"
+board = "https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md"
