@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
+Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
 
 ## Needs attention
 
@@ -80,6 +80,7 @@ Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
 | AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
+| STUDIO-001 | Research and build AI-studio agent skills and role bindings | captured | ChatGPT | Triage | This build; precise external blockers remain visible |
 
 ## Paused or closed
 
@@ -140,7 +141,7 @@ Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:15:36.246Z",
+  "updatedAt": "2026-10-30T04:24:05.647Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3085,6 +3086,29 @@ Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
         "evidence": "Independent parent review: one matching queue job a63e47af-60f9-48a7-b205-b94b25c163dc; exact output FAAI_CLOUD_BOARD_ACER_OK; exit 0. Source intake/ready/submission actor is Main Cloud Coordinator. Bridge recovered a real lost GitHub start-response without executing the command again.",
         "time": "2026-10-30T04:12:36.154Z"
       }
+    },
+    {
+      "id": "STUDIO-001",
+      "title": "Research and build AI-studio agent skills and role bindings",
+      "source": "Founder request 30 October 2026: engineering-suite-research, CrewAI skills, apps/websites/automations/AI/Instagram-Meta",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "captured",
+      "nextAction": "Triage",
+      "acceptance": "",
+      "checkpoint": "This build; precise external blockers remain visible",
+      "revision": 1,
+      "history": [
+        {
+          "opId": "studio001:intake",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:24:05.647Z",
+          "state": "captured",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T04:24:05.647Z"
     }
   ],
   "operations": {
@@ -3346,6 +3370,14 @@ Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "studio001:intake": {
+      "digest": "ce5ca28c1a7ab5b3c9494030cbef782dced0ceaf67d01a1a5eaebbbe6f287022",
+      "result": {
+        "taskId": "STUDIO-001",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3571,6 +3603,13 @@ Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
       "taskId": "ARCH-06",
       "type": "note",
       "time": "2026-10-30T04:15:36.246Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio001:intake",
+      "taskId": "STUDIO-001",
+      "type": "intake",
+      "time": "2026-10-30T04:24:05.647Z",
       "actor": "ChatGPT"
     }
   ]
