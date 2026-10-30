@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
+Updated: 2026-10-30T07:37:29.583Z · 117 tracked commitments
 
 ## Needs attention
 
@@ -38,6 +38,7 @@ Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | needs_review | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | running | Grok QA under ChatGPT | Grok QA bounded urgent review received through Alfred at11:51:54 IST | Current explicitly resumed supervised run |
 | STUDIO-002 | Install archived bot knowledge and terminal entry point on D | running | ChatGPT | Install D-local terminal studio and verify without paid model calls | Current local installation run |
+| STUDIO-002-CHECK | Verify installed terminal studio through existing Acer queue | ready | ChatGPT | Run the locally registered no-model installation verification profile once | This installation run |
 
 ## Captured for triage
 
@@ -152,7 +153,7 @@ Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T07:33:11.022Z",
+  "updatedAt": "2026-10-30T07:37:29.583Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3882,6 +3883,54 @@ Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
         "expiresAt": "2026-10-30T08:03:11.014Z",
         "receipt": "ChatGPT local installation chat 01a18a1d-0cee-76d1-918e-c27bf73b7ca5"
       }
+    },
+    {
+      "id": "STUDIO-002-CHECK",
+      "title": "Verify installed terminal studio through existing Acer queue",
+      "source": "Explicit local deployment acceptance check; no AI/model calls",
+      "owner": "ChatGPT",
+      "workKind": "technical",
+      "state": "ready",
+      "nextAction": "Run the locally registered no-model installation verification profile once",
+      "acceptance": "FAAI_TERMINAL_STUDIO_INSTALL_OK; archive and skill hashes pass; six core /23 bot profiles; source-pinned selected packet; no model or external action",
+      "checkpoint": "This installation run",
+      "revision": 3,
+      "history": [
+        {
+          "opId": "studio002:check:intake",
+          "type": "intake",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:37:29.575Z",
+          "state": "captured",
+          "evidence": null
+        },
+        {
+          "opId": "studio002:check:ready",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:37:29.581Z",
+          "state": "ready",
+          "evidence": null
+        },
+        {
+          "opId": "studio002:check:request",
+          "type": "request_execution",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T07:37:29.583Z",
+          "state": "ready",
+          "evidence": null
+        }
+      ],
+      "updatedAt": "2026-10-30T07:37:29.583Z",
+      "authorization": "Founder-approved local deployment verification only; no model inference, spending, deployment or client action",
+      "executionRequest": {
+        "profile": "terminal-studio-install-check-v1",
+        "profileHash": "ad77601259b53209391cec8b15be198ed96892d6bf6d7b74b026451c19b4cafc",
+        "requestId": "studio002:check:request",
+        "requestedBy": "ChatGPT",
+        "authorization": "Founder-approved local deployment verification only; no model calls or paid actions",
+        "time": "2026-10-30T07:37:29.583Z"
+      }
     }
   ],
   "operations": {
@@ -4686,6 +4735,30 @@ Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
         "state": "running",
         "revision": 4
       }
+    },
+    "studio002:check:intake": {
+      "digest": "90b04dfac6c4b6bd961732a27d330dcb3feaf10897498f79ac84a19765aa1674",
+      "result": {
+        "taskId": "STUDIO-002-CHECK",
+        "state": "captured",
+        "revision": 1
+      }
+    },
+    "studio002:check:ready": {
+      "digest": "0159abefe7450a5efd08896919af9da8e94071baea698bc7406055d8baf14efa",
+      "result": {
+        "taskId": "STUDIO-002-CHECK",
+        "state": "ready",
+        "revision": 2
+      }
+    },
+    "studio002:check:request": {
+      "digest": "ca4bee9a07914adec09e06748c78b11c93173a4012152cbd022d5bc4d56c0e26",
+      "result": {
+        "taskId": "STUDIO-002-CHECK",
+        "state": "ready",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -5380,6 +5453,27 @@ Updated: 2026-10-30T07:33:11.022Z · 116 tracked commitments
       "taskId": "STUDIO-002",
       "type": "start",
       "time": "2026-10-30T07:33:11.022Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:check:intake",
+      "taskId": "STUDIO-002-CHECK",
+      "type": "intake",
+      "time": "2026-10-30T07:37:29.575Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:check:ready",
+      "taskId": "STUDIO-002-CHECK",
+      "type": "ready",
+      "time": "2026-10-30T07:37:29.581Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio002:check:request",
+      "taskId": "STUDIO-002-CHECK",
+      "type": "request_execution",
+      "time": "2026-10-30T07:37:29.583Z",
       "actor": "ChatGPT"
     }
   ]
