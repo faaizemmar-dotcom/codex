@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
+Updated: 2026-10-30T04:00:28.189Z · 108 tracked commitments
 
 ## Needs attention
 
@@ -28,6 +28,12 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Ready and in progress
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | ready | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
 
 ## Captured for triage
 
@@ -81,7 +87,6 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
 | AUD-06 | Complete shared-board/cloud/recovery setup | captured | ChatGPT | Verify actual cloud startup and supported board/Alfred/Acer access; no background timer | Current setup run; pause on external blocker |
-| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | captured | ChatGPT | Triage | Current setup run |
 
 ## Paused or closed
 
@@ -139,7 +144,7 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:25.408Z",
+  "updatedAt": "2026-10-30T04:00:28.189Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2862,11 +2867,11 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
       "source": "Founder request to create main cloud agent; browser submission 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "captured",
-      "nextAction": "Triage",
-      "acceptance": "",
+      "state": "ready",
+      "nextAction": "Read-only coordinator bootstrap and capability audit",
+      "acceptance": "Actual cloud chat ID; repository checkout, protocol tests and live-board capability evidence; exact blockers recorded",
       "checkpoint": "Current setup run",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "setup-progress-v1:SETUP-002:intake",
@@ -2875,9 +2880,18 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
           "time": "2026-10-30T04:00:25.408Z",
           "state": "captured",
           "evidence": null
+        },
+        {
+          "opId": "setup-progress-v1:SETUP-002:ready",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:28.189Z",
+          "state": "ready",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:00:25.408Z"
+      "updatedAt": "2026-10-30T04:00:28.189Z",
+      "authorization": "Founder explicitly requested main Codex Cloud coordinator and completion of workflow"
     }
   ],
   "operations": {
@@ -3001,6 +3015,14 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "setup-progress-v1:SETUP-002:ready": {
+      "digest": "e25d94964fb4e9aa05a1439f2e6ed566988a0caad371d5642389e192fc48c9ca",
+      "result": {
+        "taskId": "SETUP-002",
+        "state": "ready",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -3107,6 +3129,13 @@ Updated: 2026-10-30T04:00:25.408Z · 108 tracked commitments
       "taskId": "SETUP-002",
       "type": "intake",
       "time": "2026-10-30T04:00:25.408Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:SETUP-002:ready",
+      "taskId": "SETUP-002",
+      "type": "ready",
+      "time": "2026-10-30T04:00:28.189Z",
       "actor": "ChatGPT"
     }
   ]
