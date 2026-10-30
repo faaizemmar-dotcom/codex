@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
+Updated: 2026-10-30T04:15:24.228Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -28,12 +28,6 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-
-## Ready and in progress
-
-| ID | Work | State | Owner | Next action | Checkpoint |
-|---|---|---|---|---|---|
-| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | needs_review | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
 
 ## Captured for triage
 
@@ -133,6 +127,7 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
 | RT-05 | Terminal checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | AUD-04 | Reconcile ChatGPT decisions | done | ChatGPT | Use the shared protocol; retain historical source record | On the next assigned brief |
 | SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | done | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
+| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | done | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
 | SETUP-003 | Verify cloud-originated board request reaches Acer | done | ChatGPT | Submit registered verification profile | Current setup run |
 
 ## Source coverage
@@ -145,7 +140,7 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:15:21.380Z",
+  "updatedAt": "2026-10-30T04:15:24.228Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2868,11 +2863,11 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
       "source": "Founder request to create main cloud agent; browser submission 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "needs_review",
+      "state": "done",
       "nextAction": "Read-only coordinator bootstrap and capability audit",
       "acceptance": "Actual cloud chat ID; repository checkout, protocol tests and live-board capability evidence; exact blockers recorded",
       "checkpoint": "Current setup run",
-      "revision": 6,
+      "revision": 7,
       "history": [
         {
           "opId": "setup-progress-v1:SETUP-002:intake",
@@ -2921,9 +2916,17 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
           "time": "2026-10-30T04:15:21.380Z",
           "state": "needs_review",
           "evidence": "Canonical cloud chat https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e created and audited. Managed Linux cloud execution and 15 then-current tests passed. Connector live read/write verified by cloud-bootstrap-ack-v1 and commit d7a01be33abb9c68cce44f6d44473312a6bf47f1. Cloud originated SETUP-003, delivered automatically to existing Acer queue a63e47af-60f9-48a7-b205-b94b25c163dc, reviewed done. Cloud shell proxy/gh restrictions remain unchanged; use supported connector."
+        },
+        {
+          "opId": "setup-002:review",
+          "type": "review",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:15:24.228Z",
+          "state": "done",
+          "evidence": "Canonical cloud chat https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e created and audited. Managed Linux cloud execution and 15 then-current tests passed. Connector live read/write verified by cloud-bootstrap-ack-v1 and commit d7a01be33abb9c68cce44f6d44473312a6bf47f1. Cloud originated SETUP-003, delivered automatically to existing Acer queue a63e47af-60f9-48a7-b205-b94b25c163dc, reviewed done. Cloud shell proxy/gh restrictions remain unchanged; use supported connector."
         }
       ],
-      "updatedAt": "2026-10-30T04:15:21.380Z",
+      "updatedAt": "2026-10-30T04:15:24.228Z",
       "authorization": "Founder explicitly requested main Codex Cloud coordinator and completion of workflow",
       "attempt": {
         "token": "e2aab0cd-0749-46d9-833a-e3fd799cbd4a",
@@ -2936,7 +2939,13 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
         "receipt": "https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e",
         "finishedAt": "2026-10-30T04:15:21.380Z"
       },
-      "evidence": "Canonical cloud chat https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e created and audited. Managed Linux cloud execution and 15 then-current tests passed. Connector live read/write verified by cloud-bootstrap-ack-v1 and commit d7a01be33abb9c68cce44f6d44473312a6bf47f1. Cloud originated SETUP-003, delivered automatically to existing Acer queue a63e47af-60f9-48a7-b205-b94b25c163dc, reviewed done. Cloud shell proxy/gh restrictions remain unchanged; use supported connector."
+      "evidence": "Canonical cloud chat https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e created and audited. Managed Linux cloud execution and 15 then-current tests passed. Connector live read/write verified by cloud-bootstrap-ack-v1 and commit d7a01be33abb9c68cce44f6d44473312a6bf47f1. Cloud originated SETUP-003, delivered automatically to existing Acer queue a63e47af-60f9-48a7-b205-b94b25c163dc, reviewed done. Cloud shell proxy/gh restrictions remain unchanged; use supported connector.",
+      "review": {
+        "by": "ChatGPT",
+        "passed": true,
+        "evidence": "Canonical cloud chat https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e created and audited. Managed Linux cloud execution and 15 then-current tests passed. Connector live read/write verified by cloud-bootstrap-ack-v1 and commit d7a01be33abb9c68cce44f6d44473312a6bf47f1. Cloud originated SETUP-003, delivered automatically to existing Acer queue a63e47af-60f9-48a7-b205-b94b25c163dc, reviewed done. Cloud shell proxy/gh restrictions remain unchanged; use supported connector.",
+        "time": "2026-10-30T04:15:24.228Z"
+      }
     },
     {
       "id": "SETUP-003",
@@ -3256,6 +3265,14 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
         "state": "needs_review",
         "revision": 6
       }
+    },
+    "setup-002:review": {
+      "digest": "72a15b251aef03fa1583122de0a6fdff289323e01afffcdb9b872019b9531dc7",
+      "result": {
+        "taskId": "SETUP-002",
+        "state": "done",
+        "revision": 7
+      }
     }
   },
   "events": [
@@ -3446,6 +3463,13 @@ Updated: 2026-10-30T04:15:21.380Z · 109 tracked commitments
       "taskId": "SETUP-002",
       "type": "finish",
       "time": "2026-10-30T04:15:21.380Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-002:review",
+      "taskId": "SETUP-002",
+      "type": "review",
+      "time": "2026-10-30T04:15:24.228Z",
       "actor": "ChatGPT"
     }
   ]
