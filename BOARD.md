@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
+Updated: 2026-10-30T04:08:47.842Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -34,7 +34,7 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | running | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
-| SETUP-003 | Verify cloud-originated board request reaches Acer | ready | ChatGPT | Submit registered verification profile | Current setup run |
+| SETUP-003 | Verify cloud-originated board request reaches Acer | claimed | ChatGPT | Submit registered verification profile | Current setup run |
 
 ## Captured for triage
 
@@ -145,7 +145,7 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:08:31.179Z",
+  "updatedAt": "2026-10-30T04:08:47.842Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2934,11 +2934,11 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
       "source": "Founder-authorized workflow completion test",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "ready",
+      "state": "claimed",
       "nextAction": "Submit registered verification profile",
       "acceptance": "Exactly one existing-queue job prints FAAI_CLOUD_BOARD_ACER_OK with exit 0; independent parent review required",
       "checkpoint": "Current setup run",
-      "revision": 3,
+      "revision": 4,
       "history": [
         {
           "opId": "cloud-acer-test:intake",
@@ -2963,9 +2963,17 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
           "time": "2026-10-30T04:08:31.179Z",
           "state": "ready",
           "evidence": null
+        },
+        {
+          "opId": "bridge:cloud-acer-test:submit:claim",
+          "type": "claim",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T04:08:47.842Z",
+          "state": "claimed",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:08:31.179Z",
+      "updatedAt": "2026-10-30T04:08:47.842Z",
       "authorization": "Founder explicitly authorized workflow completion and this harmless verification",
       "executionRequest": {
         "profile": "verify-workflow",
@@ -2974,6 +2982,16 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
         "requestedBy": "Main Cloud Coordinator",
         "authorization": "Same bounded verification authorization",
         "time": "2026-10-30T04:08:31.179Z"
+      },
+      "attempt": {
+        "token": "89065920-f87e-40ea-86aa-011e029242bb",
+        "executor": "acer",
+        "owner": "Acer bridge",
+        "commandHash": "bd07d5c619388deaa070400c519fd299a7b930d8ac4473aa95c1d1e45e2afc98",
+        "claimedAt": "2026-10-30T04:08:47.842Z",
+        "heartbeatAt": "2026-10-30T04:08:47.842Z",
+        "expiresAt": "2026-10-30T04:38:47.842Z",
+        "receipt": null
       }
     }
   ],
@@ -3155,6 +3173,15 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
         "state": "ready",
         "revision": 3
       }
+    },
+    "bridge:cloud-acer-test:submit:claim": {
+      "digest": "8664ddf01fc2824c5ab1fd2558057cb17d40cb6d49494ff2cf3c4f95e5fc3a85",
+      "result": {
+        "taskId": "SETUP-003",
+        "token": "89065920-f87e-40ea-86aa-011e029242bb",
+        "state": "claimed",
+        "revision": 4
+      }
     }
   },
   "events": [
@@ -3311,6 +3338,13 @@ Updated: 2026-10-30T04:08:31.179Z · 109 tracked commitments
       "type": "request_execution",
       "time": "2026-10-30T04:08:31.179Z",
       "actor": "Main Cloud Coordinator"
+    },
+    {
+      "opId": "bridge:cloud-acer-test:submit:claim",
+      "taskId": "SETUP-003",
+      "type": "claim",
+      "time": "2026-10-30T04:08:47.842Z",
+      "actor": "Acer bridge"
     }
   ]
 }
