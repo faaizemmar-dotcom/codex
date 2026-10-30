@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
+Updated: 2026-10-30T06:14:02.902Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:13:27.479Z",
+  "updatedAt": "2026-10-30T06:14:02.902Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3328,7 +3328,7 @@ Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
       "nextAction": "Single registered v3 correction in existing Acer queue",
       "acceptance": "Correct form source ID/label/error association; regression tests; A1-A9 independent final review",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 31,
+      "revision": 32,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3577,9 +3577,17 @@ Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
           "time": "2026-10-30T06:13:27.479Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "pulse:b8428259-d5ec-4710-ab53-3cedf7a3133c:4e83a489-ab41-4d11-ae0c-b68d97fa7ca0:29889014",
+          "type": "heartbeat",
+          "actor": "Acer reconciler",
+          "time": "2026-10-30T06:14:02.902Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:13:27.479Z",
+      "updatedAt": "2026-10-30T06:14:02.902Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder approved sample-only workspace-write and resume; correct browser-discovered defect within same scope, no gate changes.",
       "attempt": {
@@ -3588,8 +3596,8 @@ Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
         "owner": "Acer bridge",
         "commandHash": "d52d709d3695b8b6b90eac2d0b4994a1af3b91694d596d0c152fe86ea9f52c2e",
         "claimedAt": "2026-10-30T06:13:22.925Z",
-        "heartbeatAt": "2026-10-30T06:13:22.925Z",
-        "expiresAt": "2026-10-30T06:43:22.925Z",
+        "heartbeatAt": "2026-10-30T06:14:02.902Z",
+        "expiresAt": "2026-10-30T06:44:02.902Z",
         "receipt": "4e83a489-ab41-4d11-ae0c-b68d97fa7ca0"
       },
       "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
@@ -4453,6 +4461,14 @@ Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
         "state": "running",
         "revision": 31
       }
+    },
+    "pulse:b8428259-d5ec-4710-ab53-3cedf7a3133c:4e83a489-ab41-4d11-ae0c-b68d97fa7ca0:29889014": {
+      "digest": "d6d32010acf81b67a90d6f8681dbb281813004cae59c98eed2e751e1bdd53c24",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "running",
+        "revision": 32
+      }
     }
   },
   "events": [
@@ -5064,6 +5080,13 @@ Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
       "type": "start",
       "time": "2026-10-30T06:13:27.479Z",
       "actor": "Acer bridge"
+    },
+    {
+      "opId": "pulse:b8428259-d5ec-4710-ab53-3cedf7a3133c:4e83a489-ab41-4d11-ae0c-b68d97fa7ca0:29889014",
+      "taskId": "DEMO-001-BUILD",
+      "type": "heartbeat",
+      "time": "2026-10-30T06:14:02.902Z",
+      "actor": "Acer reconciler"
     }
   ]
 }
