@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
+Updated: 2026-10-30T06:04:33.276Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:03:22.404Z",
+  "updatedAt": "2026-10-30T06:04:33.276Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3328,7 +3328,7 @@ Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
       "nextAction": "Submit registered v2 sample-only profile through existing bridge; one executor",
       "acceptance": "Implement A1-A9 using accepted Grok DESIGN v1.3 and acceptance rev1, meaningful tests and independent QA; normal workspace-write scoped to the Northstar implementation worktree only",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 16,
+      "revision": 17,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3457,9 +3457,17 @@ Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
           "time": "2026-10-30T06:03:22.404Z",
           "state": "running",
           "evidence": null
+        },
+        {
+          "opId": "pulse:614cac31-6d14-4392-b964-bbf300706e5a:2dbb034c-fd3b-4aff-90e0-569ca9fe8a54:29889004",
+          "type": "heartbeat",
+          "actor": "Acer reconciler",
+          "time": "2026-10-30T06:04:33.276Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:03:22.404Z",
+      "updatedAt": "2026-10-30T06:04:33.276Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026.",
       "attempt": {
@@ -3468,8 +3476,8 @@ Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
         "owner": "Acer bridge",
         "commandHash": "35c6ac7620e8d5873a40554b5c57b9798efd2595bcf0bc22ef6fb34d5e39f6a8",
         "claimedAt": "2026-10-30T06:02:05.887Z",
-        "heartbeatAt": "2026-10-30T06:03:22.404Z",
-        "expiresAt": "2026-10-30T06:33:22.404Z",
+        "heartbeatAt": "2026-10-30T06:04:33.276Z",
+        "expiresAt": "2026-10-30T06:34:33.276Z",
         "receipt": "2dbb034c-fd3b-4aff-90e0-569ca9fe8a54"
       },
       "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
@@ -4188,6 +4196,14 @@ Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
         "state": "running",
         "revision": 16
       }
+    },
+    "pulse:614cac31-6d14-4392-b964-bbf300706e5a:2dbb034c-fd3b-4aff-90e0-569ca9fe8a54:29889004": {
+      "digest": "5d4bee327fa69667f653a4fd71e1f8e035ebb9f636db7d71332c16962e8ba844",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "running",
+        "revision": 17
+      }
     }
   },
   "events": [
@@ -4693,6 +4709,13 @@ Updated: 2026-10-30T06:03:22.404Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "heartbeat",
       "time": "2026-10-30T06:03:22.404Z",
+      "actor": "Acer reconciler"
+    },
+    {
+      "opId": "pulse:614cac31-6d14-4392-b964-bbf300706e5a:2dbb034c-fd3b-4aff-90e0-569ca9fe8a54:29889004",
+      "taskId": "DEMO-001-BUILD",
+      "type": "heartbeat",
+      "time": "2026-10-30T06:04:33.276Z",
       "actor": "Acer reconciler"
     }
   ]
