@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
+Updated: 2026-10-30T06:13:27.479Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -36,7 +36,7 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
-| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | claimed | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
+| DEMO-001-BUILD | One Codex CLI implementation through Acer queue | running | ChatGPT / Codex CLI | Single registered v3 correction in existing Acer queue | Wait for explicit user resume after normal CLI write access is available |
 
 ## Captured for triage
 
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:13:22.925Z",
+  "updatedAt": "2026-10-30T06:13:27.479Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3324,11 +3324,11 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT / Codex CLI",
       "workKind": "approved-design",
-      "state": "claimed",
+      "state": "running",
       "nextAction": "Single registered v3 correction in existing Acer queue",
       "acceptance": "Correct form source ID/label/error association; regression tests; A1-A9 independent final review",
       "checkpoint": "Wait for explicit user resume after normal CLI write access is available",
-      "revision": 30,
+      "revision": 31,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-BUILD",
@@ -3569,9 +3569,17 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
           "time": "2026-10-30T06:13:22.925Z",
           "state": "claimed",
           "evidence": null
+        },
+        {
+          "opId": "bridge:demo001:v3:submit:start",
+          "type": "start",
+          "actor": "Acer bridge",
+          "time": "2026-10-30T06:13:27.479Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T06:13:22.925Z",
+      "updatedAt": "2026-10-30T06:13:27.479Z",
       "designApproval": "Downloaded and head-read Grok DESIGN v1.3 SHA256 122ba797ae1b17212744620ca36300b9a87cd70e500627b77f837a7d1bc156c3; Alfred relay 11:10:17 IST final Grok QA PASS; sample worktree commit 02a7b9e; evidence/demo-001/DESIGN-APPROVAL.md. Implementation QA remains pending.",
       "authorization": "Founder approved sample-only workspace-write and resume; correct browser-discovered defect within same scope, no gate changes.",
       "attempt": {
@@ -3582,7 +3590,7 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
         "claimedAt": "2026-10-30T06:13:22.925Z",
         "heartbeatAt": "2026-10-30T06:13:22.925Z",
         "expiresAt": "2026-10-30T06:43:22.925Z",
-        "receipt": null
+        "receipt": "4e83a489-ab41-4d11-ae0c-b68d97fa7ca0"
       },
       "evidence": "Queue job 2dbb034c-fd3b-4aff-90e0-569ca9fe8a54 completed exit0; PID8692 absent; queue review failed. No concurrent executor.",
       "review": {
@@ -4437,6 +4445,14 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
         "state": "claimed",
         "revision": 30
       }
+    },
+    "bridge:demo001:v3:submit:start": {
+      "digest": "fc07d943c3c545e3617cf681f6c280ba9004f7152b8a8c3cbaab8293c664cff5",
+      "result": {
+        "taskId": "DEMO-001-BUILD",
+        "state": "running",
+        "revision": 31
+      }
     }
   },
   "events": [
@@ -5040,6 +5056,13 @@ Updated: 2026-10-30T06:13:22.925Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "claim",
       "time": "2026-10-30T06:13:22.925Z",
+      "actor": "Acer bridge"
+    },
+    {
+      "opId": "bridge:demo001:v3:submit:start",
+      "taskId": "DEMO-001-BUILD",
+      "type": "start",
+      "time": "2026-10-30T06:13:27.479Z",
       "actor": "Acer bridge"
     }
   ]
