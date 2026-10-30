@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
+Updated: 2026-10-30T04:15:36.246Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -37,7 +37,7 @@ Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
 | ARCH-02 | Alfred coordinates Grok agents + execution and reports evidence to ChatGPT | captured | Alfred | Spec | UNKNOWN |
 | ARCH-03 | Grok agents own all visual/UI/UX/web/graphics/motion decisions; Codex/Claude Code implement only | captured | Grok design agents (figma bro is the current design role, REPORTED) | Spec | UNKNOWN |
 | ARCH-05 | Single-claim execution via the D: queue (one worker, one owner + acceptance criteria per job) | captured | Engineering Lead | Use acer.cjs for board-managed tasks; reconcile uncertain attempts before reassignment | Each explicitly submitted job |
-| ARCH-06 | Acer/cloud overflow when the PC is busy | captured | UNKNOWN | Spec only | UNKNOWN |
+| ARCH-06 | Acer/cloud overflow when the PC is busy | captured | UNKNOWN | Coordinator selects eligible cloud work if Acer is busy; do not transfer a live Acer attempt | At each explicit assignment; no automatic overflow policy installed |
 | ARCH-07 | Recovery: queue recover/start procedure | captured | Faaiz/ChatGPT (performed) | Spec | UNKNOWN |
 | ARCH-09 | Review gates | captured | QA / Faaiz | Spec | UNKNOWN |
 | WEB-01 | Preserve the final website (v8 + r14 page + r15 worker), FROZEN | captured | Website Ops (guard) | No changes | UNKNOWN |
@@ -140,7 +140,7 @@ Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:15:33.177Z",
+  "updatedAt": "2026-10-30T04:15:36.246Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -319,11 +319,20 @@ Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
       "state": "captured",
       "reportedStatus": "deferred: proposed, NOT verified; no cloud worker exists",
       "verification": "Imported report; see source and corrections",
-      "nextAction": "Spec only",
-      "checkpoint": "UNKNOWN",
+      "nextAction": "Coordinator selects eligible cloud work if Acer is busy; do not transfer a live Acer attempt",
+      "checkpoint": "At each explicit assignment; no automatic overflow policy installed",
       "acceptance": "",
-      "revision": 0,
-      "history": [],
+      "revision": 1,
+      "history": [
+        {
+          "opId": "arch06:capability-v1",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:15:36.246Z",
+          "state": "captured",
+          "evidence": "Canonical cloud chat https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e created and audited. Managed Linux cloud execution and 15 then-current tests passed. Connector live read/write verified by cloud-bootstrap-ack-v1 and commit d7a01be33abb9c68cce44f6d44473312a6bf47f1. Cloud originated SETUP-003, delivered automatically to existing Acer queue a63e47af-60f9-48a7-b205-b94b25c163dc, reviewed done. Cloud shell proxy/gh restrictions remain unchanged; use supported connector."
+        }
+      ],
       "sourceRecord": {
         "ID": "ARCH-06",
         "Decision": "Acer/cloud overflow when the PC is busy",
@@ -333,7 +342,8 @@ Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
         "Exists vs missing": "Missing: everything",
         "Next action": "Spec only",
         "Checkpoint (IST)": "UNKNOWN"
-      }
+      },
+      "updatedAt": "2026-10-30T04:15:36.246Z"
     },
     {
       "id": "ARCH-07",
@@ -3328,6 +3338,14 @@ Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
         "state": "done",
         "revision": 4
       }
+    },
+    "arch06:capability-v1": {
+      "digest": "97af8368f497d3583d1762c4780a124e1116a63ec03ff64d6ccc31b14df91c13",
+      "result": {
+        "taskId": "ARCH-06",
+        "state": "captured",
+        "revision": 1
+      }
     }
   },
   "events": [
@@ -3546,6 +3564,13 @@ Updated: 2026-10-30T04:15:33.177Z · 109 tracked commitments
       "taskId": "AUD-06",
       "type": "note",
       "time": "2026-10-30T04:15:33.177Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "arch06:capability-v1",
+      "taskId": "ARCH-06",
+      "type": "note",
+      "time": "2026-10-30T04:15:36.246Z",
       "actor": "ChatGPT"
     }
   ]
