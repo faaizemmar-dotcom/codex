@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
+Updated: 2026-10-30T04:10:59.669Z · 109 tracked commitments
 
 ## Needs attention
 
@@ -145,7 +145,7 @@ Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:09:47.487Z",
+  "updatedAt": "2026-10-30T04:10:59.669Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2938,7 +2938,7 @@ Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
       "nextAction": "Submit registered verification profile",
       "acceptance": "Exactly one existing-queue job prints FAAI_CLOUD_BOARD_ACER_OK with exit 0; independent parent review required",
       "checkpoint": "Current setup run",
-      "revision": 5,
+      "revision": 6,
       "history": [
         {
           "opId": "cloud-acer-test:intake",
@@ -2979,9 +2979,17 @@ Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
           "time": "2026-10-30T04:09:47.487Z",
           "state": "needs_review",
           "evidence": "Queue job a63e47af-60f9-48a7-b205-b94b25c163dc; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\a63e47af-60f9-48a7-b205-b94b25c163dc.log"
+        },
+        {
+          "opId": "receipt:89065920-f87e-40ea-86aa-011e029242bb:a63e47af-60f9-48a7-b205-b94b25c163dc",
+          "type": "receipt",
+          "actor": "Acer reconciler",
+          "time": "2026-10-30T04:10:59.669Z",
+          "state": "needs_review",
+          "evidence": "Matched queue attempt token and exact command digest"
         }
       ],
-      "updatedAt": "2026-10-30T04:09:47.487Z",
+      "updatedAt": "2026-10-30T04:10:59.669Z",
       "authorization": "Founder explicitly authorized workflow completion and this harmless verification",
       "executionRequest": {
         "profile": "verify-workflow",
@@ -2999,7 +3007,7 @@ Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
         "claimedAt": "2026-10-30T04:08:47.842Z",
         "heartbeatAt": "2026-10-30T04:08:47.842Z",
         "expiresAt": "2026-10-30T04:38:47.842Z",
-        "receipt": null,
+        "receipt": "a63e47af-60f9-48a7-b205-b94b25c163dc",
         "finishedAt": "2026-10-30T04:09:47.487Z"
       },
       "evidence": "Queue job a63e47af-60f9-48a7-b205-b94b25c163dc; state needs_review; exit 0; log D:\\FA-ai-Labs\\operations\\jobs\\a63e47af-60f9-48a7-b205-b94b25c163dc.log"
@@ -3200,6 +3208,14 @@ Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
         "state": "needs_review",
         "revision": 5
       }
+    },
+    "receipt:89065920-f87e-40ea-86aa-011e029242bb:a63e47af-60f9-48a7-b205-b94b25c163dc": {
+      "digest": "be76d8e60319e28ebd3f668b76405afb20245eacad819f88714f582b0022156e",
+      "result": {
+        "taskId": "SETUP-003",
+        "state": "needs_review",
+        "revision": 6
+      }
     }
   },
   "events": [
@@ -3369,6 +3385,13 @@ Updated: 2026-10-30T04:09:47.487Z · 109 tracked commitments
       "taskId": "SETUP-003",
       "type": "finish",
       "time": "2026-10-30T04:09:47.487Z",
+      "actor": "Acer reconciler"
+    },
+    {
+      "opId": "receipt:89065920-f87e-40ea-86aa-011e029242bb:a63e47af-60f9-48a7-b205-b94b25c163dc",
+      "taskId": "SETUP-003",
+      "type": "receipt",
+      "time": "2026-10-30T04:10:59.669Z",
       "actor": "Acer reconciler"
     }
   ]
