@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
+Updated: 2026-10-30T06:01:51.893Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -28,7 +28,6 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-| DEMO-001 | Northstar Ceramics sample: brief to delivery | blocked | ChatGPT | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | blocked | ChatGPT / Grok QA | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
 | DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | On explicit user resume: resolve normal Codex worktree write gate, build and independently test; Alfred reconciles actual QA/Client Support recipient receipts before delivery. | Externally blocked; hourly follow-up PAUSED; no automatic retry |
 
@@ -36,6 +35,7 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
+| DEMO-001 | Northstar Ceramics sample: brief to delivery | ready | ChatGPT | Supervise resumed build, then independent QA and Alfred delivery handoff | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | ready | ChatGPT / Codex CLI | Submit registered v2 sample-only profile through existing bridge; one executor | Wait for explicit user resume after normal CLI write access is available |
 
 ## Captured for triage
@@ -151,7 +151,7 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T06:01:48.772Z",
+  "updatedAt": "2026-10-30T06:01:51.893Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3201,11 +3201,11 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
       "source": "Founder authorized full sample client workflow, 30 Oct 2026; control/evidence/demo-001/BRIEF.md; synthetic data, no spending, website freeze",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "blocked",
-      "nextAction": "Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved.",
-      "acceptance": "",
+      "state": "ready",
+      "nextAction": "Supervise resumed build, then independent QA and Alfred delivery handoff",
+      "acceptance": "All A1-A9 and actual agent/queue/review/handoff evidence complete; no production change or spend",
       "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001",
@@ -3222,10 +3222,19 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
           "time": "2026-10-30T05:45:07.437Z",
           "state": "blocked",
           "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
+        },
+        {
+          "opId": "demo001:overall:resume",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T06:01:51.893Z",
+          "state": "ready",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T05:45:07.437Z",
-      "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
+      "updatedAt": "2026-10-30T06:01:51.893Z",
+      "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md.",
+      "authorization": "Founder explicitly: Allow Codex workspace-write for the Northstar sample only and resume DEMO-001. Keep security controls enabled, spend nothing, and leave the final website untouched. 30 October 2026."
     },
     {
       "id": "DEMO-001-DESIGN",
@@ -4062,6 +4071,14 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
         "state": "ready",
         "revision": 12
       }
+    },
+    "demo001:overall:resume": {
+      "digest": "2812d3953ca8fa8fd5263ef9cc85a88886c6069fcb4c2e1c2c3072b450ec099c",
+      "result": {
+        "taskId": "DEMO-001",
+        "state": "ready",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -4518,6 +4535,13 @@ Updated: 2026-10-30T06:01:48.772Z · 115 tracked commitments
       "taskId": "DEMO-001-BUILD",
       "type": "request_execution",
       "time": "2026-10-30T06:01:48.772Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:overall:resume",
+      "taskId": "DEMO-001",
+      "type": "ready",
+      "time": "2026-10-30T06:01:51.893Z",
       "actor": "ChatGPT"
     }
   ]
