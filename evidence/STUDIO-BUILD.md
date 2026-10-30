@@ -22,4 +22,12 @@ Date: 30 October 2026. Task: STUDIO-001. Scope: researched skills and reusable r
 
 ## Adoption receipts
 
-The published source revision and actual cloud/Alfred read acknowledgments will be recorded here after the handoff. Do not infer adoption from package creation alone.
+Source implementation: 3f0eba1; cross-platform hash attributes: bee2924f7bb19ef6ae1e98c652aa7f7ee28a4337, pushed to the existing private main branch. Subsequent evidence/board commits do not change that skill version.
+
+At 10:14 IST the existing Main Cloud Coordinator acknowledged fetching all six requested files through its GitHub connector at bee2924f7bb19ef6ae1e98c652aa7f7ee28a4337: STUDIO.md, the agents/services/capabilities manifests and the orchestration/business-discovery SKILL.md files. It explicitly adopted faai-studio-orchestration v1.0.0 and faai-business-discovery v1.0.0 for future assigned studio-head work, preserving ownership and all gates. It correctly labelled local test results as reported rather than rerun in cloud. Screenshot: studio-cloud-adoption.png. Canonical chat: https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e.
+
+Alfred received the same versioned source/queue/website handoff at 10:14:48 IST and was observed routing an internal instruction-only message to seven existing bots at 10:15:36. Read/save and downstream adoption receipts are recorded separately below when available; delivery alone is not completion.
+
+At 10:16:13 IST Alfred confirmed reading STUDIO.md, BRIDGE.md, agents.json and both assigned v1.0.0 skills, adopting them for delivery-ops and saving source paths/commit, role map, cloud coordinator link and frozen website baseline in durable memory. He read the live SETUP-003 board result and corrected his older unverified-cloud note. services.json/capabilities.json were initially truncated, so a bounded reread was requested. Eight internal messages were delivered; at that instant downstream adoption was pending. Engineering Lead's subsequent visible conversation preview explicitly confirms reading the five assigned engineering/orchestration/quality guides at bee2924.
+
+Alfred identified the old Paid Media bot as retired and merged into social media manager. The paid-media role now points to that existing successor; no bot was created. Other agents may lack direct Acer file access, so Alfred is instructed to deliver exact role-scoped skill text through existing internal messages, with source/version receipts, rather than change gates or claim shared native discovery.

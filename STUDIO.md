@@ -14,7 +14,7 @@ ChatGPT leads the studio. Alfred coordinates delivery and alternate intake. Exis
 | Automation engineer | Engineering Lead through Codex/Claude | Reliable integrations, retries and recovery |
 | Applied AI engineer | Engineering Lead with Research | Evaluated AI systems, cost/latency and failure handling |
 | Instagram lead | social media manager | Organic strategy, content packs and authorized publishing |
-| Paid media | Paid Media | Budgeted Meta tests, tracking and campaign decisions |
+| Paid media | social media manager (retired Paid Media bot's successor) | Budgeted Meta tests, tracking and campaign decisions |
 | Growth analyst | CRM Operations Manager | Reconciled performance and business outcomes |
 | Quality lead | QA | Independent acceptance and release evidence |
 | Client success | Client Support | Handover, training, support and owned follow-up |
