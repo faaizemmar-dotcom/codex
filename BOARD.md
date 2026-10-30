@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
+Updated: 2026-10-30T05:50:20.664Z · 115 tracked commitments
 
 ## Needs attention
 
@@ -31,7 +31,7 @@ Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
 | DEMO-001 | Northstar Ceramics sample: brief to delivery | blocked | ChatGPT | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
 | DEMO-001-BUILD | One Codex CLI implementation through Acer queue | interrupted | ChatGPT / Codex CLI | Externally blocked: founder must enable normal Codex CLI write access for only the sample worktree; then explicitly resume with a new reviewed profile/request after reconciliation. No automatic retry or permission change. | Wait for explicit user resume after normal CLI write access is available |
 | DEMO-001-QA | Independent acceptance A1-A9 and recovery verification | blocked | ChatGPT / Grok QA | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
-| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved. | Current supervised demo; no periodic automation |
+| DEMO-001-HANDOFF | Alfred client-success delivery pack and final receipts | blocked | Alfred | On explicit user resume: resolve normal Codex worktree write gate, build and independently test; Alfred reconciles actual QA/Client Support recipient receipts before delivery. | Externally blocked; hourly follow-up PAUSED; no automatic retry |
 
 ## Captured for triage
 
@@ -146,7 +146,7 @@ Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T05:45:13.323Z",
+  "updatedAt": "2026-10-30T05:50:20.664Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3471,10 +3471,10 @@ Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
       "owner": "Alfred",
       "workKind": "technical",
       "state": "blocked",
-      "nextAction": "Waiting on DEMO-001-BUILD normal CLI write access; no app exists, no QA/delivery pass. Resume explicitly after permission gate is resolved.",
+      "nextAction": "On explicit user resume: resolve normal Codex worktree write gate, build and independently test; Alfred reconciles actual QA/Client Support recipient receipts before delivery.",
       "acceptance": "",
-      "checkpoint": "Current supervised demo; no periodic automation",
-      "revision": 2,
+      "checkpoint": "Externally blocked; hourly follow-up PAUSED; no automatic retry",
+      "revision": 3,
       "history": [
         {
           "opId": "demo001:intake:DEMO-001-HANDOFF",
@@ -3491,9 +3491,17 @@ Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
           "time": "2026-10-30T05:45:13.323Z",
           "state": "blocked",
           "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
+        },
+        {
+          "opId": "demo001:handoff:blocked-receipts",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T05:50:20.664Z",
+          "state": "blocked",
+          "evidence": "Final report control commit 2b61344; Alfred saved sample source 02a7b9e, paths and queue blocker 11:16:43 IST; cloud readback 11:17. Client Support recipient reply not observed; QA failure-handoff reply pending direct verification. No delivery or timers."
         }
       ],
-      "updatedAt": "2026-10-30T05:45:13.323Z",
+      "updatedAt": "2026-10-30T05:50:20.664Z",
       "evidence": "Actual Codex queue job 5cc28d4b-f64d-4993-abcd-eebf53a6cf6f exited 0 but explicitly reports filesystem read-only and approval never; no implementation/test/commit. CODEX-RESULT.md is a CLI result artifact only. PID 15244 absent after finished 2026-10-30T05:43:56Z. Duplicate dispatch returned reused=true and the same receipt; exactly one job exists. See evidence/demo-001/WORKFLOW-RESULT.md."
     }
   ],
@@ -3999,6 +4007,14 @@ Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
         "state": "blocked",
         "revision": 2
       }
+    },
+    "demo001:handoff:blocked-receipts": {
+      "digest": "d8f8c4856cc7b7c0646de25d229498323d78456aafe96efdf8e032f1465efc69",
+      "result": {
+        "taskId": "DEMO-001-HANDOFF",
+        "state": "blocked",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -4434,6 +4450,13 @@ Updated: 2026-10-30T05:45:13.323Z · 115 tracked commitments
       "taskId": "DEMO-001-HANDOFF",
       "type": "block",
       "time": "2026-10-30T05:45:13.323Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "demo001:handoff:blocked-receipts",
+      "taskId": "DEMO-001-HANDOFF",
+      "type": "note",
+      "time": "2026-10-30T05:50:20.664Z",
       "actor": "ChatGPT"
     }
   ]
