@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:16.509Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -125,7 +125,7 @@ Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
 | RT-03 | Team pending-tasks check | paused | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-04 | Restructuring checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
 | RT-05 | Terminal checkpoint | done | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-| AUD-04 | Reconcile ChatGPT decisions | done | ChatGPT | Apply founder decisions and inventory corrections | Next coordinator review; do not silently close |
+| AUD-04 | Reconcile ChatGPT decisions | done | ChatGPT | Use the shared protocol; retain historical source record | On the next assigned brief |
 | SETUP-001 | Verify shared board to Acer handoff and duplicate prevention | done | ChatGPT | Dispatch installed Node with a harmless output command | This setup run |
 
 ## Source coverage
@@ -138,7 +138,7 @@ Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:13.518Z",
+  "updatedAt": "2026-10-30T04:00:16.509Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2688,10 +2688,10 @@ Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
       "owner": "ChatGPT",
       "workKind": "technical",
       "state": "done",
-      "nextAction": "Apply founder decisions and inventory corrections",
-      "checkpoint": "Next coordinator review; do not silently close",
+      "nextAction": "Use the shared protocol; retain historical source record",
+      "checkpoint": "On the next assigned brief",
       "acceptance": "Evidence specified in PLAN-INVENTORY-REVIEW.md",
-      "revision": 2,
+      "revision": 3,
       "history": [
         {
           "opId": "setup-progress-v1:AUD-04:submit_evidence",
@@ -2708,10 +2708,18 @@ Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
           "time": "2026-10-30T04:00:13.518Z",
           "state": "done",
           "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit."
+        },
+        {
+          "opId": "setup-progress-v1:AUD-04:note",
+          "type": "note",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:16.509Z",
+          "state": "done",
+          "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit."
         }
       ],
       "evidence": "Founder decisions and all review corrections are preserved in evidence/DESIGN-DECISIONS.md, evidence/PLAN-INVENTORY-REVIEW.md, AGENTS.md, COORDINATOR.md and RUNBOOK.md. Website freeze and Grok design ownership are explicit.",
-      "updatedAt": "2026-10-30T04:00:13.518Z",
+      "updatedAt": "2026-10-30T04:00:16.509Z",
       "review": {
         "by": "ChatGPT",
         "passed": true,
@@ -2917,6 +2925,14 @@ Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
         "state": "done",
         "revision": 2
       }
+    },
+    "setup-progress-v1:AUD-04:note": {
+      "digest": "70f14e8eb5c99909dca56c5da53b176cc44a7a23fbe538b839b8f7b3fa17ea37",
+      "result": {
+        "taskId": "AUD-04",
+        "state": "done",
+        "revision": 3
+      }
     }
   },
   "events": [
@@ -2995,6 +3011,13 @@ Updated: 2026-10-30T04:00:13.518Z · 107 tracked commitments
       "taskId": "AUD-04",
       "type": "review",
       "time": "2026-10-30T04:00:13.518Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:AUD-04:note",
+      "taskId": "AUD-04",
+      "type": "note",
+      "time": "2026-10-30T04:00:16.509Z",
       "actor": "ChatGPT"
     }
   ]
