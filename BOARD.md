@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
+Updated: 2026-10-30T04:04:18.420Z · 108 tracked commitments
 
 ## Needs attention
 
@@ -33,7 +33,7 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
-| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | claimed | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
+| SETUP-002 | Bootstrap and verify the main Codex Cloud coordinator | running | ChatGPT | Read-only coordinator bootstrap and capability audit | Current setup run |
 
 ## Captured for triage
 
@@ -144,7 +144,7 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:03:18.957Z",
+  "updatedAt": "2026-10-30T04:04:18.420Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -2867,11 +2867,11 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
       "source": "Founder request to create main cloud agent; browser submission 30 October 2026",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "claimed",
+      "state": "running",
       "nextAction": "Read-only coordinator bootstrap and capability audit",
       "acceptance": "Actual cloud chat ID; repository checkout, protocol tests and live-board capability evidence; exact blockers recorded",
       "checkpoint": "Current setup run",
-      "revision": 4,
+      "revision": 5,
       "history": [
         {
           "opId": "setup-progress-v1:SETUP-002:intake",
@@ -2904,9 +2904,17 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
           "time": "2026-10-30T04:03:18.957Z",
           "state": "claimed",
           "evidence": "Canonical cloud chat 01a18af6-788b-72b2-a76c-2e1d17c6505e (parent-confirmed), existing cloud claim token e2aab0cd-0749-46d9-833a-e3fd799cbd4a. Bounded cloud audit: Linux x86_64, /workspace, Node v24.19.0; repository files fetched through supported GitHub connector at commit 5dc853219774ffdcdd327a8e1f25587bec3ef5c1. node --test tests/*.test.cjs passed; node --test --test-isolation=none --test-reporter=spec tests/*.test.cjs confirmed 15 passed, 0 failed. Live BOARD.md connector read succeeded with 108 commitments; SETUP-001 recorded done. Shell git clone failed connecting to proxy:8080; node board.cjs show failed spawnSync gh EPERM. Supported route is GitHub connector plus parent-chat-mediated Alfred/Acer handoff; direct cloud-to-Acer/Alfred transport, automatic routing, task listing and perpetual operation are unverified. No historical business execution, website/gate/queue/tool/timer changes or external messages. This authorized board-only note uses a freshly fetched content SHA and the shared board-core.cjs."
+        },
+        {
+          "opId": "setup-002:cloud-receipt",
+          "type": "start",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:04:18.420Z",
+          "state": "running",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:03:18.957Z",
+      "updatedAt": "2026-10-30T04:04:18.420Z",
       "authorization": "Founder explicitly requested main Codex Cloud coordinator and completion of workflow",
       "attempt": {
         "token": "e2aab0cd-0749-46d9-833a-e3fd799cbd4a",
@@ -2916,7 +2924,7 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
         "claimedAt": "2026-10-30T04:00:31.370Z",
         "heartbeatAt": "2026-10-30T04:00:31.370Z",
         "expiresAt": "2026-10-30T04:30:31.370Z",
-        "receipt": null
+        "receipt": "https://chatgpt.com/local/01a18af6-788b-72b2-a76c-2e1d17c6505e"
       }
     }
   ],
@@ -3066,6 +3074,14 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
         "state": "claimed",
         "revision": 4
       }
+    },
+    "setup-002:cloud-receipt": {
+      "digest": "f8d69f0cf716c1391da5a11b032edf6a6844b6038df4e9e59aa2bc8215744d57",
+      "result": {
+        "taskId": "SETUP-002",
+        "state": "running",
+        "revision": 5
+      }
     }
   },
   "events": [
@@ -3194,6 +3210,13 @@ Updated: 2026-10-30T04:03:18.957Z · 108 tracked commitments
       "type": "note",
       "time": "2026-10-30T04:03:18.957Z",
       "actor": "Main Cloud Coordinator"
+    },
+    {
+      "opId": "setup-002:cloud-receipt",
+      "taskId": "SETUP-002",
+      "type": "start",
+      "time": "2026-10-30T04:04:18.420Z",
+      "actor": "ChatGPT"
     }
   ]
 }
