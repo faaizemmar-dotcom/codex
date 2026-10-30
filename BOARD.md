@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
+Updated: 2026-10-30T04:00:04.466Z · 107 tracked commitments
 
 ## Needs attention
 
@@ -28,12 +28,6 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
-
-## Ready and in progress
-
-| ID | Work | State | Owner | Next action | Checkpoint |
-|---|---|---|---|---|---|
-| ARCH-04 | One shared online task board | needs_review | UNKNOWN (no owner assigned) | Design/spec | UNKNOWN |
 
 ## Captured for triage
 
@@ -93,6 +87,7 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
 
 | ID | Work | State | Owner | Next action | Checkpoint |
 |---|---|---|---|---|---|
+| ARCH-04 | One shared online task board | done | UNKNOWN (no owner assigned) | Design/spec | UNKNOWN |
 | WEB-02 | Preview 436b595b, rollback beffe7d0 | done | Website Ops | — | 29 Oct 1:30 PM |
 | WEB-03 | Local git baseline @ 850645359161… + review worktree | done | Faaiz/ChatGPT | — | 30 Oct |
 | WEB-04 | Old "no git repo" blocker | superseded | — | — | — |
@@ -143,7 +138,7 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:00:01.222Z",
+  "updatedAt": "2026-10-30T04:00:04.466Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -226,13 +221,13 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
       "source": "t79u",
       "owner": "UNKNOWN (no owner assigned)",
       "workKind": "unclassified",
-      "state": "needs_review",
+      "state": "done",
       "reportedStatus": "blocked: approved direction, NOT implemented",
       "verification": "Imported report; see source and corrections",
       "nextAction": "Design/spec",
       "checkpoint": "UNKNOWN",
       "acceptance": "",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "setup-progress-v1:ARCH-04:submit_evidence",
@@ -240,6 +235,14 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
           "actor": "ChatGPT",
           "time": "2026-10-30T04:00:01.222Z",
           "state": "needs_review",
+          "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST."
+        },
+        {
+          "opId": "setup-progress-v1:ARCH-04:review",
+          "type": "review",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:00:04.466Z",
+          "state": "done",
           "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST."
         }
       ],
@@ -254,7 +257,13 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
         "Checkpoint (IST)": "UNKNOWN"
       },
       "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST.",
-      "updatedAt": "2026-10-30T04:00:01.222Z"
+      "updatedAt": "2026-10-30T04:00:04.466Z",
+      "review": {
+        "by": "ChatGPT",
+        "passed": true,
+        "evidence": "Private shared board published at https://github.com/faaizemmar-dotcom/codex/blob/main/BOARD.md. Actual conditional writes, one board-to-Acer execution and duplicate dispatch replay passed SETUP-001. Alfred confirmed live read and saved the protocol at 09:23+ IST.",
+        "time": "2026-10-30T04:00:04.466Z"
+      }
     },
     {
       "id": "ARCH-05",
@@ -2843,6 +2852,14 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
         "state": "needs_review",
         "revision": 1
       }
+    },
+    "setup-progress-v1:ARCH-04:review": {
+      "digest": "15ebfef2b10f0e609432310a6c70fa9d413cc36674cac3bb9dc935accb3e34f6",
+      "result": {
+        "taskId": "ARCH-04",
+        "state": "done",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -2893,6 +2910,13 @@ Updated: 2026-10-30T04:00:01.222Z · 107 tracked commitments
       "taskId": "ARCH-04",
       "type": "submit_evidence",
       "time": "2026-10-30T04:00:01.222Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "setup-progress-v1:ARCH-04:review",
+      "taskId": "ARCH-04",
+      "type": "review",
+      "time": "2026-10-30T04:00:04.466Z",
       "actor": "ChatGPT"
     }
   ]
