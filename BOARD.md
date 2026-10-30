@@ -4,7 +4,7 @@ ChatGPT heads coordination · Alfred coordinates operations · Grok owns design 
 
 This file is the authoritative online record. Use board.cjs for updates; local copies are snapshots. Imported statuses remain reports until independently verified.
 
-Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
+Updated: 2026-10-30T04:24:08.560Z · 110 tracked commitments
 
 ## Needs attention
 
@@ -28,6 +28,12 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
 | AGT-01 | 8-agent core | blocked | Alfred | Faaiz | UNKNOWN |
 | AGT-02 | Hide 5 merged bots; delete retired bots | blocked | Faaiz | Founder | UNKNOWN |
 | INFRA-07 | Shared online board | blocked | ChatGPT (triage) | Reconcile source before execution | Next coordinator review |
+
+## Ready and in progress
+
+| ID | Work | State | Owner | Next action | Checkpoint |
+|---|---|---|---|---|---|
+| STUDIO-001 | Research and build AI-studio agent skills and role bindings | ready | ChatGPT | Research and build portable skills without changing website, gates or queue | This build; precise external blockers remain visible |
 
 ## Captured for triage
 
@@ -80,7 +86,6 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
 | AUD-02 | Review Ops Support and Build Desk rooms | captured | ChatGPT | Alfred obtains room identities and coverage | Next coordinator review; do not silently close |
 | AUD-03 | Verify enabled-now routines | captured | ChatGPT | Alfred reports supported state evidence | Next coordinator review; do not silently close |
 | AUD-05 | Resolve owners and evidence conflicts | captured | ChatGPT | Assign Remember owner; reconcile CRM counts and WO-4 evidence | Next coordinator review; do not silently close |
-| STUDIO-001 | Research and build AI-studio agent skills and role bindings | captured | ChatGPT | Triage | This build; precise external blockers remain visible |
 
 ## Paused or closed
 
@@ -141,7 +146,7 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
 ```json
 {
   "schema": 1,
-  "updatedAt": "2026-10-30T04:24:05.647Z",
+  "updatedAt": "2026-10-30T04:24:08.560Z",
   "tasks": [
     {
       "id": "ARCH-01",
@@ -3093,11 +3098,11 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
       "source": "Founder request 30 October 2026: engineering-suite-research, CrewAI skills, apps/websites/automations/AI/Instagram-Meta",
       "owner": "ChatGPT",
       "workKind": "technical",
-      "state": "captured",
-      "nextAction": "Triage",
-      "acceptance": "",
+      "state": "ready",
+      "nextAction": "Research and build portable skills without changing website, gates or queue",
+      "acceptance": "Primary-source research; validated reusable skills; existing-role mappings; runtime capability checks; routing and handoff tests; cloud/Alfred adoption or precise blockers",
       "checkpoint": "This build; precise external blockers remain visible",
-      "revision": 1,
+      "revision": 2,
       "history": [
         {
           "opId": "studio001:intake",
@@ -3106,9 +3111,18 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
           "time": "2026-10-30T04:24:05.647Z",
           "state": "captured",
           "evidence": null
+        },
+        {
+          "opId": "studio001:ready",
+          "type": "ready",
+          "actor": "ChatGPT",
+          "time": "2026-10-30T04:24:08.560Z",
+          "state": "ready",
+          "evidence": null
         }
       ],
-      "updatedAt": "2026-10-30T04:24:05.647Z"
+      "updatedAt": "2026-10-30T04:24:08.560Z",
+      "authorization": "Founder explicitly requested research then final build"
     }
   ],
   "operations": {
@@ -3378,6 +3392,14 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
         "state": "captured",
         "revision": 1
       }
+    },
+    "studio001:ready": {
+      "digest": "c8bbacc19a0f435f41797c1f4d448a1a0453bc46a752831b164dc1c1f3c4c27e",
+      "result": {
+        "taskId": "STUDIO-001",
+        "state": "ready",
+        "revision": 2
+      }
     }
   },
   "events": [
@@ -3610,6 +3632,13 @@ Updated: 2026-10-30T04:24:05.647Z · 110 tracked commitments
       "taskId": "STUDIO-001",
       "type": "intake",
       "time": "2026-10-30T04:24:05.647Z",
+      "actor": "ChatGPT"
+    },
+    {
+      "opId": "studio001:ready",
+      "taskId": "STUDIO-001",
+      "type": "ready",
+      "time": "2026-10-30T04:24:08.560Z",
       "actor": "ChatGPT"
     }
   ]
