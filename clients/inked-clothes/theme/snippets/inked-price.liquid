@@ -1,0 +1,22 @@
+{%- comment -%}
+  Renders a product or variant price.
+  Accepts: product (required), variant (optional)
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign on_sale = false
+  if target.compare_at_price > target.price
+    assign on_sale = true
+  endif
+-%}
+<span class="ink-visually-hidden">{{ 'inked.product.price' | t }}</span>
+{%- if product.price_varies and variant == blank -%}
+  {%- assign min_price = product.price_min | money -%}
+  <span>{{ 'inked.product.from_price' | t: price: min_price }}</span>
+{%- else -%}
+  <span>{{ target.price | money }}</span>
+{%- endif -%}
+{%- if on_sale -%}
+  <span class="ink-visually-hidden">{{ 'inked.product.regular_price' | t }}</span>
+  <s>{{ target.compare_at_price | money }}</s>
+{%- endif -%}

@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "inked-main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": { "show_vendor": true } },
+        "price": { "type": "price", "settings": { "tax_note": "Inclusive of all taxes" } },
+        "siblings": { "type": "siblings", "settings": { "label": "Colour" } },
+        "buy": { "type": "buy", "settings": { "show_quantity": true, "show_dynamic_checkout": true } },
+        "cod": { "type": "text", "settings": { "text": "<p>Cash on delivery available across India.</p>" } },
+        "description": { "type": "description" },
+        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "content": "<p>Add your shipping times and returns policy here, or pick a page.</p>" } },
+        "care": { "type": "collapsible", "settings": { "heading": "Size & care", "content": "<p>Add the size chart and wash care here.</p>" } }
+      },
+      "block_order": ["title", "price", "siblings", "buy", "cod", "description", "shipping", "care"],
+      "settings": { "show_hanger": true, "color_bg": "#0a0a0a", "color_fg": "#f4f4ef", "color_accent": "#c8ff00" }
+    }
+  },
+  "order": ["main"]
+}

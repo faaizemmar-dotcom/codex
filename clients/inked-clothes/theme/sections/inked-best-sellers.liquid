@@ -1,0 +1,78 @@
+{{ 'inked.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign source = section.settings.collection
+  assign limit = section.settings.limit
+-%}
+
+<section
+  class="ink ink-best"
+  style="--ink-bg: {{ section.settings.color_bg }}; --ink-fg: {{ section.settings.color_fg }}; --ink-accent: {{ section.settings.color_accent }}; --cols: {{ section.settings.columns }};"
+  aria-labelledby="InkBest-{{ section.id }}"
+>
+  <div class="ink-section-head">
+    <h2 class="ink-heading" id="InkBest-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- if section.settings.link_label != blank and source != blank -%}
+      <a href="{{ source.url }}?sort_by=best-selling">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+
+  <ul class="ink-best__grid" role="list" style="list-style: none; margin: 0; padding: 0;">
+    {%- if source != blank and source.products_count > 0 -%}
+      {%- for product in source.products limit: limit -%}
+        <li>
+          <a class="ink-card" href="{{ product.url }}">
+            <div class="ink-card__media">
+              {%- if section.settings.show_rank -%}
+                <span class="ink-card__rank">#{{ forloop.index }}</span>
+              {%- endif -%}
+              {%- unless product.available -%}
+                <span class="ink-card__sold">{{ 'inked.product.sold_out' | t }}</span>
+              {%- endunless -%}
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: product.title }}
+                {%- if product.images.size > 1 -%}
+                  {{ product.images[1] | image_url: width: 900 | image_tag: loading: 'lazy', class: 'is-alt', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: '' }}
+                {%- endif -%}
+              {%- else -%}
+                {{ 'product-apparel-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="ink-card__meta">
+              <h3 class="ink-card__title">{{ product.title }}</h3>
+              <div class="ink-price">{% render 'inked-price', product: product %}</div>
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        <li class="ink-card">
+          <div class="ink-card__media">{{ 'product-apparel-' | append: i | placeholder_svg_tag }}</div>
+          <div class="ink-card__meta"><p class="ink-card__title">{{ 'inked.general.pick_collection' | t }}</p></div>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Inked: best sellers",
+  "tag": "div",
+  "class": "section-inked-best",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best Sellers" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Pick a collection whose sort order is set to Best selling in Shopify admin. The order fills itself as orders come in." },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_rank", "label": "Show rank badge", "default": true },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#0a0a0a" },
+    { "type": "color", "id": "color_fg", "label": "Text", "default": "#f4f4ef" },
+    { "type": "color", "id": "color_accent", "label": "Accent", "default": "#c8ff00" }
+  ],
+  "presets": [{ "name": "Inked: best sellers" }]
+}
+{% endschema %}

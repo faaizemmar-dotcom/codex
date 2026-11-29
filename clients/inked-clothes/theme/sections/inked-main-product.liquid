@@ -1,0 +1,213 @@
+{{ 'inked.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'inked.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign featured_id = current.featured_media.id | default: product.featured_media.id
+  assign colour_words = 'color,colour,colours,colors'
+  assign siblings = product.metafields.custom.colour_siblings.value
+-%}
+
+<ink-product
+  class="ink ink-pdp"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-text-add="{{ 'inked.product.add_to_cart' | t | escape }}"
+  data-text-sold-out="{{ 'inked.product.sold_out' | t | escape }}"
+  data-text-unavailable="{{ 'inked.product.unavailable' | t | escape }}"
+  style="--ink-bg: {{ section.settings.color_bg }}; --ink-fg: {{ section.settings.color_fg }}; --ink-accent: {{ section.settings.color_accent }};"
+>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+
+  <div class="ink-pdp__grid">
+    {%- comment -%} Gallery {%- endcomment -%}
+    <div class="ink-pdp__gallery">
+      <div class="ink-pdp__stage{% if section.settings.show_hanger %} has-hanger{% endif %}">
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <div class="ink-pdp__slide{% if media.id == featured_id %} is-active{% endif %}" data-media-id="{{ media.id }}">
+              {%- assign loading = 'lazy' -%}
+              {%- if media.id == featured_id -%}{%- assign loading = 'eager' -%}{%- endif -%}
+              {{ media | image_url: width: 1600 | image_tag: loading: loading, sizes: '(min-width: 990px) 56vw, 100vw', widths: '500, 800, 1100, 1600', alt: media.alt }}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="ink-pdp__slide is-active">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="ink-pdp__thumbs" role="list">
+          {%- for media in product.media -%}
+            {%- if media.media_type == 'image' -%}
+              <button type="button" role="listitem" data-thumb="{{ media.id }}" aria-current="{% if media.id == featured_id %}true{% else %}false{% endif %}" aria-label="{{ 'inked.product.show_image' | t: index: forloop.index }}">
+                {{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Info {%- endcomment -%}
+    <div class="ink-pdp__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <div class="ink-pdp__title-wrap" {{ block.shopify_attributes }}>
+              {%- if block.settings.show_vendor -%}<p class="ink-pdp__vendor">{{ product.vendor }}</p>{%- endif -%}
+              <h1 class="ink-heading ink-pdp__title">{{ product.title }}</h1>
+            </div>
+
+          {%- when 'price' -%}
+            <div {{ block.shopify_attributes }}>
+              <div class="ink-price" data-price>{% render 'inked-price', product: product, variant: current %}</div>
+              {%- if block.settings.tax_note != blank -%}<p class="ink-sub" style="font-size: 13px;">{{ block.settings.tax_note }}</p>{%- endif -%}
+            </div>
+
+          {%- when 'siblings' -%}
+            {%- if siblings != blank -%}
+              <div class="ink-option ink-siblings" {{ block.shopify_attributes }}>
+                <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;">{{ block.settings.label }}</p>
+                <ul class="ink-swatches" role="list">
+                  <li>
+                    <a href="{{ product.url }}" aria-current="page" aria-label="{{ product.title | escape }}">
+                      <span class="ink-swatch"><span style="--swatch: url('{{ product.featured_image | image_url: width: 120 }}');"></span></span>
+                    </a>
+                  </li>
+                  {%- for sib in siblings -%}
+                    {%- if sib.id != product.id -%}
+                      <li>
+                        <a href="{{ sib.url }}" aria-label="{{ sib.title | escape }}">
+                          <span class="ink-swatch"><span style="--swatch: url('{{ sib.featured_image | image_url: width: 120 }}');"></span></span>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+          {%- when 'buy' -%}
+            <div class="ink-buy" {{ block.shopify_attributes }}>
+              {%- assign form_id = 'InkProductForm-' | append: section.id -%}
+              {%- form 'product', product, id: form_id, novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ current.id }}">
+
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    {%- assign option_name = option.name | downcase -%}
+                    {%- assign is_colour = false -%}
+                    {%- if colour_words contains option_name -%}{%- assign is_colour = true -%}{%- endif -%}
+                    <fieldset class="ink-option" data-option-index="{{ forloop.index0 }}" style="margin-bottom: 22px;">
+                      <legend>{{ option.name }}<span data-selected-value>{{ option.selected_value }}</span></legend>
+                      <div class="ink-option__values">
+                        {%- for value in option.values -%}
+                          {%- assign input_id = section.id | append: '-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0 -%}
+                          <input type="radio" id="{{ input_id }}" name="ink-option-{{ section.id }}-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                          {%- if is_colour -%}
+                            {%- liquid
+                              assign swatch_style = ''
+                              if value.swatch.color
+                                assign swatch_style = '--swatch: ' | append: value.swatch.color
+                              elsif value.swatch.image
+                                assign swatch_url = value.swatch.image | image_url: width: 120
+                                assign swatch_style = "--swatch: url('" | append: swatch_url | append: "')"
+                              elsif value.variant.featured_image
+                                assign swatch_url = value.variant.featured_image | image_url: width: 120
+                                assign swatch_style = "--swatch: url('" | append: swatch_url | append: "')"
+                              endif
+                            -%}
+                            <label class="ink-swatch" for="{{ input_id }}" title="{{ value | escape }}">
+                              <span style="{{ swatch_style }}"></span>
+                              <span class="ink-visually-hidden">{{ value }}</span>
+                            </label>
+                          {%- else -%}
+                            <label class="ink-chip" for="{{ input_id }}">{{ value }}</label>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                {%- endunless -%}
+
+                {%- if block.settings.show_quantity -%}
+                  <div class="ink-qty" style="margin-bottom: 16px;">
+                    <button type="button" data-qty="-1" aria-label="{{ 'inked.product.decrease' | t }}">−</button>
+                    <label class="ink-visually-hidden" for="Qty-{{ section.id }}">{{ 'inked.product.quantity' | t }}</label>
+                    <input id="Qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+                    <button type="button" data-qty="1" aria-label="{{ 'inked.product.increase' | t }}">+</button>
+                  </div>
+                {%- endif -%}
+
+                <button type="submit" name="add" class="ink-btn" data-add {% unless current.available %}disabled{% endunless %}>
+                  <span data-add-text>
+                    {%- if current.available -%}{{ 'inked.product.add_to_cart' | t }}{%- else -%}{{ 'inked.product.sold_out' | t }}{%- endif -%}
+                  </span>
+                </button>
+                {{ form | payment_terms }}
+                {%- if block.settings.show_dynamic_checkout -%}
+                  <div style="margin-top: 12px;">{{ form | payment_button }}</div>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="ink-pdp__rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+            {%- endif -%}
+
+          {%- when 'text' -%}
+            <div class="ink-pdp__rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when 'collapsible' -%}
+            <details class="ink-acc" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.heading }}</summary>
+              <div>
+                {{ block.settings.content }}
+                {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              </div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</ink-product>
+
+{% schema %}
+{
+  "name": "Inked: product",
+  "tag": "section",
+  "class": "section-inked-product",
+  "settings": [
+    { "type": "checkbox", "id": "show_hanger", "label": "Show photo on a hanging rail", "default": true },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#0a0a0a" },
+    { "type": "color", "id": "color_fg", "label": "Text", "default": "#f4f4ef" },
+    { "type": "color", "id": "color_accent", "label": "Accent", "default": "#c8ff00" }
+  ],
+  "blocks": [
+    { "type": "title", "name": "Title", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true }
+    ] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [
+      { "type": "text", "id": "tax_note", "label": "Note under price", "default": "Inclusive of all taxes" }
+    ] },
+    { "type": "siblings", "name": "Other colours (linked products)", "limit": 1, "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Colour" },
+      { "type": "paragraph", "content": "Shows products listed in the product metafield custom.colour_siblings (list of products). Use it while each colour is still a separate product." }
+    ] },
+    { "type": "buy", "name": "Options and buy buttons", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_quantity", "label": "Show quantity", "default": true },
+      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true }
+    ] },
+    { "type": "description", "name": "Description", "limit": 1 },
+    { "type": "text", "name": "Text", "settings": [
+      { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Cash on delivery available across India.</p>" }
+    ] },
+    { "type": "collapsible", "name": "Collapsible row", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping & returns" },
+      { "type": "richtext", "id": "content", "label": "Content" },
+      { "type": "page", "id": "page", "label": "Content from page" }
+    ] }
+  ]
+}
+{% endschema %}

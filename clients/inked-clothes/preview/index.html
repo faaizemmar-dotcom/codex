@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inked Rail Preview</title>
+<link rel="stylesheet" href="../theme/assets/inked.css">
+<style>
+  :root { --font-heading-family: "Archivo Black", "Arial Black", Impact, sans-serif; }
+  html, body { margin: 0; background: #0a0a0a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mock-bar { background: #c8ff00; color: #0a0a0a; text-align: center; font: 700 12px/32px system-ui; letter-spacing: .14em; text-transform: uppercase; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="mock-bar">Local preview · sample garments and prices, not store data</div>
+<main id="app"></main>
+
+<script>
+/* Sample catalog shaped like the store's 10 products. Garments are drawn as SVG
+   stand-ins; on Shopify the real product photos are used. */
+const C = [
+  { t: 'BHARAT — Fashion Art Division', k: 'tee', c: '#2f5fb3', p: 1299 },
+  { t: 'RAVE MASTERS — Archive', k: 'tee', c: '#efefe9', p: 1299 },
+  { t: 'OFF-FORM Composition', k: 'tee', c: '#2a2a2a', p: 1299 },
+  { t: 'Inked Shirt – Black', k: 'shirt', c: '#262626', p: 1799 },
+  { t: 'Inked Striped Shirt – Dark Blue', k: 'shirt', c: '#1d2f5e', s: '#d9dfe9', p: 1699 },
+  { t: 'Inked Striped Shirt – Light Blue', k: 'shirt', c: '#9cc3e6', s: '#ffffff', p: 1699 },
+  { t: 'Inked Striped Shirt – Red', k: 'shirt', c: '#b8322c', s: '#f3e9e2', p: 1699 },
+  { t: 'Inked Signature Hoodie – Black', k: 'hoodie', c: '#2b2b2b', p: 2499 },
+  { t: 'Inked Signature Street Hoodie – Pink', k: 'hoodie', c: '#f2a6c4', p: 2499 },
+  { t: 'Inked Signature Street Hoodie – Aqua', k: 'hoodie', c: '#6fd6cf', p: 2499 },
+];
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const ch = (v) => Math.round(Math.min(255, Math.max(0, v * f))); return `rgb(${ch(n >> 16)},${ch((n >> 8) & 255)},${ch(n & 255)})`; };
+const svg = (g) => {
+  const d = shade(g.c, .78), stripes = g.s ? `<pattern id="st${g.c.slice(1)}" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="${g.c}"/><rect width="4" height="10" fill="${g.s}" opacity=".7"/></pattern>` : '';
+  const fill = g.s ? `url(#st${g.c.slice(1)})` : g.c;
+  const body = {
+    tee: `<path d="M70 30 Q100 48 130 30 L178 52 L164 96 L146 88 L146 240 L54 240 L54 88 L36 96 L22 52 Z" fill="${fill}"/><path d="M84 32 Q100 44 116 32" fill="none" stroke="${d}" stroke-width="5"/>`,
+    shirt: `<path d="M72 28 L100 46 L128 28 L176 50 L172 230 L150 236 L150 92 L148 240 L52 240 L50 92 L50 236 L28 230 L24 50 Z" fill="${fill}"/><path d="M72 28 L100 64 L128 28 M100 64 V240" fill="none" stroke="${d}" stroke-width="3"/><g fill="${d}"><circle cx="104" cy="96" r="2.5"/><circle cx="104" cy="136" r="2.5"/><circle cx="104" cy="176" r="2.5"/></g>`,
+    hoodie: `<path d="M64 40 Q100 -4 136 40 L182 62 L176 236 L152 240 L150 100 L150 244 L50 244 L50 100 L48 240 L24 236 L18 62 Z" fill="${fill}"/><path d="M76 46 Q100 86 124 46" fill="${d}"/><path d="M68 170 H132 V208 H68 Z" fill="none" stroke="${d}" stroke-width="3"/><path d="M92 74 V112 M108 74 V112" stroke="${d}" stroke-width="2.5"/>`,
+  }[g.k];
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260"><defs>${stripes}</defs>${body}</svg>`);
+};
+const money = (p) => '₹' + p.toLocaleString('en-IN') + '.00';
+const vars = (bg = '#0a0a0a') => `--ink-bg:${bg};--ink-fg:#f4f4ef;--ink-accent:#c8ff00;`;
+const spots = '14,22,24,1.4,-1,1|84,20,22,1.1,1,1|8,70,20,0.8,-1,1|90,72,26,1.6,1,3|30,86,16,0.6,-1,1|70,88,18,0.9,1,1|38,10,14,0.5,-1,1|62,8,15,0.7,1,1'.split('|').map((s) => s.split(','));
+const hanger = `<svg class="ink-garment__hanger" viewBox="0 0 120 64" aria-hidden="true"><path d="M60 4c-6 0-10 4-10 9 0 4 3 6 6 8l4 3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M60 24 8 56c-4 2-3 6 2 6h100c5 0 6-4 2-6L60 24Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+const hoodies = C.filter((g) => g.k === 'hoodie').concat(C.filter((g) => g.t.includes('Light Blue')));
+const colour = (t) => t.split('–')[1]?.trim() || '';
+
+document.getElementById('app').innerHTML = `
+<ink-cluster class="ink ink-cluster ink-cluster--cutout" style="${vars()}">
+  <div class="ink-cluster__field">
+    ${C.slice(0, 8).map((g, i) => { const s = spots[i]; return `
+    <a class="ink-cluster__item" href="#rail" style="--x:${s[0]}%;--y:${s[1]}%;--s:${s[2]};--z:${s[5]};--dur:${(i + 1) % 3 + 6}s;--delay:-${i + 1}.3s;">
+      <div class="ink-cluster__drift" data-depth="${s[3]}" data-dir="${s[4]}"><div class="ink-cluster__float"><img src="${svg(g)}" alt="${g.t}"></div></div>
+    </a>`; }).join('')}
+  </div>
+  <div class="ink-cluster__scrim"></div>
+  <div class="ink-cluster__copy">
+    <h1 class="ink-heading">Wear the <em>ink.</em></h1>
+    <div class="ink-sub"><p>Graphic tees, shirts and hoodies made in India. Small drops, no restocks.</p></div>
+    <a class="ink-btn" href="#rail">Shop the rail</a>
+  </div>
+  <p class="ink-cluster__hint">Scroll</p>
+</ink-cluster>
+
+<section class="ink ink-best" style="${vars()}--cols:4;">
+  <div class="ink-section-head"><h2 class="ink-heading">Best Sellers</h2><a href="#">View all</a></div>
+  <ul class="ink-best__grid" role="list" style="list-style:none;margin:0;padding:0;">
+    ${[C[5], C[2], C[7], C[0]].map((g, i) => `
+    <li><a class="ink-card" href="#">
+      <div class="ink-card__media" style="background:#1a1a1a"><span class="ink-card__rank">#${i + 1}</span><img src="${svg(g)}" alt="${g.t}" style="object-fit:contain;padding:12%"></div>
+      <div class="ink-card__meta"><h3 class="ink-card__title">${g.t}</h3><div class="ink-price"><span>${money(g.p)}</span></div></div>
+    </a></li>`).join('')}
+  </ul>
+</section>
+
+<ink-showcase class="ink ink-show" data-autoplay="4" style="${vars('#111111')}" role="region">
+  <div class="ink-show__ghost ink-heading" data-ghost aria-hidden="true">${hoodies[0].t}</div>
+  <div class="ink-show__grid">
+    <div class="ink-show__stage">
+      ${hoodies.map((g, i) => `<div class="ink-show__look${i ? '' : ' is-active'}" data-look data-title="${g.t}" data-colour="${colour(g.t)}" data-url="#"><img src="${svg(g)}" alt="${g.t}"><template data-price-html><span>${money(g.p)}</span></template></div>`).join('')}
+    </div>
+    <div class="ink-show__info">
+      <p class="ink-show__label">Pick your colour</p>
+      <h2 class="ink-heading ink-show__title" data-title-target aria-live="polite">${hoodies[0].t}</h2>
+      <div class="ink-price" data-price><span>${money(hoodies[0].p)}</span></div>
+      <ul class="ink-swatches" role="list">${hoodies.map((g, i) => `<li><button type="button" class="ink-swatch" data-swatch aria-pressed="${!i}" aria-label="${g.t}"><span style="--swatch:${g.c}"></span></button></li>`).join('')}</ul>
+      <p class="ink-swatch-name" data-label>${colour(hoodies[0].t)}</p>
+      <div class="ink-show__actions"><a class="ink-btn" data-link href="#">View product</a><a class="ink-btn ink-btn--ghost" href="#rail">Shop the rail</a></div>
+    </div>
+  </div>
+</ink-showcase>
+
+<ink-rail id="rail" class="ink ink-rail" data-mode="pinned" data-tilt="16" style="${vars()}" role="region">
+  <div class="ink-rail__stage">
+    <div class="ink-rail__head"><h2 class="ink-heading">The Rail</h2><p class="ink-rail__count">${C.length} pieces on the rail</p></div>
+    <div class="ink-rail__rig">
+    <ul class="ink-rail__track" role="list" style="list-style:none;margin:0;">
+      ${C.map((g, i) => `
+      <li class="ink-garment" style="--dur:${(i + 1) % 3 + 4}.${(i + 1) % 7}s;--delay:-${(i + 1) % 5}s;">
+        <div class="ink-garment__swing"><a class="ink-garment__lift" href="product.html" style="display:block">
+          ${hanger}
+          <div class="ink-garment__media"><img src="${svg(g)}" alt="${g.t}"></div>
+          <span class="ink-garment__tag"><span class="ink-price"><span>${money(g.p)}</span></span><strong>${g.t}</strong></span>
+        </a></div>
+      </li>`).join('')}
+    </ul>
+    <div class="ink-rail__bar" aria-hidden="true"></div>
+    </div>
+    <div class="ink-rail__progress" aria-hidden="true"><span></span></div>
+  </div>
+</ink-rail>
+<div class="ink" style="padding:80px 24px;text-align:center;color:#888">End of home page</div>
+`;
+</script>
+<script src="../theme/assets/inked.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "cluster": {
+      "type": "inked-cluster-hero",
+      "settings": {
+        "heading": "Wear the <em>ink.</em>",
+        "text": "<p>Graphic tees, shirts and hoodies made in India. Small drops, no restocks.</p>",
+        "button_label": "Shop the rail",
+        "button_link": "/collections/all?view=rail",
+        "hint": "Scroll",
+        "collection": "new-arrivals",
+        "limit": 8,
+        "image_style": "card",
+        "color_bg": "#0a0a0a",
+        "color_fg": "#f4f4ef",
+        "color_accent": "#c8ff00"
+      }
+    },
+    "best": {
+      "type": "inked-best-sellers",
+      "settings": {
+        "heading": "Best Sellers",
+        "collection": "best-sellers",
+        "limit": 4,
+        "columns": 4,
+        "show_rank": true,
+        "link_label": "View all",
+        "color_bg": "#0a0a0a",
+        "color_fg": "#f4f4ef",
+        "color_accent": "#c8ff00"
+      }
+    },
+    "showcase": {
+      "type": "inked-swatch-showcase",
+      "settings": {
+        "eyebrow": "Pick your colour",
+        "button_label": "View product",
+        "secondary_label": "Shop the rail",
+        "secondary_link": "/collections/all?view=rail",
+        "autoplay": 4,
+        "collection": "hoodies",
+        "limit": 5,
+        "color_bg": "#111111",
+        "color_fg": "#f4f4ef",
+        "color_accent": "#c8ff00"
+      }
+    },
+    "rail": {
+      "type": "inked-rail",
+      "settings": {
+        "heading": "The Rail",
+        "collection": "new-arrivals",
+        "limit": 24,
+        "show_hanger": true,
+        "mode": "pinned",
+        "tilt": 16,
+        "color_bg": "#0a0a0a",
+        "color_fg": "#f4f4ef",
+        "color_accent": "#c8ff00",
+        "header_offset": 0
+      }
+    }
+  },
+  "order": [
+    "cluster",
+    "best",
+    "showcase",
+    "rail"
+  ]
+}

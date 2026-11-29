@@ -1,0 +1,134 @@
+{{ 'inked.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'inked.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign use_blocks = false
+  if section.blocks.size > 0
+    assign use_blocks = true
+  endif
+  assign first_product = nil
+  if use_blocks
+    assign first_product = section.blocks.first.settings.product
+  elsif section.settings.collection != blank
+    assign first_product = section.settings.collection.products.first
+  endif
+-%}
+
+<ink-showcase
+  class="ink ink-show"
+  data-autoplay="{{ section.settings.autoplay }}"
+  style="--ink-bg: {{ section.settings.color_bg }}; --ink-fg: {{ section.settings.color_fg }}; --ink-accent: {{ section.settings.color_accent }};"
+  aria-labelledby="InkShow-{{ section.id }}"
+  role="region"
+>
+  <div class="ink-show__ghost ink-heading" data-ghost aria-hidden="true">{{ first_product.title }}</div>
+
+  <div class="ink-show__grid">
+    <div class="ink-show__stage">
+      {%- capture looks -%}
+        {%- if use_blocks -%}
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}
+            {%- assign img = block.settings.image | default: p.featured_image -%}
+            {%- render 'inked-showcase-look', product: p, image: img, colour: block.settings.colour_name, active: forloop.first, attrs: block.shopify_attributes -%}
+          {%- endfor -%}
+        {%- elsif section.settings.collection != blank -%}
+          {%- for p in section.settings.collection.products limit: section.settings.limit -%}
+            {%- render 'inked-showcase-look', product: p, image: p.featured_image, colour: '', active: forloop.first, attrs: '' -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if looks != blank -%}
+        {{ looks }}
+      {%- else -%}
+        <div class="ink-show__look is-active">{{ 'product-apparel-2' | placeholder_svg_tag }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="ink-show__info">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ink-show__label">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="ink-heading ink-show__title" id="InkShow-{{ section.id }}" data-title-target aria-live="polite">
+        {{- first_product.title | default: section.settings.eyebrow -}}
+      </h2>
+      {%- if first_product != blank -%}
+        <div class="ink-price" data-price>{% render 'inked-price', product: first_product %}</div>
+      {%- endif -%}
+
+      <ul class="ink-swatches" role="list" aria-label="{{ 'inked.product.colour' | t }}">
+        {%- if use_blocks -%}
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign p = block.settings.product
+              assign name = block.settings.colour_name | default: p.title
+              assign thumb = block.settings.image | default: p.featured_image
+            -%}
+            <li>
+              <button type="button" class="ink-swatch" data-swatch aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ name | escape }}">
+                <span style="{% if block.settings.swatch_color != blank %}--swatch: {{ block.settings.swatch_color }};{% elsif thumb != blank %}--swatch: url('{{ thumb | image_url: width: 120 }}');{% endif %}"></span>
+              </button>
+            </li>
+          {%- endfor -%}
+        {%- elsif section.settings.collection != blank -%}
+          {%- for p in section.settings.collection.products limit: section.settings.limit -%}
+            <li>
+              <button type="button" class="ink-swatch" data-swatch aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ p.title | escape }}">
+                <span style="{% if p.featured_image %}--swatch: url('{{ p.featured_image | image_url: width: 120 }}');{% endif %}"></span>
+              </button>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      <p class="ink-swatch-name" data-label>{{ section.blocks.first.settings.colour_name }}</p>
+
+      {%- if section.settings.text != blank -%}
+        <div class="ink-sub">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <div class="ink-show__actions">
+        <a class="ink-btn" data-link href="{{ first_product.url | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="ink-btn ink-btn--ghost" href="{{ section.settings.secondary_link | default: routes.all_products_collection_url }}">{{ section.settings.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</ink-showcase>
+
+{% schema %}
+{
+  "name": "Inked: colour showcase",
+  "tag": "section",
+  "class": "section-inked-showcase",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Pick your colour" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View product" },
+    { "type": "text", "id": "secondary_label", "label": "Second button label", "default": "Shop the rail" },
+    { "type": "url", "id": "secondary_link", "label": "Second button link" },
+    { "type": "range", "id": "autoplay", "label": "Auto-advance (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 4 },
+    { "type": "header", "content": "Fallback" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used when no look blocks are added. Each product becomes one swatch." },
+    { "type": "range", "id": "limit", "label": "Products from collection", "min": 2, "max": 8, "step": 1, "default": 5 },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#0a0a0a" },
+    { "type": "color", "id": "color_fg", "label": "Text", "default": "#f4f4ef" },
+    { "type": "color", "id": "color_accent", "label": "Accent", "default": "#c8ff00" }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "limit": 8,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "colour_name", "label": "Colour name", "default": "Black" },
+        { "type": "color", "id": "swatch_color", "label": "Swatch colour", "info": "Leave empty to use the product photo as the swatch." },
+        { "type": "image_picker", "id": "image", "label": "Image override" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Inked: colour showcase" }]
+}
+{% endschema %}

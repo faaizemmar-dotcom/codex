@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inked Product Preview</title>
+<link rel="stylesheet" href="../theme/assets/inked.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root { --font-heading-family: "Archivo Black", "Arial Black", Impact, sans-serif; }
+  html, body { margin: 0; background: #0a0a0a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mock-bar { background: #c8ff00; color: #0a0a0a; text-align: center; font: 700 12px/32px system-ui; letter-spacing: .14em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="mock-bar">Local preview · sample product, not store data</div>
+<main id="app"></main>
+<script>
+/* One product with colour + size variants: the target catalog shape (one product per garment). */
+const colours = [['Black', '#2b2b2b'], ['Pink', '#f2a6c4'], ['Aqua', '#6fd6cf']];
+const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+const hoodie = (c) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260"><path d="M64 40 Q100 -4 136 40 L182 62 L176 236 L152 240 L150 100 L150 244 L50 244 L50 100 L48 240 L24 236 L18 62 Z" fill="${c}"/><path d="M76 46 Q100 86 124 46" fill="rgba(0,0,0,.25)"/><path d="M68 170 H132 V208 H68 Z" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/></svg>`);
+let vid = 100;
+const product = {
+  id: 1, title: 'Inked Signature Hoodie',
+  options: ['Colour', 'Size'],
+  variants: colours.flatMap(([c], ci) => sizes.map((s) => ({
+    id: ++vid, options: [c, s], price: 249900, compare_at_price: ci === 1 ? 299900 : null,
+    available: !(c === 'Pink' && s === 'XL') && !(c === 'Aqua' && s === 'XXL'),
+    featured_media: { id: 11 + ci },
+  }))),
+};
+const first = product.variants[0];
+document.getElementById('app').innerHTML = `
+<ink-product class="ink ink-pdp" data-money-format="₹{{amount}}" data-text-add="Add to cart" data-text-sold-out="Sold out" data-text-unavailable="Unavailable" style="--ink-bg:#0a0a0a;--ink-fg:#f4f4ef;--ink-accent:#c8ff00;">
+  <script type="application/json" data-product-json>${JSON.stringify(product)}<\/script>
+  <div class="ink-pdp__grid">
+    <div class="ink-pdp__gallery">
+      <div class="ink-pdp__stage has-hanger">
+        ${colours.map(([c, hex], i) => `<div class="ink-pdp__slide${i ? '' : ' is-active'}" data-media-id="${11 + i}"><img src="${hoodie(hex)}" alt="Hoodie in ${c}"></div>`).join('')}
+      </div>
+      <div class="ink-pdp__thumbs" role="list">
+        ${colours.map(([c, hex], i) => `<button type="button" role="listitem" data-thumb="${11 + i}" aria-current="${!i}" aria-label="Show image ${i + 1}"><img src="${hoodie(hex)}" alt=""></button>`).join('')}
+      </div>
+    </div>
+    <div class="ink-pdp__info">
+      <div><p class="ink-pdp__vendor">Inked Studio</p><h1 class="ink-heading ink-pdp__title">${product.title}</h1></div>
+      <div><div class="ink-price" data-price><span>₹2,499.00</span></div><p class="ink-sub" style="font-size:13px">Inclusive of all taxes</p></div>
+      <div class="ink-buy">
+        <form method="post" action="/cart/add" onsubmit="event.preventDefault(); document.getElementById('log').textContent = 'Would add variant ' + this.id.value + ' × ' + this.quantity.value;">
+          <input type="hidden" name="id" value="${first.id}">
+          <fieldset class="ink-option" data-option-index="0" style="margin-bottom:22px">
+            <legend>Colour<span data-selected-value>Black</span></legend>
+            <div class="ink-option__values">
+              ${colours.map(([c, hex], i) => `<input type="radio" id="c${i}" name="o0" value="${c}" ${i ? '' : 'checked'}><label class="ink-swatch" for="c${i}" title="${c}"><span style="--swatch:${hex}"></span><span class="ink-visually-hidden">${c}</span></label>`).join('')}
+            </div>
+          </fieldset>
+          <fieldset class="ink-option" data-option-index="1" style="margin-bottom:22px">
+            <legend>Size<span data-selected-value>S</span></legend>
+            <div class="ink-option__values">
+              ${sizes.map((s, i) => `<input type="radio" id="s${i}" name="o1" value="${s}" ${i ? '' : 'checked'}><label class="ink-chip" for="s${i}">${s}</label>`).join('')}
+            </div>
+          </fieldset>
+          <div class="ink-qty" style="margin-bottom:16px"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
+          <button type="submit" name="add" class="ink-btn" data-add><span data-add-text>Add to cart</span></button>
+          <p id="log" class="ink-sub" style="margin-top:10px;font-size:13px"></p>
+        </form>
+      </div>
+      <div class="ink-pdp__rte"><p>Cash on delivery available across India.</p></div>
+      <div class="ink-pdp__rte"><p>Heavyweight brushed fleece, dropped shoulder, oversized fit.</p></div>
+      <div>
+        <details class="ink-acc"><summary>Shipping &amp; returns</summary><div><p>Add your shipping times and returns policy here.</p></div></details>
+        <details class="ink-acc"><summary>Size &amp; care</summary><div><p>Add the size chart and wash care here.</p></div></details>
+      </div>
+    </div>
+  </div>
+</ink-product>`;
+</script>
+<script src="../theme/assets/inked.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "inked": {
+    "general": {
+      "pick_collection": "Pick a collection in the theme editor"
+    },
+    "rail": {
+      "count": {
+        "one": "{{ count }} piece on the rail",
+        "other": "{{ count }} pieces on the rail"
+      }
+    },
+    "product": {
+      "price": "Price",
+      "regular_price": "Regular price",
+      "from_price": "From {{ price }}",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "colour": "Colour",
+      "quantity": "Quantity",
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity",
+      "show_image": "Show image {{ index }}"
+    }
+  }
+}

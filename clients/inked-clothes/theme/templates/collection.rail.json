@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "rail": {
+      "type": "inked-rail",
+      "settings": {
+        "heading": "",
+        "limit": 50,
+        "show_hanger": true,
+        "mode": "pinned",
+        "tilt": 16,
+        "color_bg": "#0a0a0a",
+        "color_fg": "#f4f4ef",
+        "color_accent": "#c8ff00",
+        "header_offset": 0
+      }
+    }
+  },
+  "order": [
+    "rail"
+  ]
+}
