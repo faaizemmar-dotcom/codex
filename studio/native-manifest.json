@@ -26,6 +26,8 @@
     ".agents/skills/faai-social-publishing/SKILL.md": "14d14edc1e6b620ffa40f3b6a056ecbe65f75bbc61099ef8257212b0aec12ab2",
     ".claude/skills/faai-social-publishing/SKILL.md": "14d14edc1e6b620ffa40f3b6a056ecbe65f75bbc61099ef8257212b0aec12ab2",
     ".agents/skills/faai-studio-orchestration/SKILL.md": "ef764dcd5c5b731fa12e7137a1c00cfaae115a27e707f6235d75f84dcf55c33b",
-    ".claude/skills/faai-studio-orchestration/SKILL.md": "ef764dcd5c5b731fa12e7137a1c00cfaae115a27e707f6235d75f84dcf55c33b"
+    ".claude/skills/faai-studio-orchestration/SKILL.md": "ef764dcd5c5b731fa12e7137a1c00cfaae115a27e707f6235d75f84dcf55c33b",
+    ".agents/skills/website-fast-dev/SKILL.md": "1b9eee4e49f03ef03b397e45ae38720f9e1d6ccb3435ee9c477b5ad447d331b0",
+    ".claude/skills/website-fast-dev/SKILL.md": "1b9eee4e49f03ef03b397e45ae38720f9e1d6ccb3435ee9c477b5ad447d331b0"
   }
 }

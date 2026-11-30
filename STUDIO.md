@@ -37,7 +37,7 @@ The plan and packet commands are read-only preparation. They do not create board
 
 ## Installed skill formats
 
-- Canonical portable packages: skills/faai-*/SKILL.md, 13 packages, version 1.0.0.
+- Canonical portable packages: skills/faai-*/SKILL.md, 13 packages, version 1.0.0, plus skills/website-fast-dev/SKILL.md (imported general website build skill; its references/ files were not included, so it uses its built-in condensed fallback).
 - Codex project discovery: .agents/skills/faai-*/SKILL.md.
 - Claude Code terminal project discovery: .claude/skills/faai-*/SKILL.md.
 - Native copies are exact, hash-checked copies. Run `node studio/sync-native.cjs` after canonical edits; `--check` verifies without writes. Modified/unmanaged destinations are not overwritten. No global instructions or permission settings are changed.
