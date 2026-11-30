@@ -49,7 +49,7 @@ test('Ambiguous briefs and execution requests fail closed',()=>{
   assert.throws(()=>packet('invented-bot',brief));
 });
 test('Native Codex and Claude packages match canonical files without widening metadata',()=>{
-  assert.equal(synchronize(true).packages,26);
+  assert.equal(synchronize(true).packages,28);
   const fs=require('node:fs'); const path=require('node:path');
   for (const folder of fs.readdirSync(path.join(__dirname,'../skills'))) {
     const source=fs.readFileSync(path.join(__dirname,'../skills',folder,'SKILL.md'),'utf8');
