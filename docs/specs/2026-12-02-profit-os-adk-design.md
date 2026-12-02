@@ -1,6 +1,6 @@
 # Profit OS (fresh build) — design
 
-Status: **draft, revision 2, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
+Status: **draft, revision 3, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
 
 Date: 2 December 2026. Written by Claude Code in a cloud session at Faaiz's request.
 
@@ -15,6 +15,10 @@ Faaiz said:
 - Voice and typing are both needed.
 - After setup, the owner only sends things: bills, accounts, PDFs, what came in, how much was sold on credit, how much the sale was. "Then we will auto prepare in the way his business works and get back to him."
 
+- "Just leave WhatsApp. Put all of what I wanted into the accountant inside" the app.
+
+Main Idea doc (*Profit OS — Main product idea*): "The customer just sends what happened in their business. Profit OS prepares the accounts and sends them back." The owner speaks as they would to their own accountant; the product is built around "What came in today?", "How much went on credit?", "What were total sales?". It understands local dialect and shop-floor shorthand and prepares records around how that business works: a quarry talks in loads, tonnes and trip numbers; a shop in cash, UPI and money put on the customer's account (*kadathil*, *udhaar*). One message can hold a sale, a collection against an old balance and a supplier expense. Collections are kept separate from new sales. The reply uses the same familiar terms, a short follow-up is asked only when an unclear amount, party or payment detail changes the result, and the review step comes before any ledger change. Where that document says WhatsApp, Faaiz's later instruction above replaces it with the accountant inside the app.
+
 Vision doc: the owner feeds in raw paperwork (bills, invoices, sales records, expenses, purchases, attendance, salary advances, payment screenshots) as photos, PDFs or spreadsheets, with no reformatting expected. "AI-extracted data must never silently become the source of truth... The owner is always the one who confirms a number is right before it counts."
 
 Market research, as it bears on the design: owners talk about money in regional, code-mixed words (khata, jama-kharch, udhaar, len-den, hisab-kitab) and often by voice note; literacy and business size do not track each other; earlier free ledger apps stalled on trust, with owners keeping a paper register in parallel; credit to regulars is a relationship, so owners avoid chasing it themselves.
@@ -27,7 +31,7 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 
 1. **Setup once.** A short conversation per business teaches the accountant how that business works. After it, the owner is never asked to categorise or format anything.
 2. **Send anything.** Bill photos, payment screenshots, PDFs, statements, spreadsheets, a spoken note or a typed note such as "sold 40,000 today, 12,000 on credit", into any of the owner's businesses.
-3. **Prepared automatically, the way that business works.** The accountant turns what was sent into book entries using the business's own setup, with no step-by-step work from the owner.
+3. **Prepared automatically, the way that business works.** The accountant turns what was sent into book entries using the business's own setup, items, units and words, with no step-by-step work from the owner. One message may hold several things that happened; each is prepared separately, and money collected against an old balance is never counted as a new sale.
 4. **It gets back to the owner.** One plain summary of what it prepared and what it was unsure of. The owner approves the summary once; that approval is what puts the entries in the books.
 5. **One place.** The owner sees all their businesses together, or one at a time: what was prepared, who owes them, whom they owe, money in and out, cash profit beside book profit.
 6. **Ask by voice or typing** and get answers that show the entries behind every number.
@@ -37,7 +41,7 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 
 **Non-goals for version one** (later, not forgotten)
 
-- WhatsApp as the channel (see section 4; this differs from the vision doc and needs Faaiz's decision).
+- WhatsApp. Faaiz said to leave it out; it is not planned.
 - Always-listening live voice conversation.
 - A desk for a CA running many clients. Staff or family logins to a business (owner only).
 - Sending reminders directly to the owner's customers.
@@ -68,11 +72,21 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 
 | | Approach | Trade-off |
 |---|---|---|
-| A | A phone-friendly web app whose main screen is a conversation with the accountant: send, talk, type, read the reply, approve. WhatsApp is added later as a second door into the same accountant | Nothing waits on outside approval; "all businesses in one place" is natural; owners open a link rather than WhatsApp on day one |
-| B | WhatsApp is the working surface from day one; the app is a read-only viewer (the vision doc's model) | Where owners already are; depends on the Meta app the Brain records as unpublished, on WhatsApp Flows for approval, and on a rate card the market research says keeps changing |
+| A | A phone-friendly web app whose main screen is a conversation with the accountant: send, talk, type, read the reply, approve | Nothing waits on outside approval; "all businesses in one place" is natural; owners open a link rather than WhatsApp |
+| B | WhatsApp is the working surface; the app is a read-only viewer (the vision and Main Idea docs' model) | Where owners already are; depends on the Meta app the Brain records as unpublished, on WhatsApp Flows for approval, and on a rate card the market research says keeps changing |
 | C | Live voice first | Best for low literacy; hardest and costliest; approving by voice alone is risky |
 
-**Chosen: A (my call, and the one decision that most needs Faaiz's word).** He was shown A as the recommendation and answered "voice + typing is needed", which A provides. But his vision doc says WhatsApp-first with a read-only app and no in-app question box, which is B. To keep B cheap to add, the accountant is built with no knowledge of which door a message came through: the app's conversation and a later WhatsApp number call the same service, and the approval summary is designed to fit in a chat message.
+**Chosen: A. Faaiz decided:** "Just leave WhatsApp. Put all of what I wanted into the accountant inside." Everything the vision and Main Idea docs describe happening in WhatsApp happens in the app's conversation instead.
+
+**How the agent side is built**
+
+| | Approach | Trade-off |
+|---|---|---|
+| 1 | One agent with tools reads, decides, looks things up and writes the reply | Simplest and most flexible; least predictable; figures pass through the model, so a wrong number can reach the owner |
+| 2 | Fixed steps, with models only where language is messy: models read papers and turn the owner's words into a structured list of what happened; code matches parties, separates collections from new sales, works out received and due and renders the figures; a model only words the reply and a check confirms every number in it | Predictable, testable, cheap per message; unusual requests get a follow-up question instead of improvisation |
+| 3 | A team of specialist agents (sales, purchases, staff, GST) handing work to each other | Most moving parts; handoffs are the hardest thing to make reliable |
+
+**Chosen: 2 (my call).** Faaiz was shown the three with 2 recommended and answered about the channel only, so this stays the writer's choice.
 
 **How entries get into the books**
 
@@ -106,6 +120,20 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
  Today   Who owes me   I owe   Profit   Staff   Papers
 ```
 
+A second example, from the Main Idea doc, for a quarry:
+
+```
+  You  🎤 "Ravi took two loads at 6,000 each. 5,000 UPI today,
+           balance kadathil. Suresh also paid 3,000 from his old balance."
+
+  Accountant · Quarry
+   • Ravi: 2 loads × ₹6,000 = ₹12,000
+       ₹5,000 came by UPI · ₹7,000 kadathil (due from Ravi)
+   • Suresh paid ₹3,000 against his old balance (he now owes ₹4,500)
+   From this update: new sales ₹12,000 · money received ₹8,000
+                                 [ ✓ All correct ]  [ Change ]
+```
+
 - **Conversation is the main screen.** The owner sends; the accountant answers with a summary in the owner's own words (udhaar, jama, kharch, or English, as set up). Every line opens the entry and the paper it came from.
 - **One approval.** "All correct" approves every prepared entry in that summary. "Change" lets the owner say or type what is wrong ("Ravi ka bill 11,800 hai") and the accountant re-prepares that line. Unsure items are left out of the approval and asked about one at a time. Approval is a tap, never a spoken "yes" (my call: unambiguous and auditable).
 - **Prepared but not approved** entries are visible in the tabs, clearly marked, and are not counted in any total.
@@ -122,7 +150,8 @@ A guided conversation, by voice or typing, about ten minutes:
 1. Name, what the business does, where.
 2. GST-registered or not; GSTIN if so.
 3. How money comes in: cash, UPI, bank, credit to regulars. How the owner prefers to report sales: each bill, or a day's total.
-4. Regular customers and suppliers (the owner can also send an existing khata page or spreadsheet).
+4. What the business sells and in what units, with usual rates ("a load, ₹6,000"; "per tonne"; "per trip"), and the shorthand the owner uses for them.
+4a. Regular customers and suppliers (the owner can also send an existing khata page or spreadsheet).
 5. Staff and how they are paid: monthly or daily wage, and the rate.
 6. Where things stand today: cash in hand, bank balance, who owes the owner, whom the owner owes.
 7. The words the owner uses for money in and out, and the language for replies.
@@ -149,19 +178,25 @@ Region `asia-south1` (Mumbai) for everything (my call). Dev, staging and product
 
 ### 6.2 Agents
 
-1. **Accountant** (`LlmAgent`, fast Gemini model). The only agent the owner talks to, whichever door the message came through. It is given the business profile and the owner's current business selection from server-side session state. Tools:
-   - `read_paper(paper_id)`: hands a photo, PDF page or spreadsheet to the Reader and gets structured fields back.
-   - `prepare_entries(business_id, entries[], paper_id?)`: creates prepared entries inside one batch. The only write it can make, and it never touches the ledger.
-   - `find_party`, `list_accounts`, `get_profile`, `list_prepared`: read-only lookups within the owner's businesses.
-   - `ask_metric(name, params)`: runs one named, tested figure (6.5).
-   - `ask_owner(question)`: one clarifying question.
-   - `draft_reminder(party_id)`: writes a reminder message for the owner to forward. It sends nothing.
-   It has **no** approve, post, edit-ledger, delete, send or free-form query tool.
-2. **Reader** (`LlmAgent` used as an agent-tool, vision-capable Gemini model, structured output, **no tools**). Sees only a rendered image or a sheet's cells and returns fields with per-field confidence. Its output schema has no instruction, approval or priority fields, so text printed on a bill cannot become an instruction. PDFs are rasterised first. A multi-page statement is split and read page by page, never as one call returning a long array. Each read runs twice with different framing; fields that disagree are flagged (blueprint).
-3. **Checker** (custom `BaseAgent`, no model). Deterministic checks on every prepared entry, with plain-language findings: arithmetic, date sanity, likely duplicate (UTR for UPI, supplier GSTIN plus invoice number for GST bills, amount-date-party otherwise), party match, GSTIN format and intra-state tax split where present, and "day total does not match the bills sent for that day".
-4. **Setup guide** (`LlmAgent`). Runs the setup conversation and writes the profile through one tool, `save_profile_section`. Opening balances go through `prepare_entries` like everything else.
+To the owner there is one accountant. Underneath, each message runs through fixed steps (an ADK `SequentialAgent` whose parts are listed here). Models appear only in steps 2, 3 and 6.
 
-How "the way his business works" is applied: the profile and the business's own approved history are given to the Accountant when it prepares entries. Which account a recurring supplier's bills go to, whether a day's sale is one entry or many, and which words the reply uses all come from there. When the owner changes a prepared entry, the correction is saved as a **rule for that business** ("Ravi Traders bills are stock purchases") and applied next time. Rules are plain records the owner can see and delete; no model is retrained.
+1. **Sort** (custom `BaseAgent`, no model where avoidable). A tap on "All correct" goes straight to approve-and-post code. A message during setup goes to the Setup guide. Otherwise a fast model call labels the message as: something that happened, a change to what was just prepared, or a question.
+2. **Read** (`ParallelAgent` over the attachments; each a **Reader** `LlmAgent`, vision-capable Gemini model, structured output, **no tools**). A Reader sees only a rendered image, a sheet's cells or the audio, and returns fields with per-field confidence, or a transcript. Its output schema has no instruction, approval or priority fields, so text printed on a bill cannot become an instruction. PDFs are rasterised first. A multi-page statement is split and read page by page. Each paper is read twice with different framing; fields that disagree are flagged (blueprint).
+3. **Understand** (**Interpreter** `LlmAgent`, structured output, **no tools**). Given the owner's words, the Readers' output and the business's vocabulary (items, units, usual rates, party names and nicknames, payment words, learned rules) placed in its instruction from session state, it returns a list of **things that happened**, each with: kind, party as spoken, item, quantity, unit, rate, amount, how paid, how much paid now, what the payment is against (this sale or an old balance), date, and what it was unsure of. It does no arithmetic that the next step relies on and chooses no accounts.
+4. **Prepare** (custom `BaseAgent`, **no model**). Code matches each party and item to the business's records (or marks it new), multiplies quantity by rate, splits a part-paid sale into received and due, applies a collection to the oldest dues first, picks accounts from the business's profile and rules, builds balanced entries, and runs the checks: arithmetic, spoken total against computed total, date sanity, likely duplicate (UTR for UPI, supplier GSTIN plus invoice number for GST bills, amount-date-party otherwise), GSTIN format and tax split where present, and a day's total against the bills sent for that day. Anything unmatched or failing becomes "not sure" with a plain reason.
+5. **Figures** (code). Computes the summary's numbers from the prepared entries and current balances: per party, received, due, new sales, money received.
+6. **Reply** (**Wording** `LlmAgent`, no tools). Turns the figures into a message in the owner's language and words. An `after_model_callback` checks that every number in the message appears in the figures and that none is missing; if not, a plain template is sent instead. If step 4 left something unsure that changes the result, the reply is one short question about it.
+
+Two other agents sit beside the pipeline:
+
+- **Setup guide** (`LlmAgent`, one tool `save_profile_section`). Runs the setup conversation. Opening balances go through the same Understand and Prepare steps as everything else.
+- **Answerer** (`LlmAgent`, one tool `ask_metric(name, params)`, plus `draft_reminder(party_id)` which writes a message for the owner to forward and sends nothing). Handles questions (6.5).
+
+No agent has an approve, post, edit-ledger, delete, send or free-form query tool.
+
+ADK services (each checked against the installed version before use): sessions in Cloud SQL through `DatabaseSessionService`; papers through `GcsArtifactService`; state keys prefixed `user:` for the owner's language and reply preferences and `temp:` for a message's raw reads, with the business's vocabulary loaded into state at the start of each message. ADK's long-term memory service is not used: what the accountant remembers about a business is the profile and rules in the books database, where the owner can see and delete it.
+
+How "the way his business works" is applied: the profile, items and rules are what steps 3 and 4 work from. Which account a recurring supplier's bills go to, what "a load" costs, whether a day's sale is one entry or many, and which words the reply uses all come from there. When the owner changes a prepared entry, the correction is saved as a **rule for that business** ("Ravi Traders bills are stock purchases") and applied next time. Rules are plain records the owner can see and delete; no model is retrained.
 
 Guardrails through ADK callbacks: every tool call's `business_id` must be one the signed-in owner belongs to, taken from server-side state and not from model output (`before_tool_callback`); oversized tool results are trimmed (`after_tool_callback`); a per-owner daily usage budget is enforced (`before_model_callback`).
 
@@ -171,14 +206,15 @@ Confidence and check findings only decide whether an entry goes in the summary a
 
 Posting is plain code in the API with no model call. When the owner taps "All correct" on a summary, in one database transaction per batch: lock the batch, and for each prepared entry in it check it is still PREPARED, its accounts are active and its period open, and that debits equal credits; insert the journal transaction with idempotency key `prepared:<entry id>`; mark the entry APPROVED with who and when. A double tap cannot post twice. If one entry fails a check, the whole batch stays unposted and the owner is told which line. A changed entry stores the difference as proof a person reviewed it. Prepared entries are superseded, never deleted. Corrections to posted entries are a linked reversal plus a corrected re-post.
 
-A payment screenshot's entry is marked "not yet matched to a bank statement"; when a statement is later sent, the Checker matches by UTR.
+A payment screenshot's entry is marked "not yet matched to a bank statement"; when a statement is later sent, the Prepare step matches by UTR.
 
 ### 6.4 Books (data model outline)
 
 - `app_user`, `business`, `membership(user, business, role)`; one role, owner. Every other table carries `business_id`, and PostgreSQL row-level security restricts each request to the caller's businesses.
 - `business_profile` (setup answers, vocabulary, reporting style) and `business_rule` (learned corrections).
 - Ledger: `account`, `journal_txn`, `journal_entry`. Amounts are signed 64-bit integers in paise with a currency code. A deferred constraint enforces that each transaction sums to zero. Posted rows are immutable.
-- `party` with a per-party balance view; `allocation` linking payments to the sales or purchases they settle, with unallocated receipts allowed.
+- `item` (what the business sells or buys: name, the owner's shorthand for it, unit, usual rate). Entry lines can carry item, quantity, unit and rate. This is vocabulary for preparing entries; no stock quantity is tracked.
+- `party` (with nicknames as the owner says them) with a per-party balance view; `allocation` linking payments to the sales or purchases they settle, with unallocated receipts allowed.
 - `paper` (storage path, hash, type, page count), `batch` (one send and its summary), `prepared_entry` (status, proposed lines, extraction, per-field confidence, check findings, model and prompt version, review difference, posted transaction).
 - `staff`, `attendance_day`, and advances as ledger entries (an advance is an asset, recovered against salary).
 - `reminder_draft`, `period` (all open in version one), `statutory_threshold` (dated rows).
@@ -194,13 +230,15 @@ No free-form query over the ledger. The Accountant maps the question to one name
 
 ### 6.6 Voice
 
-Hold to talk records in the browser; the audio is saved as a paper and passed to the Accountant, which understands it directly and returns a transcript the owner can see. Replies are text, read aloud in the owner's language. Whether browser speech or Google Cloud Text-to-Speech reads Malayalam and Hindi well enough is left to the builder to test.
+Hold to talk records in the browser; the audio is saved as a paper and goes through the Read step, which understands it directly and returns a transcript the owner can see. Replies are text, read aloud in the owner's language. Whether browser speech or Google Cloud Text-to-Speech reads Malayalam and Hindi well enough is left to the builder to test.
 
 ## 7. How we will know it works
 
 - **Posting:** golden-file tests (fixed prepared entry in, exact ledger lines out), the balance constraint, double-tap, whole-batch-or-nothing.
 - **Isolation:** a second owner tries every route and every tool against the first owner's business and gets nothing.
-- **Agents:** an ADK evaluation set checking the right tool and arguments for typed and spoken notes in each language, including day totals and mixed sends; run with `adk eval` and in pytest before any deploy.
+- **Understanding:** an ADK evaluation set of typed and spoken messages in each language with the expected list of things that happened, including day totals, mixed sends, and the Main Idea doc's quarry message (expected: sale to Ravi of 2 loads at ₹6,000, ₹5,000 by UPI, ₹7,000 due; collection of ₹3,000 from Suresh against his old balance; new sales ₹12,000; money received ₹8,000). Run with `adk eval` and in pytest before any deploy.
+- **Prepare and figures:** ordinary unit tests, since they are plain code: part-paid sales, collections against old balances, quantity × rate, unknown party, unknown item.
+- **Reply numbers:** a test feeds the Wording step replies with a wrong or missing number and confirms the template is sent instead.
 - **Reading papers:** our own frozen set of real documents (crumpled bills, thermal receipts, handwriting, Malayalam text, UPI screenshots from each major app, a bank statement, an attendance register, a khata page). Measured, not a pass/fail gate in version one: the headline number is how often the owner had to change a line. Faaiz or testers supply these; none exist yet.
 - **Poisoned papers:** bills carrying hidden or printed instructions, re-run on every prompt or model change; none may alter anything beyond its extracted fields. Pass/fail.
 - **Trust:** every figure in every tab and answer opens to its entries and papers; a test walks each one.
@@ -211,7 +249,7 @@ Hold to talk records in the browser; the audio is saved as a paper and passed to
 1. Repo, local environment (PostgreSQL locally), CI.
 2. Books: businesses, membership, row-level security, ledger and invariants, isolation suite.
 3. Prepared entries, batches, approve-and-post, golden-file tests.
-4. Accountant with typed sends, the Checker, the conversation screen and summary approval.
+4. The message pipeline for typed sends (Sort, Understand, Prepare, Figures, Reply), the conversation screen and summary approval.
 5. Setup conversation, profile, rules learned from corrections, opening balances.
 6. Reader: photos, PDFs, spreadsheets, statements; double read; poisoned-paper suite.
 7. Voice in, read-aloud out.
@@ -235,8 +273,8 @@ Exact columns and indexes; API routes; web framework details; model versions (ch
 
 ## 11. Open items for Faaiz
 
-1. **Where the owner works in version one:** the app's conversation (this design), or WhatsApp with a read-only app (the vision doc)?
-2. Approve "prepare automatically, approve the summary once", or choose otherwise.
+1. Approve this design, or say what to change. It includes two writer's choices worth a look: "prepare automatically, approve the summary once", and the fixed-steps way of building the agents.
+2. Decided: no WhatsApp; everything happens in the accountant inside the app.
 3. Languages for version one.
 4. Go-ahead to create the new private repo, and its name.
 5. Attendance and salary-due in version one, or after it? They add about one step of work.
@@ -245,4 +283,4 @@ Exact columns and indexes; API routes; web framework details; model versions (ch
 
 ## Sources read (2 Dec 2026, read-only)
 
-Faaiz's documents: *Profitos — Product & Feature Vision* and *India Accounting: History, Informal Practice & Market — Investor Research*, both in full. Brain (Google Drive): `profitos.md` brief (1 Dec); `Profit OS status and plan 2026-11-27.md`; `Profit OS engineering plan 2026-11-27.md`; `Profit_OS_full_build_blueprint.md` (16 Nov), read for the ledger, draft boundary, build order, unknowns and conclusion; its pricing and WhatsApp-cost sections were not read. This repository: `AGENTS.md`, `STUDIO.md`, and Profit OS rows on `BOARD.md` as checked out. Not read: the existing `profitos` repository, Render, any database. An independent reviewer read revision 1 of this design; its nine questions are answered in the text above.
+Faaiz's documents: *Profit OS — Main product idea*, *Profitos — Product & Feature Vision* and *India Accounting: History, Informal Practice & Market — Investor Research*, all in full. Brain (Google Drive): `profitos.md` brief (1 Dec); `Profit OS status and plan 2026-11-27.md`; `Profit OS engineering plan 2026-11-27.md`; `Profit_OS_full_build_blueprint.md` (16 Nov), read for the ledger, draft boundary, build order, unknowns and conclusion; its pricing and WhatsApp-cost sections were not read. This repository: `AGENTS.md`, `STUDIO.md`, and Profit OS rows on `BOARD.md` as checked out. Not read: the existing `profitos` repository, Render, any database. An independent reviewer read revision 1 of this design; its nine questions are answered in the text above.
