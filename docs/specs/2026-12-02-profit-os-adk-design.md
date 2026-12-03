@@ -1,6 +1,6 @@
 # Profit OS (fresh build) — design
 
-Status: **draft, revision 4, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
+Status: **draft, revision 5, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
 
 Date: 2 December 2026, revised 3 December after reading the existing `profitos` repository. Written by Claude Code in a cloud session at Faaiz's request.
 
@@ -86,7 +86,7 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 | 2 | Fixed steps, with models only where language is messy: models read papers and turn the owner's words into a structured list of what happened; code matches parties, separates collections from new sales, works out received and due and renders the figures; a model only words the reply and a check confirms every number in it | Predictable, testable, cheap per message; unusual requests get a follow-up question instead of improvisation |
 | 3 | A team of specialist agents (sales, purchases, staff, GST) handing work to each other | Most moving parts; handoffs are the hardest thing to make reliable |
 
-**Chosen: 2 (my call).** Faaiz was shown the three with 2 recommended and answered about the channel only, so this stays the writer's choice.
+**Chosen: 1, on Google ADK. Faaiz decided** (3 Dec): "I want the accountant to be an SDK agent build"; asked which, he chose Google ADK and "one real agent with tools". Revisions 1–4 of this file had 2. What is kept from 2 so that 1's weakness does not reach the owner: the sums and the choice of accounts happen in code inside the tools, no tool can post, papers are read by a separate reader that has no tools, and code checks every number in a reply before it is shown.
 
 **How entries get into the books**
 
@@ -178,37 +178,53 @@ The answers form the business's **profile**. Opening balances become prepared en
 
 Region `asia-south1` (Mumbai) for everything (my call). The old product's roadmap cites Rule 46(8) of the Income-tax Rules 2026 (books reachable in India, backed up daily on servers in India, kept seven tax years); that reading is commentary a CA must confirm, and it points the same way. Dev, staging and production are separate projects with least-privilege service accounts.
 
-### 6.2 Agents
+### 6.2 The accountant agent
 
-To the owner there is one accountant. Underneath, each message runs through fixed steps (an ADK `SequentialAgent` whose parts are listed here). Models appear only in steps 2, 3 and 6.
+The accountant is one ADK `LlmAgent` per conversation. It reads what the owner sent, decides what to do, calls tools, asks a short follow-up when something that changes the result is unclear, and writes the reply. It handles a message that mixes things that happened, a change to what it just prepared, and a question, in one turn.
 
-1. **Sort** (custom `BaseAgent`, no model where avoidable). A tap on "All correct" goes straight to approve-and-post code. A message during setup goes to the Setup guide. Otherwise a fast model call labels the message as: something that happened, a change to what was just prepared, or a question.
-2. **Read** (`ParallelAgent` over the attachments; each a **Reader** `LlmAgent`, vision-capable Gemini model, structured output, **no tools**). A Reader sees only a rendered image, a sheet's cells or the audio, and returns fields with per-field confidence, or a transcript. Its output schema has no instruction, approval or priority fields, so text printed on a bill cannot become an instruction. PDFs are rasterised first. A multi-page statement is split and read page by page. Each paper is read twice with different framing; fields that disagree are flagged (blueprint).
-3. **Understand** (**Interpreter** `LlmAgent`, structured output, **no tools**). Given the owner's words, the Readers' output and the business's vocabulary (items, units, usual rates, party names and nicknames, payment words, learned rules) placed in its instruction from session state, it returns a list of **things that happened**, each with: kind, party as spoken, item, quantity, unit, rate, amount, how paid, how much paid now, what the payment is against (this sale or an old balance), date, and what it was unsure of. It does no arithmetic that the next step relies on and chooses no accounts.
-4. **Prepare** (custom `BaseAgent`, **no model**). Code matches each party and item to the business's records (or marks it new), multiplies quantity by rate, splits a part-paid sale into received and due, applies a collection to the oldest dues first, picks accounts from the business's profile and rules, builds balanced entries, and runs the checks: arithmetic, spoken total against computed total, date sanity, likely duplicate (UTR for UPI, supplier GSTIN plus invoice number for GST bills, amount-date-party otherwise), GSTIN format and tax split where present, and a day's total against the bills sent for that day. Anything unmatched or failing becomes "not sure" with a plain reason.
-5. **Figures** (code). Computes the summary's numbers from the prepared entries and current balances: per party, received, due, new sales, money received.
-6. **Reply** (**Wording** `LlmAgent`, no tools). Turns the figures into a message in the owner's language and words. An `after_model_callback` checks that every number in the message appears in the figures and that none is missing; if not, a plain template is sent instead. If step 4 left something unsure that changes the result, the reply is one short question about it.
+**Its instruction** carries the business's vocabulary from session state: items, units, usual rates, party names and nicknames, payment words, learned rules, the reply language, and which business is open.
 
-Two other agents sit beside the pipeline:
+**Its tools** (plain Python functions; each takes the business from server-side state, never from the model):
 
-- **Setup guide** (`LlmAgent`, one tool `save_profile_section`). Runs the setup conversation. Opening balances go through the same Understand and Prepare steps as everything else.
-- **Answerer** (`LlmAgent`, one tool `ask_metric(name, params)`, plus `draft_reminder(party_id)` which writes a message for the owner to forward and sends nothing). Handles questions (6.5).
+| Tool | What the agent passes | What code does |
+|---|---|---|
+| `read_papers(paper_ids)` | which attachments | Runs the Reader (below) and returns fields with confidence, or a transcript |
+| `find_party(spoken, kind)` / `find_item(spoken)` | the words the owner used | Returns matches or "new" |
+| `prepare_entries(happenings)` | a list of **things that happened**: kind, party, item, quantity, unit, rate, amount, how paid, paid now, against this sale or an old balance, date, what it was unsure of | Multiplies, splits part-paid sales into received and due, applies collections to the oldest dues, picks accounts from the profile and rules, builds balanced entries, runs the checks, stores them as PREPARED or UNSURE, and returns the summary figures |
+| `change_prepared(entry_id, happening)` | the corrected line | Supersedes the old prepared entry and returns new figures |
+| `ask_metric(name, params)` | one named figure and typed parameters | Computes it (6.5) and returns the numbers with the entries behind them |
+| `draft_reminder(party_id)` | a party | Writes a message for the owner to forward; sends nothing |
+| `save_profile_section(section, answers)` | setup answers | Stores them; opening balances go through `prepare_entries` |
+| `save_rule(text, applies_to)` | a correction to remember | Stores a visible, deletable rule, only after the owner said to remember it |
 
-No agent has an approve, post, edit-ledger, delete, send or free-form query tool.
+There is no approve, post, edit-ledger, delete, send or free-form query tool. The agent never writes an amount it worked out itself: figures in a reply come from tool results.
 
-ADK services (each checked against the installed version before use): sessions in Cloud SQL through `DatabaseSessionService`; papers through `GcsArtifactService`; state keys prefixed `user:` for the owner's language and reply preferences and `temp:` for a message's raw reads, with the business's vocabulary loaded into state at the start of each message. ADK's long-term memory service is not used: what the accountant remembers about a business is the profile and rules in the books database, where the owner can see and delete it.
+The checks inside `prepare_entries`: arithmetic, spoken total against computed total, date sanity, likely duplicate (UTR for UPI, supplier GSTIN plus invoice number for GST bills, amount-date-party otherwise), GSTIN format and tax split where present, a day's total against the bills sent for that day, a payment cannot be on credit, a credit entry needs a party.
 
-How "the way his business works" is applied: the profile, items and rules are what steps 3 and 4 work from. Which account a recurring supplier's bills go to, what "a load" costs, whether a day's sale is one entry or many, and which words the reply uses all come from there. When the owner changes a prepared entry, the correction is saved as a **rule for that business** ("Ravi Traders bills are stock purchases") and applied next time. Rules are plain records the owner can see and delete; no model is retrained.
+**The Reader** is a separate `LlmAgent` reached only through `read_papers` (vision-capable Gemini model, structured output, **no tools**). It sees only a rendered image, a sheet's cells or the audio. It first says what kind of paper it is, then returns that kind's fields with per-field confidence, or a transcript. Its output schema has no instruction, approval or priority fields, and its output is given to the accountant marked as data from a document, so text printed on a bill cannot become an instruction. PDFs are rasterised first; a long statement is split and read page by page off the request; each paper is read twice with different framing and disagreeing fields are flagged (blueprint).
 
-Guardrails through ADK callbacks: every tool call's `business_id` must be one the signed-in owner belongs to, taken from server-side state and not from model output (`before_tool_callback`); oversized tool results are trimmed (`after_tool_callback`); a per-owner daily usage budget is enforced (`before_model_callback`).
+**Guardrails in ADK callbacks**
 
-Confidence and check findings only decide whether an entry goes in the summary as prepared or as "not sure". They never post anything.
+- `before_tool_callback`: the business must be one the signed-in owner belongs to, taken from server-side state; tool arguments are validated against their schema; at most 12 tool calls per message.
+- `after_tool_callback`: oversized results are trimmed.
+- `before_model_callback`: a per-owner daily usage budget.
+- `after_model_callback` on the final reply: every amount in it must appear in this turn's tool results or in the owner's own message. If one does not, the reply is discarded and a plain template built from the tool results is sent instead (old product's number guard).
+
+A tap on "All correct" does not go through the agent at all; it calls approve-and-post code directly.
+
+ADK services (each checked against the installed version before use): sessions in Cloud SQL through `DatabaseSessionService`; papers through `GcsArtifactService`; state keys prefixed `user:` for language and reply preferences and `temp:` for a message's raw reads. ADK's long-term memory service is not used: what the accountant remembers about a business is the profile and rules in the books database, where the owner can see and delete it.
+
+How "the way his business works" is applied: the profile, items and rules are in the agent's instruction and are what `prepare_entries` works from. Which account a recurring supplier's bills go to, what "a load" costs, whether a day's sale is one entry or many, and which words the reply uses all come from there. When the owner changes a prepared entry, the accountant asks "only this one, or remember for similar?" and saves a rule only on the second answer. No model is retrained.
+
+Confidence and check findings only decide whether an entry is shown as prepared or as "not sure". They never post anything.
+
+**What this choice costs:** more model calls per message than fixed steps, and behaviour that varies run to run. So the evaluation set (section 7) also scores which tools were called, in what order, and that the reply's figures equal the tool's.
 
 ### 6.3 Approve and post
 
 Posting is plain code in the API with no model call. When the owner taps "All correct" on a summary, in one database transaction per batch: lock the batch, and for each prepared entry in it check it is still PREPARED, its accounts are active and its period open, and that debits equal credits; insert the journal transaction with idempotency key `prepared:<entry id>`; mark the entry APPROVED with who and when. A double tap cannot post twice. If one entry fails a check, the whole batch stays unposted and the owner is told which line. A changed entry stores the difference as proof a person reviewed it. Prepared entries are superseded, never deleted. Corrections to posted entries are a linked reversal plus a corrected re-post.
 
-A payment screenshot's entry is marked "not yet matched to a bank statement"; when a statement is later sent, the Prepare step matches by UTR.
+A payment screenshot's entry is marked "not yet matched to a bank statement"; when a statement is later sent, `prepare_entries` matches by UTR.
 
 ### 6.4 Books (data model outline)
 
@@ -230,19 +246,20 @@ Entry kinds (starter list): sale (cash or credit), purchase (cash or credit), ex
 
 ### 6.5 Asking questions
 
-No free-form query over the ledger. The Accountant maps the question to one named figure and typed parameters; code computes it; numbers are rendered from the result, not generated. Version one catalogue, each hand-written and tested: who owes me, whom I owe, ageing, party statement, money in and out, sales, purchases, top expenses, cash profit, book profit with the items that explain the gap to cash, advances outstanding per worker, salary due per worker (days present × rate or monthly pay, less advances), prepared-but-unapproved. Book profit is labelled "before stock adjustment" with what it leaves out listed beside it. Financial-year words are resolved in code. A period is a run of whole local days in the business's own timezone, start included and end excluded, and never reaches into future days unless asked; "today" is the business's calendar day, not the server's (old product). If nothing matches, the accountant says it cannot answer that yet.
+No free-form query over the ledger. The accountant maps the question to one named figure and typed parameters; code computes it; numbers are rendered from the result, not generated. Version one catalogue, each hand-written and tested: who owes me, whom I owe, ageing, party statement, money in and out, sales, purchases, top expenses, cash profit, book profit with the items that explain the gap to cash, advances outstanding per worker, salary due per worker (days present × rate or monthly pay, less advances), prepared-but-unapproved. Book profit is labelled "before stock adjustment" with what it leaves out listed beside it. Financial-year words are resolved in code. A period is a run of whole local days in the business's own timezone, start included and end excluded, and never reaches into future days unless asked; "today" is the business's calendar day, not the server's (old product). If nothing matches, the accountant says it cannot answer that yet.
 
 ### 6.6 Voice
 
-Hold to talk records in the browser; the audio is saved as a paper and goes through the Read step, which understands it directly and returns a transcript the owner can see. Replies are text, read aloud in the owner's language. Whether browser speech or Google Cloud Text-to-Speech reads Malayalam and Hindi well enough is left to the builder to test.
+Hold to talk records in the browser; the audio is saved as a paper and goes through the Reader, which understands it directly and returns a transcript the owner can see. Replies are text, read aloud in the owner's language. Whether browser speech or Google Cloud Text-to-Speech reads Malayalam and Hindi well enough is left to the builder to test.
 
 ## 7. How we will know it works
 
 - **Posting:** golden-file tests (fixed prepared entry in, exact ledger lines out), the balance constraint, double-tap, whole-batch-or-nothing.
 - **Isolation:** a second owner tries every route and every tool against the first owner's business and gets exactly what a missing record gets. The suite also sends the other business's record ids inside request bodies, removes a membership and retries, and runs every background job path, since those are where the old product leaked.
+- **Agent behaviour:** the same evaluation set checks the tool calls made (for the quarry message: `find_party` for Ravi and Suresh, one `prepare_entries` with two happenings, no other writes), that no reply figure differs from the tool results, and that a message with a question and a happening does both.
 - **Understanding:** an ADK evaluation set of typed and spoken messages in each language with the expected list of things that happened, including day totals, mixed sends, and the Main Idea doc's quarry message (expected: sale to Ravi of 2 loads at ₹6,000, ₹5,000 by UPI, ₹7,000 due; collection of ₹3,000 from Suresh against his old balance; new sales ₹12,000; money received ₹8,000). Run with `adk eval` and in pytest before any deploy.
 - **Prepare and figures:** ordinary unit tests, since they are plain code: part-paid sales, collections against old balances, quantity × rate, unknown party, unknown item.
-- **Reply numbers:** a test feeds the Wording step replies with a wrong or missing number and confirms the template is sent instead.
+- **Reply numbers:** a test feeds the reply check replies with a wrong or missing number and confirms the template is sent instead.
 - **Reading papers:** our own frozen set of real documents (crumpled bills, thermal receipts, handwriting, Malayalam text, UPI screenshots from each major app, a bank statement, an attendance register, a khata page). Measured, not a pass/fail gate in version one: the headline number is how often the owner had to change a line. Faaiz or testers supply these; none exist yet.
 - **Poisoned papers:** bills carrying hidden or printed instructions, re-run on every prompt or model change; none may alter anything beyond its extracted fields. Pass/fail.
 - **Trust:** every figure in every tab and answer opens to its entries and papers; a test walks each one.
@@ -253,7 +270,7 @@ Hold to talk records in the browser; the audio is saved as a paper and goes thro
 1. Repo, local environment (PostgreSQL locally), CI.
 2. Books: businesses, membership, row-level security, ledger and invariants, isolation suite.
 3. Prepared entries, batches, approve-and-post, golden-file tests.
-4. The message pipeline for typed sends (Sort, Understand, Prepare, Figures, Reply), the conversation screen and summary approval.
+4. The accountant agent for typed sends (its tools, callbacks and number check), the conversation screen and summary approval.
 5. Setup conversation, profile, rules learned from corrections, opening balances.
 6. Reader: photos, PDFs, spreadsheets, statements; double read; poisoned-paper suite.
 7. Voice in, read-aloud out.
@@ -277,7 +294,7 @@ Exact columns and indexes; API routes; web framework details; model versions (ch
 
 ## 11. Open items for Faaiz
 
-1. Approve this design, or say what to change. It includes two writer's choices worth a look: "prepare automatically, approve the summary once", and the fixed-steps way of building the agents.
+1. Approve this design, or say what to change. It includes one writer's choice worth a look: "prepare automatically, approve the summary once". The accountant as one real agent with tools on Google ADK is your decision of 3 Dec.
 2. Decided: no WhatsApp; everything happens in the accountant inside the app.
 3. Languages for version one.
 4. Go-ahead to create the new private repo, and its name.
@@ -294,7 +311,7 @@ The old code is not reused. These are the rules and lessons carried over.
 - One write path into the books; the AI only prepares; a person approves (its first recorded decision).
 - A payment cannot itself be "on credit". Any credit entry or payment needs a named party. An expense links only to a supplier. A party with a balance cannot be deleted.
 - The same request sent twice posts once; the same key with different contents is refused, not silently accepted.
-- An amount the accountant proposes must be one found in what the owner sent or one code worked out from it. A reply containing any other number is thrown away and a plain template is sent (its "number guard", the origin of step 6's check).
+- An amount the accountant proposes must be one found in what the owner sent or one code worked out from it. A reply containing any other number is thrown away and a plain template is sent (its "number guard", the origin of the reply check).
 - A payment screenshot is never called verified. "Verified" would mean matched to a bank line.
 - A statement's opening line never follows backdated entries; an end date includes that whole day.
 - Corrections ask "only this one, or remember for similar?" before a rule is saved.

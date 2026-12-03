@@ -6,11 +6,11 @@
 
 **Goal:** Build Profit OS from nothing: an accountant inside a phone-friendly web app that an owner sends bills, notes and voice to, which prepares the books the way that business works and posts only what the owner approves.
 
-**Architecture:** One Python service (FastAPI + Google ADK) over PostgreSQL, with a React web client. Models read papers, understand words and word the reply; plain code matches, computes, checks and posts. Every table is scoped to a business and guarded by PostgreSQL row-level security.
+**Architecture:** One Python service (FastAPI + Google ADK) over PostgreSQL, with a React web client. The accountant is one ADK agent with tools; the tools' code matches, computes, checks and prepares, a separate tool-less reader handles papers, and only the owner's approval posts. Every table is scoped to a business and guarded by PostgreSQL row-level security.
 
 **Tech Stack:** Python 3.12, FastAPI, SQLAlchemy 2, Alembic, psycopg 3, PostgreSQL 16, pytest, ruff, uv; Google ADK (Python) with Gemini; React + TypeScript + Vite; later Cloud Run, Cloud SQL, Cloud Storage, Secret Manager, Identity Platform in `asia-south1`.
 
-**Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 4) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
+**Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 5) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
 
 ## How this plan is split
 
@@ -19,7 +19,7 @@ The design covers several subsystems, so it is six plans, each ending in working
 | Plan | Delivers | Design steps | Needs from Faaiz before it starts |
 |---|---|---|---|
 | 1. Books and posting | Businesses, isolation, double-entry ledger, prepared entries, approve-and-post, nightly check, API for all of it | 1–3 | Design approval; repository go-ahead and name |
-| 2. The accountant, typed | Sort, Understand, Prepare, Figures, Reply; conversation screen; summary approval; understanding evaluation set | 4 | Gemini development key (secure form); languages |
+| 2. The accountant, typed | The accountant agent, its tools, callbacks and reply number check; conversation screen; summary approval; evaluation set scoring tool calls and figures | 4 | Gemini development key (secure form); languages |
 | 3. Setup and learning | Setup conversation, profile, items and units, opening balances, rules from corrections, consent record | 5 | — |
 | 4. Papers and voice | Reader for photos, PDFs, spreadsheets, statements; paper-kind step; double read; poisoned-paper suite; hold-to-talk; read-aloud | 6–7 | Real sample documents and voice notes |
 | 5. One place | All-businesses view, tabs, figure catalogue, questions, dues and reminder drafts, staff money, export, account export and deletion | 8–10 | Decision on staff money in version one; Grok's approved design |
@@ -461,13 +461,13 @@ All suites are green in CI; `docker compose up`, `alembic upgrade head` and the 
 
 Written in full when reached. Fixed now so nothing from the design is lost:
 
-**Plan 2, the accountant, typed.** Verify ADK APIs against the installed version first. `Happening` schema (kind, party as spoken, item, quantity, unit, rate, amount, how paid, paid now, against this sale or old balance, date, unsure-of). Sort, Interpreter (no tools), Prepare (no model: matching, quantity × rate, part-paid split, oldest-dues allocation, duplicate and total checks), Figures, Wording with the number check and template fallback. Daily usage budget per owner. Conversation screen with summary, "All correct", "Change". Understanding evaluation set in English, Hindi/Hinglish and Malayalam/Manglish, including the quarry message, day totals, "40k", *hazaar*, *kadathil*, *udhaar*; run by `adk eval` and pytest. Word list rebuilt from the old product's language pack as plain data.
+**Plan 2, the accountant, typed.** Verify ADK APIs against the installed version first. One accountant `LlmAgent` with tools `find_party`, `find_item`, `prepare_entries(happenings)`, `change_prepared`, and no posting tool. `Happening` schema (kind, party as spoken, item, quantity, unit, rate, amount, how paid, paid now, against this sale or old balance, date, unsure-of). `prepare_entries` is plain code over Plan 1's `add_prepared`: matching, quantity × rate, part-paid split, oldest-dues allocation, duplicate and total checks, summary figures. Callbacks: business from server state, argument validation, 12 tool calls per message, daily usage budget per owner, reply number check with template fallback. Evaluation also scores tool calls and that reply figures equal tool results. Conversation screen with summary, "All correct", "Change". Understanding evaluation set in English, Hindi/Hinglish and Malayalam/Manglish, including the quarry message, day totals, "40k", *hazaar*, *kadathil*, *udhaar*; run by `adk eval` and pytest. Word list rebuilt from the old product's language pack as plain data.
 
-**Plan 3, setup and learning.** Setup guide with `save_profile_section`; profile, items, units, usual rates; opening balances as prepared entries; rules saved after "only this one, or remember for similar?"; rules visible and deletable; stored acceptance at first run; "which books am I in" on every screen with a re-checked switch.
+**Plan 3, setup and learning.** `save_profile_section` and `save_rule` tools on the accountant; profile, items, units, usual rates; opening balances as prepared entries; rules saved after "only this one, or remember for similar?"; rules visible and deletable; stored acceptance at first run; "which books am I in" on every screen with a re-checked switch.
 
 **Plan 4, papers and voice.** Rasterise PDFs; paper-kind step before reading; Reader with per-field confidence and no tools; double read with disagreement flags; statements page by page off the request; UTR matching; "not yet matched to a bank statement"; poisoned-paper suite as a pass/fail gate; hold-to-talk, transcript shown, read-aloud; measured, not gated, accuracy on Faaiz's real documents.
 
-**Plan 5, one place.** All-businesses view; tabs; the figure catalogue with a stated period on every answer; Answerer with `ask_metric` and `draft_reminder`; staff, attendance, advances, salary due (if Faaiz keeps them in version one); spreadsheet export with papers; download-everything and delete-account; the walk-every-figure trust test; Grok's approved design applied.
+**Plan 5, one place.** All-businesses view; tabs; the figure catalogue with a stated period on every answer; `ask_metric` and `draft_reminder` tools on the accountant; staff, attendance, advances, salary due (if Faaiz keeps them in version one); spreadsheet export with papers; download-everything and delete-account; the walk-every-figure trust test; Grok's approved design applied.
 
 **Plan 6, Google Cloud.** Only after Faaiz approves a project and spend. Three projects, least-privilege service accounts, Cloud Run, Cloud SQL, private bucket, Secret Manager, Identity Platform phone sign-in behind `auth.Verifier`, Cloud Tasks, tracing, daily backups in India with a stated expiry, budget alerts, a deploy checklist and rollback.
 
