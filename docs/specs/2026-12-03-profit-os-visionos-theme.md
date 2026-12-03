@@ -1,8 +1,30 @@
 # Profit OS — visionOS-style theme plan
 
-Status: **proposal, 3 December 2026.** Faaiz asked for "a proper new premium design" and then for a visionOS theme. Under the studio rules Grok owns the final look, so this is the direction and the token system for Grok to take to finished screens and for Faaiz to approve. Nothing is built from it yet.
+Status: **proposal, 3 December 2026, revised the same day to the warm direction in section 0.** Faaiz asked for "a proper new premium design" and then for a visionOS theme. Under the studio rules Grok owns the final look, so this is the direction and the token system for Grok to take to finished screens and for Faaiz to approve. Nothing is built from it yet.
 
 **Limits of this plan.** The Apple design skill's reference pages were not available in this session, so nothing here is quoted from Apple's guidelines; platform statements are the writer's judgment and should be checked against the current guidelines before sign-off. Profit OS is a web app, so Apple's principles and foundations apply (accessibility, colour, type, layout, writing), not its native platform conventions. Contrast figures below are computed from the hex values, at the worst case stated.
+
+## 0. Update, 3 Dec: warm direction chosen from Faaiz's reference
+
+Faaiz shared a reference (a smart-home app: brown glass panels over a warm, out-of-focus room lit by an orange lamp, white pill chips, white cards mixed with glass cards, a floating tab pill) and said "something like this". The reference is someone else's design, so its qualities are taken and nothing is copied.
+
+A working mock-up in that direction is at `docs/design/profit-os-look.html` (three screens: send and approve, today across businesses, who owes me). **It supersedes the navy and teal palette in section 3 below.** Sections 2 and 4–10 still hold, and the reference fits the signature well: its mix of glass cards and white cards is exactly "glass = prepared, solid = in the books".
+
+What changed:
+
+| Token | Warm value | Role |
+|---|---|---|
+| Room | `#170D08` to `#8A4B22`, with one lamp glow `#F08A3C` | Backdrop |
+| Glass | `rgba(52,28,15,.44)` with blur | Windows, ornaments |
+| Tile | white at 10% | Prepared entries, unselected chips |
+| Plate | `rgba(20,10,5,.38)` | Rows, entry lines, bars |
+| Solid | `#FFF8F2`, ink `#2A1A12` (15.9:1) | Approved entries, selected chip, the main button |
+| Accent | `#FF8A4C` with dark ink (7.2:1) | The talk button only. White text on orange is 3.4:1 and is not used |
+| Good / problem on solid | `#0B6B4A` (6.2:1) / `#B3261E` (6.2:1) | Status words, always with a word and a mark |
+
+- Status colours appear as text only on solid surfaces; on glass, status is a solid pill. This avoids weak red-on-brown.
+- Type: Outfit for headings and figures, Inter for small text (both open fonts), replacing the system-font proposal.
+- The backdrop is drawn with gradients, not a photograph, so it costs nothing to load.
 
 ## 1. What "visionOS" means for a phone web app
 

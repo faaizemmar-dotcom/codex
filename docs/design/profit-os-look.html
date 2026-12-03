@@ -1,0 +1,153 @@
+<title>Profit OS Look</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@500;600&display=swap">
+<style>
+/* Layout: three phone-sized glass windows floating in one warm, out-of-focus room; controls sit on detached pills. */
+:root{
+  color-scheme:dark;
+  --room-deep:#170d08; --room-mid:#4a2a18; --room-glow:#8a4b22; --lamp:#f08a3c;
+  --glass:rgba(52,28,15,.44); --glass-hi:rgba(255,255,255,.26); --glass-lo:rgba(255,255,255,.07);
+  --tile:rgba(255,255,255,.10); --plate:rgba(20,10,5,.38);
+  --ink:#fff; --ink-2:rgba(255,255,255,.80);
+  --solid:#fff8f2; --solid-ink:#2a1a12; --solid-ink-2:rgba(42,26,18,.68);
+  --accent:#ff8a4c; --accent-ink:#2a1a12;
+  --good:#a8f0cf; --good-solid:#0b6b4a; --problem-solid:#b3261e;
+  --display:"Outfit",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+body{
+  font-family:var(--body); font-weight:500; color:var(--ink); min-height:100%;
+  background:
+    radial-gradient(60% 45% at 88% 62%, rgba(240,138,60,.85), transparent 70%),
+    radial-gradient(40% 55% at 78% 18%, rgba(255,190,120,.35), transparent 70%),
+    radial-gradient(55% 60% at 12% 30%, rgba(60,110,120,.35), transparent 70%),
+    radial-gradient(90% 70% at 45% 90%, var(--room-mid), transparent 75%),
+    linear-gradient(160deg,var(--room-glow),var(--room-deep) 70%);
+  background-color:var(--room-deep); background-attachment:fixed;
+  padding-block:28px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.intro{max-width:1100px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;justify-content:space-between}
+.intro h1{font:600 22px/1.2 var(--display);margin:0;letter-spacing:.01em}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:14px;border-radius:5px;display:inline-block}
+.sw.g{background:var(--tile);box-shadow:inset 0 0 0 1px var(--glass-hi)} .sw.s{background:var(--solid)}
+.stage{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;align-items:start}
+.win{
+  position:relative;border-radius:36px;padding:18px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:14px;
+  background:var(--glass);-webkit-backdrop-filter:blur(36px) saturate(150%);backdrop-filter:blur(36px) saturate(150%);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-lo),0 28px 60px rgba(0,0,0,.45);
+}
+.cap{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center;margin-top:10px}
+.top{display:flex;align-items:center;gap:8px}
+.chip{font:500 13px/1 var(--display);padding:11px 16px;border-radius:999px;background:var(--tile);color:var(--ink);border:0;cursor:pointer}
+.chip.on{background:var(--solid);color:var(--solid-ink)}
+.round{width:40px;height:40px;border-radius:50%;background:var(--tile);display:grid;place-items:center;flex:none}
+.ai{margin-left:auto;font:600 11px/1 var(--body);letter-spacing:.06em;padding:8px 10px;border-radius:999px;background:var(--tile)}
+h2{font:500 26px/1.15 var(--display);margin:6px 2px 0;text-wrap:balance} .sub{margin:2px 2px 0;color:var(--ink-2);font-size:14px}
+.me{align-self:flex-end;max-width:86%;background:var(--tile);border-radius:22px 22px 6px 22px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.me b{font-weight:600;display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px}
+.card{border-radius:24px;padding:14px;background:var(--tile);box-shadow:inset 0 1px 0 var(--glass-lo);display:flex;flex-direction:column;gap:10px;transition:background .35s,color .35s}
+.card .who{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.state{display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:999px;background:var(--plate);color:var(--ink);letter-spacing:.04em}
+.line{border-radius:16px;padding:12px;background:var(--plate);display:grid;grid-template-columns:1fr auto;gap:4px 10px;transition:background .35s,color .35s}
+.line .t{font:500 15px/1.3 var(--display)} .line .a{font:600 17px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.line .d{grid-column:1/-1;font-size:13px;color:var(--ink-2)}
+.tot{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:10px 4px 0;border-top:1px solid var(--glass-hi);font-variant-numeric:tabular-nums}
+.tot b{font:600 15px var(--display)}
+.card.booked,.card.booked .line{background:var(--solid);color:var(--solid-ink)}
+.card.booked .line{box-shadow:inset 0 0 0 1px rgba(42,26,18,.10)}
+.card.booked .who,.card.booked .d{color:var(--solid-ink-2)} .card.booked .tot{border-top:2px solid var(--solid-ink)}
+.card.booked .state{background:var(--good-solid);color:#fff}
+.orn{align-self:center;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 24px rgba(0,0,0,.35);margin-top:-4px}
+.btn{font:600 15px/1 var(--display);border:0;border-radius:999px;padding:14px 20px;min-height:48px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.go{background:var(--solid);color:var(--solid-ink)}
+.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:8px;padding:8px;border-radius:999px;background:var(--plate);box-shadow:inset 0 1px 0 var(--glass-lo);margin-top:auto}
+.bar .talk{flex:1;text-align:center;font:500 14px var(--display);color:var(--ink-2)}
+.mic{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.tabs{display:flex;justify-content:space-between;padding:6px;border-radius:999px;background:var(--plate);box-shadow:inset 0 1px 0 var(--glass-lo)}
+.tabs button{border:0;background:transparent;color:var(--ink-2);font:500 12.5px/1 var(--display);padding:0 12px;min-height:48px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--tile);color:var(--ink);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.hero{text-align:center;padding:10px 0 2px}
+.hero .n{font:500 54px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em} .hero .n small{font-size:26px;font-weight:500;margin-right:2px}
+.hero .l{color:var(--ink-2);font-size:14px;margin-top:6px}
+.arc{height:96px;margin:-6px 8px -52px;border:2px solid var(--glass-hi);border-bottom:0;border-radius:200px 200px 0 0;position:relative}
+.arc i{position:absolute;right:14%;top:8px;width:18px;height:18px;border-radius:50%;background:var(--solid);box-shadow:0 0 18px rgba(255,220,180,.8)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:24px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;background:var(--tile);box-shadow:inset 0 1px 0 var(--glass-lo);min-width:0}
+.tile.solid{background:var(--solid);color:var(--solid-ink)} .tile.warm{background:linear-gradient(160deg,rgba(255,170,120,.55),rgba(255,138,76,.30))}
+.tile .k{font:500 14px var(--display)} .tile .v{font:600 22px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.tile .n2{font-size:12.5px;color:var(--ink-2)} .tile.solid .n2{color:var(--solid-ink-2)}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--plate);display:grid;place-items:center} .tile.solid .dot{background:rgba(42,26,18,.08)}
+.up{color:var(--good-solid);font-weight:600} .due{color:var(--problem-solid);font-weight:600}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:20px;background:var(--plate)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--tile);display:grid;place-items:center;font:600 14px var(--display)}
+.row .nm{font:500 15px/1.2 var(--display)} .row .mt{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.row .am{font:600 16px var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:inline-block;font:600 11px/1 var(--body);padding:5px 8px;border-radius:999px;margin-top:4px;background:var(--solid);color:var(--problem-solid)}
+.tag.ok{color:var(--good-solid)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.card,.line{transition:none}}
+@media (prefers-reduced-transparency:reduce){.win,.orn{-webkit-backdrop-filter:none;backdrop-filter:none;background:#2e1a10}}
+</style>
+
+<div class="intro">
+  <h1>Profit OS · look study</h1>
+  <div class="key"><span><i class="sw g"></i>Glass = prepared, not in the books yet</span><span><i class="sw s"></i>Solid = approved, in the books</span></div>
+</div>
+
+<div class="stage">
+
+  <section class="win" aria-label="Accountant">
+    <div class="top"><div class="round"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></svg></div>
+      <button class="chip on" id="biz-quarry">Quarry</button><button class="chip" id="biz-shop">Shop A</button><span class="ai">AI</span></div>
+    <div class="me"><b>You · voice note</b>Ravi took two loads at 6,000 each. 5,000 UPI today, balance kadathil. Suresh also paid 3,000 from his old balance.</div>
+    <div class="card" id="summary">
+      <div class="who"><span>Accountant · Quarry</span><span class="state" id="state">◌ Prepared</span></div>
+      <div class="line"><span class="t">Ravi · 2 loads × ₹6,000</span><span class="a">₹12,000</span><span class="d">₹5,000 came by UPI · ₹7,000 kadathil</span></div>
+      <div class="line"><span class="t">Suresh paid, old balance</span><span class="a">₹3,000</span><span class="d">He now owes ₹4,500</span></div>
+      <div class="tot"><span>New sales <b>₹12,000</b></span><span>Money received <b>₹8,000</b></span></div>
+    </div>
+    <div class="orn"><button class="btn go" id="approve">✓ All correct</button><button class="btn" id="change">Change</button></div>
+    <div class="bar"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><div class="talk">Hold to talk</div><div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+    <div class="cap">Send and approve</div>
+  </section>
+
+  <section class="win" aria-label="Today">
+    <div class="top"><button class="chip on" id="all">All businesses</button><button class="chip" id="q2">Quarry</button><button class="chip" id="s2">Shop A</button></div>
+    <h2>Hi Faaiz</h2><p class="sub">Today, across 2 businesses</p>
+    <div class="arc"><i></i></div>
+    <div class="hero"><div class="n"><small>₹</small>52,000</div><div class="l">Sales today</div></div>
+    <div class="bento">
+      <div class="tile solid"><div class="dot"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div><div class="k">Money in</div><div class="v">₹36,000</div><div class="n2"><span class="up">↑ Received</span> · cash and UPI</div></div></div>
+      <div class="tile"><div class="dot"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div><div><div class="k">Money out</div><div class="v">₹14,950</div><div class="n2">3 bills · 1 advance</div></div></div>
+      <div class="tile warm"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><div class="k">Waiting for you</div><div class="v">1 bill</div><div class="n2">Total torn off · look</div></div></div>
+      <div class="tile solid"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></div><div><div class="k">Cash profit</div><div class="v">₹21,050</div><div class="n2">Book profit ₹24,200</div></div></div>
+    </div>
+    <div class="tabs" role="tablist"><button class="on" id="t1">Today</button><button id="t2">Owed</button><button id="t3">I owe</button><button id="t4">Profit</button><button id="t5">More</button></div>
+    <div class="cap">One place</div>
+  </section>
+
+  <section class="win" aria-label="Who owes me">
+    <div class="top"><div class="round"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><button class="chip on" id="q3">Quarry</button><button class="chip" id="s3">Shop A</button></div>
+    <h2>Who owes me</h2>
+    <div class="hero" style="padding-top:2px"><div class="n"><small>₹</small>38,500</div><div class="l">From 6 customers · as of today</div></div>
+    <div class="rows">
+      <div class="row"><div class="av">R</div><div><div class="nm">Ravi</div><div class="mt">2 loads today</div><span class="tag ok">New today</span></div><div class="am">₹7,000</div></div>
+      <div class="row"><div class="av">S</div><div><div class="nm">Suresh</div><div class="mt">Paid ₹3,000 today</div></div><div class="am">₹4,500</div></div>
+      <div class="row"><div class="av">MK</div><div><div class="nm">MK Builders</div><div class="mt">Oldest bill 47 days</div><span class="tag">! Overdue</span></div><div class="am">₹18,000</div></div>
+      <div class="row"><div class="av">A</div><div><div class="nm">Anil Transport</div><div class="mt">Oldest bill 12 days</div></div><div class="am">₹9,000</div></div>
+    </div>
+    <div class="orn" style="margin-top:2px"><button class="btn go" id="remind">Draft a reminder</button></div>
+    <div class="tabs"><button id="u1">Today</button><button class="on" id="u2">Owed</button><button id="u3">I owe</button><button id="u4">Profit</button><button id="u5">More</button></div>
+    <div class="cap">Every number opens to its entries</div>
+  </section>
+
+</div>
+
+<script>
+const card=document.getElementById('summary'),state=document.getElementById('state'),go=document.getElementById('approve');
+go.addEventListener('click',()=>{const on=card.classList.toggle('booked');state.textContent=on?'✓ In the books':'◌ Prepared';go.textContent=on?'↺ Show prepared':'✓ All correct';});
+</script>
