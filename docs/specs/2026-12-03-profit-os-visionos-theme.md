@@ -1,5 +1,7 @@
 # Profit OS — visionOS-style theme plan
 
+> **Superseded for colour, type and backdrop** by `2026-12-03-profit-os-app-look-design.md` (thread image, black, green and gold), which is awaiting Faaiz's approval. The signature, layout, accessibility and blur budget below still hold.
+
 Status: **proposal, 3 December 2026, revised the same day to the warm direction in section 0.** Faaiz asked for "a proper new premium design" and then for a visionOS theme. Under the studio rules Grok owns the final look, so this is the direction and the token system for Grok to take to finished screens and for Faaiz to approve. Nothing is built from it yet.
 
 **Limits of this plan.** The Apple design skill's reference pages were not available in this session, so nothing here is quoted from Apple's guidelines; platform statements are the writer's judgment and should be checked against the current guidelines before sign-off. Profit OS is a web app, so Apple's principles and foundations apply (accessibility, colour, type, layout, writing), not its native platform conventions. Contrast figures below are computed from the hex values, at the worst case stated.

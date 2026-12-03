@@ -1,0 +1,132 @@
+# Profit OS — the app's look: thread, glass and gold
+
+Status: **draft for Faaiz's approval, 3 December 2026.** It changes the look of the app screens only. It replaces sections 5.1 to 5.4 of `2026-12-03-profit-os-ui-design.md` (the approved screen design) and the palettes in `2026-12-03-profit-os-visionos-theme.md`. Every other section of the approved screen design stands unchanged. Under the studio rules Grok owns the finished look; this is the direction and the values to start from.
+
+## 1. Intent
+
+Faaiz collected three references (a flying perspective grid, a cinematic serif hero with liquid glass, and his own thread image in black, green and gold) and wants them as the look of the Profit OS app itself, the accountant's screens. A marketing site was built from them by mistake; it stays in `docs/design/profit-os-site/` as a reference only.
+
+The job of every screen is unchanged: let the owner see what the accountant prepared and trust the numbers.
+
+## 2. What Faaiz decided
+
+1. **New look, same screens.** The approved screens, layout and talk bar stay.
+2. **Profit OS builds its own glass components**, drawn to match the look of `fluid-design-io/vision-ui`. That repository has no licence, so none of its code goes into the app. It is a visual reference only.
+3. **The thread image sits behind every screen.** The flying grid appears in two places only: the sign-in screen, and while the accountant is reading what the owner sent.
+
+## 3. Goals, non-goals, anti-goals
+
+- **Goals:** a look that is recognisably Profit OS; figures as easy to read as in the approved design; smooth on a mid-range Android phone.
+- **Non-goals:** a light version (see section 9); new screens or navigation; a marketing site.
+- **Anti-goals:** money figures sitting directly on the image; decoration that moves while the owner is reading numbers; any third-party code without a licence.
+
+## 4. Approaches considered
+
+| Approach | Trade-off | Outcome |
+|---|---|---|
+| Thread image everywhere, grid for sign-in and "working" | Still backdrop, so figures stay readable and blur stays cheap. The grid keeps a meaning: the accountant is working. | **Chosen** |
+| Grid behind every screen | Most striking. Constant motion behind figures tires the eye and costs frames on cheap phones. | Chosen first, then replaced |
+| Image as sky, grid as floor, on every screen | Uses both, but two strong textures compete with the glass for attention. | Not chosen |
+| Thread image only, no grid | Calmest and simplest. Loses the one piece of motion that says "working". | Not chosen |
+
+## 5. The visual system (replaces 5.1 to 5.4 of the screen design)
+
+### 5.1 The room, the glass, the solid
+
+- **Room:** the thread image, fixed, covering the screen, under a dark scrim so glass and text read over the gold. It does not move or scroll with the content.
+- **Glass:** dark translucent surface with background blur and a thin light edge, brightest at the top-left and bottom-right corners. Used for windows, ornaments (the talk bar, the approval bar, the tab pill) and prepared entries.
+- **Plate:** a darker recess inside glass, for rows, entry lines and fields.
+- **Solid:** opaque cream with dark ink. Used for entries in the books, the one main button, and the selected chip.
+- **The signature is unchanged:** glass means prepared, solid means in the books, and each also carries a word and a mark.
+- **Three layers only:** room, window, ornament.
+
+### 5.2 Tokens
+
+| Token | Value | Role |
+|---|---|---|
+| `night` | `#050806` | Base colour behind the image; the scrim colour |
+| `scrim` | `night` at 72% (top) to 55% (bottom) | Over the image on every screen |
+| `glass` | `rgba(12,18,15,.46)`, blur 36px, saturation 150% | Windows, ornaments |
+| `glass-edge` | white 30% at the lit corners, 8% elsewhere | Edge of every glass surface |
+| `tile` | white at 9% | Prepared entries, unselected chips |
+| `plate` | `rgba(0,0,0,.30)` | Rows, entry lines, fields |
+| `ink` / `ink-2` | white 92% / white 66% | Text on glass |
+| `solid` / `solid-ink` | `#FFF8F2` / `#2A1A12` (15.9:1) | In-the-books entries, main button, selected chip |
+| `gold` / `gold-ink` | `#F0B04A` / `#1C130A` (9.6:1) | The talk button and the grid. Nothing else |
+| `moss` | `#0F3D2C` | Soft glow behind a window, at low opacity |
+| `good` / `problem` / `attention` | `#0B6B4A` (6.2:1) / `#B3261E` (6.2:1) / `#7A4F00` | Text on solid only |
+| `focus` | `#F0B04A`, 2px, 4px offset | Keyboard focus ring |
+
+Rules that follow from the numbers:
+
+- White text on gold is 1.9:1 and is never used. Text on gold is always `gold-ink`.
+- Gold is not a text colour for body copy. It may be used for small uppercase labels on `night` or glass (10.6:1 on `night`).
+- Status on glass is a small solid pill with the word and a mark. Coloured text is never set directly on glass.
+- Contrast for text on glass must be measured over the brightest gold part of the image, with the scrim, before sign-off. Targets: 4.5:1 under 18px, 3:1 above. If a pair fails, the scrim gets darker; the text does not get lighter in weight.
+
+### 5.3 Type, shape, icons
+
+- **Titles:** Instrument Serif (open font), regular weight, for screen titles, window titles and business names. Tight leading (1.0 to 1.05) and slightly negative tracking at large sizes.
+- **Everything else:** Inter. Money figures are always Inter, semibold, with tabular numerals and Indian grouping (₹1,20,000). Instrument Serif has one weight and no tabular numerals, so it is never used for figures.
+- **Scale:** hero figure 48/600 (Inter), title 28 (serif), body 17/500, secondary 15/500, label 13/600. No weight lighter than medium on glass. Everything scales with the phone's text-size setting; an entry line wraps its amount onto its own line and never truncates it.
+- **Shape:** window radius 36, tile 24, plate 18, ornaments and buttons fully rounded. Touch targets 48px, 8px apart.
+- **Icons:** one open-licence rounded line set, stroke matched to adjacent text.
+
+### 5.4 Motion
+
+- A reply window rises from the talk bar (300ms); the window behind dims to 60% and scales to 0.96.
+- On approval, each entry turns from glass to solid, top to bottom, 60ms apart.
+- Controls respond on press, not on release (scale 0.97 over 100ms).
+- **The grid** (section 6) is the only continuous motion in the app.
+- Reduced motion: the first two become cross-fades and the grid is still.
+
+## 6. The flying grid
+
+A gold grid on a plane tilted back to a glowing horizon, rows sliding toward the viewer. Pure CSS; no canvas, no script loop. The working component is `docs/design/profit-os-site/src/components/backgrounds/AzimuthGrid.tsx`.
+
+- **Sign-in and setup:** the grid fills the lower part of the screen under the thread image's sky, at full strength, with the scan band sweeping.
+- **While the accountant is working:** from the moment the owner sends something until the reply window appears, the grid fades in across the lower part of the screen behind the talk bar, with the scan band. When the reply arrives it fades out. This is the "working" signal; it also carries the word "Working" on the talk bar, so the meaning never rests on the animation alone.
+- **Everywhere else:** no grid.
+- **It stops** when the phone asks for reduced motion, when the device reports low memory, and when the app is in the background. The still grid must look finished.
+
+## 7. Components to build (Profit OS's own)
+
+Named for their job. Each is built once and used on every screen.
+
+| Component | Job |
+|---|---|
+| `Room` | The fixed image, scrim and optional grid |
+| `Window` | A glass panel holding one screen or one reply |
+| `Ornament` | A floating glass bar: talk bar, approval bar, tab pill |
+| `Tile` | One entry: glass when prepared, solid when in the books |
+| `Plate` | A recessed row or field |
+| `Button` | Main (solid), quiet (glass), talk (gold) |
+| `StatusPill` | A solid pill with a word and a mark |
+
+No code is copied from `vision-ui`. The copied files in `docs/design/profit-os-site/src/components/vision-ui/` stay in that prototype only and never enter the `profit-os` repository.
+
+## 8. Accessibility and performance
+
+- **Reduced transparency:** every glass surface becomes an opaque dark surface; prepared entries are told apart by a dashed outline and the word "Prepared".
+- **Increased contrast:** plates go opaque, glass edges become 1px white at 60%, `ink-2` rises to 85%.
+- **Blur budget:** at most three blurred surfaces on screen at once (window, talk bar, tab pill). Rows inside a scrolling list are never individually blurred.
+- **The image:** shipped in three widths with the browser choosing, so a phone does not download a desktop file. The current file is 1008×1792 and 825 KB; it needs a larger, compressed export for tablets and desktops.
+- **Acceptance test:** a test page measured on a mid-range Android phone. The look is accepted only if scrolling a list of 50 entries and the working grid both hold a steady frame rate there. If the grid fails, that class of phone gets the still grid.
+
+## 9. Calls made by the writer, for Faaiz to check
+
+1. **Dark only in version one.** The approved design followed the phone's light or dark setting. This look has no light version, and the image does not have one. A light version would be separate work with its own image.
+2. **Gold is reserved** for the talk button and the grid. The main "All correct" button stays solid cream, as approved, so the two most important controls never look alike.
+3. **Figures stay in Inter.** Only titles and names use the serif.
+4. **The thread image is the only backdrop.** One image for every business. Per-business backdrops are not in version one.
+5. **The image's rights.** It was generated with Grok. Faaiz should confirm he may use it commercially before launch.
+
+## 10. Left to the builder
+
+- Exact scrim strength, after measuring contrast over the brightest gold.
+- The image's crop and focal point at each screen shape.
+- The grid's fade timing around the working state.
+
+## 11. Next step
+
+On approval: update section 5 of the screen design to point here, and build Plan 5 (the app screens) from this document. Nothing in Plans 1 to 4 depends on it.
