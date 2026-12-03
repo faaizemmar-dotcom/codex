@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-display { font-family: 'Chakra Petch', ui-sans-serif, system-ui, sans-serif; }
+.font-mono-ui { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+/* ── AzimuthGrid ─────────────────────────────────────────────── */
+
+.azimuth-stage {
+  background: #06080C;
+  overflow: hidden;
+  perspective: 600px;
+  perspective-origin: 50% var(--az-horizon);
+}
+
+/* Wrapper carries the blend and the load fade; the inner layer carries the
+   resting opacity, so the fade ends exactly at the resting value. */
+.azimuth-glow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  animation: azimuth-glow 1.2s ease-out both;
+}
+.azimuth-glow__fill {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 14% at 50% var(--az-horizon), var(--az-color) 0%, transparent 100%);
+  opacity: calc(var(--az-k) * 0.14);
+}
+
+.azimuth-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--az-horizon);
+  height: 1px;
+  background: var(--az-color);
+  box-shadow: 0 0 30px var(--az-color), 0 0 80px var(--az-color);
+  opacity: calc(var(--az-k) * 0.7);
+}
+
+.azimuth-plane {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  top: var(--az-horizon);
+  height: 200%;
+  transform: rotateX(72deg);
+  transform-origin: 50% 0;
+  background-image:
+    linear-gradient(to right, var(--az-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--az-color) 1px, transparent 1px);
+  background-size: var(--az-cell) var(--az-cell);
+  background-clip: padding-box;
+  opacity: var(--az-k);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  animation: azimuth-fly var(--az-speed) linear infinite;
+}
+
+.azimuth-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--az-color), transparent);
+  box-shadow: 0 0 16px var(--az-color);
+  animation: azimuth-scan 3400ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.azimuth-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% var(--az-horizon), transparent 32%, #06080C 88%);
+}
+
+@keyframes azimuth-fly { from { background-position: 0 0; } to { background-position: 0 var(--az-cell); } }
+@keyframes azimuth-scan { 0% { top: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes azimuth-glow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes azimuth-in { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
+
+.azimuth-in { opacity: 0; animation: azimuth-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.azimuth-in--1 { animation-delay: 300ms; }
+.azimuth-in--2 { animation-delay: 800ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .azimuth-plane, .azimuth-scan, .azimuth-glow { animation: none; }
+  .azimuth-scan { display: none; }
+  .azimuth-in { animation: none; opacity: 1; }
+}
