@@ -76,7 +76,10 @@ h2{font:600 26px/1.15 var(--font);margin:0 2px;text-wrap:balance} .sub{margin:-8
 .row .am{font:600 16px var(--font);font-variant-numeric:tabular-nums;text-align:right}
 .tag{display:inline-block;font:600 11px/1 var(--font);padding:5px 8px;border-radius:999px;margin-top:5px;background:var(--solid);color:var(--problem)} .tag.ok{color:var(--good)}
 .talk{align-self:center;width:min(100%,300px);display:flex;align-items:center;gap:8px;padding:7px;border-radius:999px;position:relative;z-index:3}
-.talk .t{flex:1;text-align:center;font:500 14px var(--font);color:var(--ink-2)}
+.talk .t{flex:1;min-width:0;min-height:44px;text-align:center;font:500 13.5px var(--font);color:var(--ink-2);background:transparent;border:0;border-radius:999px;cursor:pointer}
+.talk .ti{flex:1;min-width:0;min-height:44px;font:500 15px var(--font);color:var(--ink);background:var(--plate);border:0;border-radius:999px;padding:0 14px}
+.talk .ti::placeholder{color:var(--ink-2)} .talk .ti:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.talk.rec .t{color:var(--ink);font-weight:600} .talk.rec .mic{transform:scale(1.12)}
 .round{width:44px;height:44px;border-radius:50%;background:var(--plate);display:grid;place-items:center;flex:none;color:var(--ink)}
 .mic{width:48px;height:48px;border-radius:50%;background:var(--main);color:var(--main-ink);display:grid;place-items:center;flex:none;border:0;cursor:pointer}
 .tabs{display:flex;justify-content:space-between;padding:6px;border-radius:999px;position:relative;z-index:3}
@@ -131,7 +134,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
         <div class="tile solid"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></div><div><div class="k">Cash profit</div><div class="v">₹21,050</div><div class="n2">Book profit ₹24,200</div></div></div>
       </div>
     </div>
-    <div class="talk frost"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><div class="t">Hold to talk</div><button class="mic" id="m1" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <div class="talk frost"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><button class="t" type="button">Hold to talk · Tap to type</button><input class="ti" type="text" aria-label="Type a message" placeholder="Type what happened…" hidden><button class="mic" id="m1" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
     <div class="tabs frost"><button class="on" id="t1">Today</button><button id="t2">Owed</button><button id="t3">I owe</button><button id="t4">Profit</button><button id="t5">More</button></div>
     <div class="cap">The talk bar is on every screen</div>
   </section>
@@ -154,7 +157,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
       </div>
       <div class="act frost"><button class="btn go" id="approve">✓ All correct</button><button class="btn" id="change">Change</button></div>
     </div>
-    <div class="talk frost"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><div class="t">Hold to talk</div><button class="mic" id="m2" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <div class="talk frost"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><button class="t" type="button">Hold to talk · Tap to type</button><input class="ti" type="text" aria-label="Type a message" placeholder="Type what happened…" hidden><button class="mic" id="m2" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
     <div class="tabs frost"><button id="u1">Today</button><button class="on" id="u2">Owed</button><button id="u3">I owe</button><button id="u4">Profit</button><button id="u5">More</button></div>
     <div class="cap">The reply rises over what you were looking at</div>
   </section>
@@ -176,7 +179,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
       </div>
       <p class="sub" style="margin:0 2px">1–3 Dec 2026 · every line opens to its entries</p>
     </div>
-    <div class="talk frost"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><div class="t">Hold to talk</div><button class="mic" id="m3" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <div class="talk frost"><div class="round"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><button class="t" type="button">Hold to talk · Tap to type</button><input class="ti" type="text" aria-label="Type a message" placeholder="Type what happened…" hidden><button class="mic" id="m3" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
     <div class="tabs frost"><button id="v1">Today</button><button id="v2">Owed</button><button id="v3">I owe</button><button class="on" id="v4">Profit</button><button id="v5">More</button></div>
     <div class="cap">Cash beside book, with what explains the gap</div>
   </section>
@@ -185,5 +188,13 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 <script>
 const card=document.getElementById('summary'),state=document.getElementById('state'),go=document.getElementById('approve');
+document.querySelectorAll('.talk').forEach(bar=>{
+  const t=bar.querySelector('.t'),ti=bar.querySelector('.ti');let timer=null,held=false;
+  const start=()=>{held=false;timer=setTimeout(()=>{held=true;bar.classList.add('rec');t.textContent='Listening… release to send';},350);};
+  const end=()=>{clearTimeout(timer);if(held){bar.classList.remove('rec');t.textContent='Hold to talk · Tap to type';}};
+  [t,bar.querySelector('.mic')].forEach(el=>{el.addEventListener('pointerdown',start);el.addEventListener('pointerup',end);el.addEventListener('pointerleave',end);});
+  t.addEventListener('click',()=>{if(held){held=false;return;}t.hidden=true;ti.hidden=false;ti.focus();});
+  ti.addEventListener('blur',()=>{if(!ti.value){ti.hidden=true;t.hidden=false;}});
+});
 go.addEventListener('click',()=>{const on=card.classList.toggle('booked');state.textContent=on?'✓ In the books':'◌ Prepared';go.textContent=on?'↺ Show prepared':'✓ All correct';});
 </script>

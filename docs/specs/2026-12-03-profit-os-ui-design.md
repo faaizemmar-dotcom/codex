@@ -105,14 +105,14 @@ Status on glass is a small solid pill containing the word and a mark; coloured t
  │  window: the current view      │
  │                                │
  ╰────────────────────────────────╯
-   ╭ 📷   🎤 Hold to talk     ⌨ ╮          talk bar (accountant)
+   ╭ 📷  Hold to talk · Tap to type 🎤 ╮   talk bar (accountant)
    ╰──────────────────────────╯
  ╭ Today  Owed  I owe  Profit  More ╮      tab bar
  ╰──────────────────────────────────╯
 ```
 
 - **Top ornament**: the business pill (always shows which books are open; opens the switcher) and the profile button.
-- **Talk bar**: attach a photo or file, hold to talk, or type. Present on every screen, including More and its sub-screens. Hidden only during sign-in and consent.
+- **Talk bar. Faaiz decided: "hold to talk / tap text".** One bar, labelled "Hold to talk · Tap to type". Press and hold anywhere on it (or on the mic) to record; release to send, slide away to cancel. A single tap turns the bar into a text field with the keyboard up and a send button in place of the mic; leaving it empty turns it back. The camera button at its left attaches a photo or file. Present on every screen, including More and its sub-screens. Hidden only during sign-in and consent. My call: a hold counts after about a third of a second, so a tap is never mistaken for one; keyboard users get the text field on Enter and recording on a held Space.
 - **Tab bar**: Today, Owed, I owe, Profit, More. The tab bar never moves or hides.
 - **Wide screens (900px and up)**: the window is centred at up to 760px; the tab bar becomes a vertical pill floating at the window's left edge; the talk bar stays under the window; the top ornament stays above it. Same parts, same behaviour.
 
