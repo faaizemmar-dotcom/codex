@@ -1,7 +1,5 @@
 import { Button } from '@/components/ui/button'
-
-const VIDEO_SRC =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4'
+import heroBackground from '@/assets/hero-threads.jpg'
 
 const serif = { fontFamily: "'Instrument Serif', serif" }
 const links = ['Home', 'Studio', 'About', 'Journal', 'Reach Us']
@@ -9,14 +7,17 @@ const links = ['Home', 'Studio', 'About', 'Journal', 'Reach Us']
 export default function Hero() {
   return (
     <section className="relative min-h-[100dvh] w-full overflow-hidden bg-background">
-      <video
+      <img
         aria-hidden="true"
+        alt=""
+        src={heroBackground}
         className="absolute inset-0 z-0 h-full w-full object-cover"
-        src={VIDEO_SRC}
-        autoPlay
-        loop
-        muted
-        playsInline
+      />
+      {/* Scrim: the grey copy is unreadable over the gold threads without it. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{ background: 'linear-gradient(to bottom, rgba(3,7,5,0.72) 0%, rgba(3,7,5,0.66) 55%, rgba(3,7,5,0.25) 100%)' }}
       />
 
       <nav className="relative z-10 mx-auto flex max-w-7xl flex-row items-center justify-between px-8 py-6">
