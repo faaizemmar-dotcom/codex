@@ -1,10 +1,10 @@
 # Profit OS (fresh build) — design
 
-Status: **draft, revision 3, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
+Status: **draft, revision 4, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
 
-Date: 2 December 2026. Written by Claude Code in a cloud session at Faaiz's request.
+Date: 2 December 2026, revised 3 December after reading the existing `profitos` repository. Written by Claude Code in a cloud session at Faaiz's request.
 
-Throughout, "Faaiz said" marks his own words in the 2 Dec conversation. "Vision doc" marks his *Profitos — Product & Feature Vision*. "Market research" marks his *India Accounting: History, Informal Practice & Market*. "Blueprint" marks the 16 Nov research in the Brain. "My call" marks a choice made by the writer that he can overturn.
+Throughout, "Faaiz said" marks his own words in the 2 Dec conversation. "Vision doc" marks his *Profitos — Product & Feature Vision*. "Market research" marks his *India Accounting: History, Informal Practice & Market*. "Blueprint" marks the 16 Nov research in the Brain. "My call" marks a choice made by the writer that he can overturn. "Old product" marks something learned from the existing `profitos` repository (read-only, `main` at `b0854e4`); section 12 collects those lessons.
 
 ## 1. Intent
 
@@ -141,7 +141,9 @@ A second example, from the Main Idea doc, for a quarry:
 - **All businesses.** The switcher shows everything together or one business. If the owner sends something while in "All businesses" and the business is not clear, the accountant asks; it never guesses.
 - **Read aloud.** Any reply can be read aloud, with amounts spoken in the owner's language.
 - **Languages** (my call, to confirm): English, Hindi/Hinglish and Malayalam/Manglish for speech and typing, with the regional money words each uses. Screen labels in English first; icons and read-aloud carry low-literacy use.
-- **Sign-in:** phone number with a one-time code (my call).
+- **Sign-in:** phone number with a one-time code (my call). The code lasts 5 minutes, can be re-sent after 60 seconds and allows 5 tries (old product). Sessions use a short access token that the web app renews by itself, so the owner is not signed out mid-day.
+- **Which books am I in** is shown on every screen, and switching business re-checks the owner's access before anything loads (old product).
+- **First run** asks the owner to accept, in plain words, that records are private and nothing counts until they approve it. The acceptance is stored with its date and wording version.
 
 ### Setup, once per business
 
@@ -174,7 +176,7 @@ The answers form the business's **profile**. Opening balances become prepared en
 | Sign-in | Phone one-time code | Identity Platform |
 | Tracing and logs | OpenTelemetry traces, structured logs | Cloud Trace, Cloud Logging |
 
-Region `asia-south1` (Mumbai) for everything (my call). Dev, staging and production are separate projects with least-privilege service accounts.
+Region `asia-south1` (Mumbai) for everything (my call). The old product's roadmap cites Rule 46(8) of the Income-tax Rules 2026 (books reachable in India, backed up daily on servers in India, kept seven tax years); that reading is commentary a CA must confirm, and it points the same way. Dev, staging and production are separate projects with least-privilege service accounts.
 
 ### 6.2 Agents
 
@@ -220,13 +222,15 @@ A payment screenshot's entry is marked "not yet matched to a bank statement"; wh
 - `reminder_draft`, `period` (all open in version one), `statutory_threshold` (dated rows).
 - GST: for a GST-registered business, tax on a bill or sale is recorded in separate CGST, SGST and IGST input and output accounts; otherwise amounts are gross.
 - A default chart of accounts for a small Indian trading or service business is created with each business and adjusted by setup answers (the builder drafts it; a CA should review it before real users).
+- Balances are always worked out from entries, never stored as a running number on a party (old product: stored balances drifted).
+- `consent` (who accepted what wording, when) and `deletion_log`. Export of everything and deletion of an account are in version one.
 - A nightly job asserts every business's trial balance is zero and that what parties owe matches the receivables control account, and alerts on failure.
 
 Entry kinds (starter list): sale (cash or credit), purchase (cash or credit), expense, payment received, payment made, salary or wage paid, employee advance, owner put money in, owner took money out, transfer between the business's own cash and bank, opening balance. Money moved between two of the owner's businesses is recorded as taken out of one and put into the other.
 
 ### 6.5 Asking questions
 
-No free-form query over the ledger. The Accountant maps the question to one named figure and typed parameters; code computes it; numbers are rendered from the result, not generated. Version one catalogue, each hand-written and tested: who owes me, whom I owe, ageing, party statement, money in and out, sales, purchases, top expenses, cash profit, book profit with the items that explain the gap to cash, advances outstanding per worker, salary due per worker (days present × rate or monthly pay, less advances), prepared-but-unapproved. Book profit is labelled "before stock adjustment" with what it leaves out listed beside it. Financial-year words are resolved in code. If nothing matches, the accountant says it cannot answer that yet.
+No free-form query over the ledger. The Accountant maps the question to one named figure and typed parameters; code computes it; numbers are rendered from the result, not generated. Version one catalogue, each hand-written and tested: who owes me, whom I owe, ageing, party statement, money in and out, sales, purchases, top expenses, cash profit, book profit with the items that explain the gap to cash, advances outstanding per worker, salary due per worker (days present × rate or monthly pay, less advances), prepared-but-unapproved. Book profit is labelled "before stock adjustment" with what it leaves out listed beside it. Financial-year words are resolved in code. A period is a run of whole local days in the business's own timezone, start included and end excluded, and never reaches into future days unless asked; "today" is the business's calendar day, not the server's (old product). If nothing matches, the accountant says it cannot answer that yet.
 
 ### 6.6 Voice
 
@@ -235,7 +239,7 @@ Hold to talk records in the browser; the audio is saved as a paper and goes thro
 ## 7. How we will know it works
 
 - **Posting:** golden-file tests (fixed prepared entry in, exact ledger lines out), the balance constraint, double-tap, whole-batch-or-nothing.
-- **Isolation:** a second owner tries every route and every tool against the first owner's business and gets nothing.
+- **Isolation:** a second owner tries every route and every tool against the first owner's business and gets exactly what a missing record gets. The suite also sends the other business's record ids inside request bodies, removes a membership and retries, and runs every background job path, since those are where the old product leaked.
 - **Understanding:** an ADK evaluation set of typed and spoken messages in each language with the expected list of things that happened, including day totals, mixed sends, and the Main Idea doc's quarry message (expected: sale to Ravi of 2 loads at ₹6,000, ₹5,000 by UPI, ₹7,000 due; collection of ₹3,000 from Suresh against his old balance; new sales ₹12,000; money received ₹8,000). Run with `adk eval` and in pytest before any deploy.
 - **Prepare and figures:** ordinary unit tests, since they are plain code: part-paid sales, collections against old balances, quantity × rate, unknown party, unknown item.
 - **Reply numbers:** a test feeds the Wording step replies with a wrong or missing number and confirms the template is sent instead.
@@ -281,6 +285,40 @@ Exact columns and indexes; API routes; web framework details; model versions (ch
 6. Later: Google Cloud account, project and spend limit; a Gemini development key; real documents for the evaluation set; first testers.
 7. Whether the Profit OS item on the studio board should point at this fresh build. This file does not touch the board.
 
-## Sources read (2 Dec 2026, read-only)
+## 12. What the old product teaches (read 3 Dec)
 
-Faaiz's documents: *Profit OS — Main product idea*, *Profitos — Product & Feature Vision* and *India Accounting: History, Informal Practice & Market — Investor Research*, all in full. Brain (Google Drive): `profitos.md` brief (1 Dec); `Profit OS status and plan 2026-11-27.md`; `Profit OS engineering plan 2026-11-27.md`; `Profit_OS_full_build_blueprint.md` (16 Nov), read for the ledger, draft boundary, build order, unknowns and conclusion; its pricing and WhatsApp-cost sections were not read. This repository: `AGENTS.md`, `STUDIO.md`, and Profit OS rows on `BOARD.md` as checked out. Not read: the existing `profitos` repository, Render, any database. An independent reviewer read revision 1 of this design; its nine questions are answered in the text above.
+The old code is not reused. These are the rules and lessons carried over.
+
+**Rules already proven there, kept here**
+
+- One write path into the books; the AI only prepares; a person approves (its first recorded decision).
+- A payment cannot itself be "on credit". Any credit entry or payment needs a named party. An expense links only to a supplier. A party with a balance cannot be deleted.
+- The same request sent twice posts once; the same key with different contents is refused, not silently accepted.
+- An amount the accountant proposes must be one found in what the owner sent or one code worked out from it. A reply containing any other number is thrown away and a plain template is sent (its "number guard", the origin of step 6's check).
+- A payment screenshot is never called verified. "Verified" would mean matched to a bank line.
+- A statement's opening line never follows backdated entries; an end date includes that whole day.
+- Corrections ask "only this one, or remember for similar?" before a rule is saved.
+- Small sums add exactly: a thousand one-paisa sales total ₹10.00, and post-then-reverse returns exactly zero.
+
+**Gaps there that this build fills**
+
+- One thing per message only; several were refused. No voice at all. No loans, transfers or owner drawings. No double-entry, no matching of payments to bills, no staff money, no period close.
+- Its language pack (money words for 28 states, 30 expense categories, units such as tonne, quintal, bag and crate, lakh and crore parsing) is a useful word list to rebuild from; it lacks *kadathil*, *hazaar* and "40k". Tamil and Malayalam papers were dropped from scope there and never measured.
+- Its test questions are 31 English ones and one real weighbridge slip. There are no regional bills or audio. The evaluation set here starts from nothing.
+
+**Mistakes not to repeat**
+
+- Three clients (Expo, web, native Android) split the work. Here: one web client.
+- About eight colour schemes and one cancelled visual direction. Here: plain styling until Grok's design is approved once. What stayed constant there is passed to Grok as input: tabular figures for every amount, red only for problems, good/bad always shown with a word and an arrow, zero kept distinct from "not available", the accountant says it is AI.
+- Money as floating-point numbers drifted. Here: whole paise.
+- A database setup silently turned off all-or-nothing posting, and a test file that ran zero tests hid it. Here: CI fails if a suite collects no tests, and posting tests run against real PostgreSQL.
+- Tests that called the live service. Here: none do.
+- A health check that hung when the database was down. Here: every database call has a timeout.
+- Long-lived tokens, then short ones the phone never renewed.
+- Reading a bill-shaped form onto a table-shaped paper failed. Here: the Reader first says what kind of paper it is, then reads with the form for that kind.
+- Answers that quietly picked a period or capped rows. Here: every answer states its period and whether anything was left out.
+- Privacy policy and terms there are unreviewed drafts; backups survived account deletion. Both need a lawyer and a stated backup-expiry before real users.
+
+## Sources read (2–3 Dec 2026, read-only)
+
+Faaiz's documents: *Profit OS — Main product idea*, *Profitos — Product & Feature Vision* and *India Accounting: History, Informal Practice & Market — Investor Research*, all in full. Brain (Google Drive): `profitos.md` brief (1 Dec); `Profit OS status and plan 2026-11-27.md`; `Profit OS engineering plan 2026-11-27.md`; `Profit_OS_full_build_blueprint.md` (16 Nov), read for the ledger, draft boundary, build order, unknowns and conclusion; its pricing and WhatsApp-cost sections were not read. This repository: `AGENTS.md`, `STUDIO.md`, and Profit OS rows on `BOARD.md` as checked out. The existing `profitos` repository (3 Dec, `main` at `b0854e4`, read-only, nothing changed): its instructions, glossary, posting rules, requirement and roadmap documents read directly; backend, AI and language code, decisions, screens, legal drafts and CI surveyed by three reader agents. `docs/plans/DECISIONS-NEEDED.md` and ADR-011 to 013 are cited there but absent from the checkout. Not read: Render, any database. An independent reviewer read revision 1 of this design; its nine questions are answered in the text above.
