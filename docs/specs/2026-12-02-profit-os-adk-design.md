@@ -1,6 +1,6 @@
 # Profit OS (fresh build) — design
 
-Status: **draft, revision 6. Faaiz has decided the channel, the agent build, the repository, the language, staff money and that the look must be new and premium; he has not yet said the design as a whole is approved.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
+Status: **approved to build, revision 7.** On 3 Dec Faaiz confirmed the warm glass look ("yes this is the direction") and asked for a build handoff "to start a proper build". This file still grants no cloud project, spend, deploy or credential, and no board claim; those need his separate yes.
 
 Date: 2 December 2026, revised 3 December after reading the existing `profitos` repository. Written by Claude Code in a cloud session at Faaiz's request.
 
@@ -296,13 +296,14 @@ Exact columns and indexes; API routes; web framework details; model versions (ch
 
 Decided by Faaiz: no WhatsApp, everything in the accountant inside the app; one real agent with tools on Google ADK; repository named Profit OS (created private as `profit-os`); English for version one; staff attendance, advances and salary due are in version one; the look is a new premium design; he holds 30,000 in Google Cloud credits (currency, expiry and what they cover to be read from his billing page before Plan 6).
 
+Also decided: build approved; run as a fresh agent per task with a reviewer after each; the look is the warm glass direction in `docs/specs/2026-12-03-profit-os-visionos-theme.md` and the mock-up `docs/design/profit-os-look.html`, including four tabs plus More.
+
 Open:
 
-1. A plain yes to this design as a whole, and how the build should be run (plan, last section).
-2. Grok's premium design from the brief in section 13, and Faaiz's approval of it.
-3. Which Google Cloud project the credits sit in, a spend limit, and approval before anything is deployed. With credits available, model calls from Plan 2 can run through Vertex AI in that project instead of a separate Gemini key, if Faaiz prefers.
-4. Real documents and voice notes for the evaluation set; first testers; a CA and a lawyer before real users.
-5. Whether the Profit OS item on the studio board should point at this fresh build. This file does not touch the board.
+1. Grok takes the approved direction to finished screens for every state (section 13); the build uses the mock-up's tokens meanwhile.
+2. Which Google Cloud project the credits sit in, a spend limit, and approval before anything is deployed. With credits available, model calls from Plan 2 can run through Vertex AI in that project instead of a separate Gemini key, if Faaiz prefers.
+3. Real documents and voice notes for the evaluation set; first testers; a CA and a lawyer before real users.
+4. Whether the Profit OS item on the studio board should point at this fresh build. This file does not touch the board.
 
 ## 12. What the old product teaches (read 3 Dec)
 

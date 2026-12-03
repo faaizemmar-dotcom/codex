@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-> **Status: draft for Faaiz. Not authorised.** The design it implements is still awaiting his approval, though he has decided its main choices. The private repository `faaizemmar-dotcom/profit-os` was created on 3 Dec at his word and is empty. Nothing here grants a board claim, a repository, a cloud project, a key or spend. Work starts only after Faaiz approves the design, says to create the repository, and names how he wants it executed.
+> **Status: approved to build (Faaiz, 3 Dec), fresh agent per task with a reviewer after each.** Plan 1 may start in `faaizemmar-dotcom/profit-os`. No cloud project, spend, deploy or credential is authorised by this file.
 
 **Goal:** Build Profit OS from nothing: an accountant inside a phone-friendly web app that an owner sends bills, notes and voice to, which prepares the books the way that business works and posts only what the owner approves.
 
@@ -10,7 +10,7 @@
 
 **Tech Stack:** Python 3.12, FastAPI, SQLAlchemy 2, Alembic, psycopg 3, PostgreSQL 16, pytest, ruff, uv; Google ADK (Python) pinned to an exact 2.15.x release, with Gemini; React + TypeScript + Vite; later Cloud Run, Cloud SQL, Cloud Storage, Secret Manager, Identity Platform in `asia-south1`.
 
-**Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 6) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
+**Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 7) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
 
 ## How this plan is split
 
@@ -503,7 +503,7 @@ Written in full when reached. Fixed now so nothing from the design is lost:
 
 **Plan 4, papers and voice.** Rasterise PDFs; paper-kind step before reading; Reader with per-field confidence and no tools; double read with disagreement flags; statements page by page off the request; UTR matching; "not yet matched to a bank statement"; poisoned-paper suite as a pass/fail gate; hold-to-talk, transcript shown, read-aloud; measured, not gated, accuracy on Faaiz's real documents.
 
-**Plan 5, one place.** All-businesses view; tabs; the figure catalogue with a stated period on every answer; `ask_metric` and `draft_reminder` tools on the accountant; staff, attendance, advances, salary due; spreadsheet export with papers; download-everything and delete-account; the walk-every-figure trust test; Grok's approved premium design applied (brief: design section 13); start the brief with Grok now so it is ready by then.
+**Plan 5, one place.** All-businesses view; tabs; the figure catalogue with a stated period on every answer; `ask_metric` and `draft_reminder` tools on the accountant; staff, attendance, advances, salary due; spreadsheet export with papers; download-everything and delete-account; the walk-every-figure trust test; the warm glass look applied to every screen from the approved tokens (introduced with the first screen in Plan 2), with Grok's finished screens for remaining states.
 
 **Plan 6, Google Cloud.** Only after Faaiz approves a project and spend. Three projects, least-privilege service accounts, Cloud Run, Cloud SQL, private bucket, Secret Manager, Identity Platform phone sign-in behind `auth.Verifier`, Cloud Tasks, tracing, daily backups in India with a stated expiry, budget alerts, a deploy checklist and rollback.
 
