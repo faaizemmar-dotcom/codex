@@ -8,7 +8,7 @@
 
 **Architecture:** One Python service (FastAPI + Google ADK) over PostgreSQL, with a React web client. The accountant is one ADK agent with tools; the tools' code matches, computes, checks and prepares, a separate tool-less reader handles papers, and only the owner's approval posts. Every table is scoped to a business and guarded by PostgreSQL row-level security.
 
-**Tech Stack:** Python 3.12, FastAPI, SQLAlchemy 2, Alembic, psycopg 3, PostgreSQL 16, pytest, ruff, uv; Google ADK (Python) with Gemini; React + TypeScript + Vite; later Cloud Run, Cloud SQL, Cloud Storage, Secret Manager, Identity Platform in `asia-south1`.
+**Tech Stack:** Python 3.12, FastAPI, SQLAlchemy 2, Alembic, psycopg 3, PostgreSQL 16, pytest, ruff, uv; Google ADK (Python) pinned to an exact 2.15.x release, with Gemini; React + TypeScript + Vite; later Cloud Run, Cloud SQL, Cloud Storage, Secret Manager, Identity Platform in `asia-south1`.
 
 **Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 5) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
 
@@ -39,7 +39,40 @@ The design covers several subsystems, so it is six plans, each ending in working
 - Tests never call a deployed service. CI fails if any test file collects zero tests. Posting tests run against real PostgreSQL, not a stand-in.
 - Every database call has a timeout (statement timeout 5 s, connect timeout 3 s).
 - One client only: the web app. Plain accessible styling until Grok's design is approved.
-- Every ADK API is checked against the installed ADK version and current docs before use.
+- Every ADK API is checked against the installed ADK version and current docs before use. ADK is pinned to one exact version; it ships about weekly and minor releases have carried breaking changes, so each upgrade is its own reviewed change with the release notes read.
+- ADK's own session tables live in a separate PostgreSQL schema named `adk`, never mixed with the books, and nothing queries their JSON columns directly (new ADK tables use `json`, not `jsonb`).
+
+## Research: Google GEAR and the state of ADK (checked 3 Dec 2026)
+
+A multi-source research run with three-way checking of each claim, plus one direct read of Google's announcement. What is marked "not confirmed" could not be opened from this session, because `developers.google.com` and `www.skills.google` are outside its allowed network.
+
+**GEAR (Gemini Enterprise Agent Ready)**, from Google Cloud's blog post of 11 Feb 2026:
+
+- It is a learning programme, "a new specialized pathway within the Google Developer Program", described as open to everyone, for developers building and deploying agents with Google AI.
+- Joining is by signing in to a Google Developer Program profile and claiming the GEAR badge.
+- Membership includes 35 learning credits a month on Google Skills, for running labs in a sandbox at no cost.
+- Two learning paths are named: "Introduction to Agents" and "Develop Agents with Agent Development Kit (ADK)". Completion and skill badges appear on the developer profile.
+- A separate "Get Certified" track with instructor-led cohorts is for Google Cloud customers.
+- Not confirmed: whether membership has a price, the full course list, and whether it teaches Agent Engine, A2A or MCP. The post names ADK only.
+- **What it is not:** it gives learning credits for labs, not cloud credits to run Profit OS. It does not change the architecture.
+
+**Cloud credits** come from a different programme, Google for Startups Cloud. Its AI tier is for venture-funded startups (up to $350,000 over two years; amounts corroborated from snippets, not read in place). Agencies, consultancies and dev shops are excluded and credits cannot be shared, so the company that owns Profit OS would apply, not a studio on a client's behalf. A company with no outside funding probably does not qualify for the AI tier; what else is open to it is an open question.
+
+**ADK Python**, from its release notes:
+
+- Latest release 2.15.1 (25 Nov 2026), on the 2.x line; releases roughly weekly.
+- Evaluation is no longer experimental. `adk eval` can run each case several times (`--num_runs`) and judge "succeeds every run" (pass^k) as well as "succeeds at least once" (pass@k). An evaluation set that runs zero cases now fails instead of passing silently.
+- Tool confirmation (pause for the user's approval) and screening of tool output before the model sees it both exist as built-in mechanisms.
+- A2A is declared stable. Agent Engine deploys accept a dedicated service account.
+
+**Still open:** whether Google recommends Cloud Run or Agent Engine for one tool-using agent, whether Agent Engine and the needed Gemini models (including audio) are available in `asia-south1`, and Google's own written guidance on prompt injection from documents. Plan 6 must answer the first two before choosing; the design assumes Cloud Run.
+
+**What changes in this plan**
+
+- Plan 1: nothing in the books changes. One addition, already in Global Constraints: ADK's tables go in their own `adk` schema.
+- Plan 2: pin ADK exactly; the evaluation gate for anything that prepares entries is "right on every one of 5 runs" (pass^k), not once; reading-only questions may use pass@k. Posting stays outside the agent entirely, so ADK's tool confirmation is not what guards the books; it may be used for `save_rule`.
+- Plan 4: Reader output is screened in `after_tool_callback` as data from a document before the accountant sees it.
+- Before Plan 2, whoever will build or review the agent takes GEAR's ADK learning path. It is free practice on the exact tools used here.
 
 ## Review Focus
 
@@ -473,4 +506,4 @@ Written in full when reached. Fixed now so nothing from the design is lost:
 
 ## Only Faaiz can do
 
-Approve the design. Say yes to a repository and its name. Choose the languages. Decide staff money in version one. Supply a Gemini development key through the secure form when Plan 2 starts. Collect real bills, statements, khata pages and voice notes for Plan 4. Have a CA look at the default chart of accounts, the export layout and the Rule 46(8) reading. Have a lawyer look at privacy and terms before real users. Approve any cloud project, spend or deploy.
+Approve the design. Say yes to a repository and its name. Claim the GEAR badge on your Google Developer Program profile if you want the free labs (optional). Say whether the company behind Profit OS has outside funding, which decides whether Google's startup cloud credits are worth applying for. Choose the languages. Decide staff money in version one. Supply a Gemini development key through the secure form when Plan 2 starts. Collect real bills, statements, khata pages and voice notes for Plan 4. Have a CA look at the default chart of accounts, the export layout and the Rule 46(8) reading. Have a lawyer look at privacy and terms before real users. Approve any cloud project, spend or deploy.

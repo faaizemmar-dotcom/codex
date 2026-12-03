@@ -63,7 +63,7 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 - **Approvals.** No Google Cloud project, deploy, paid usage, new repository or credential without Faaiz's own yes. Secrets live in Secret Manager, never in the repo or chat.
 - **Code location.** A new private repo under Faaiz's account, created only when he says so. Suggested name `profit-os` (my call). Not this coordination repo, not the existing `profitos` repo.
 - **India first.** Rupees; financial year 1 April–31 March, configurable per business. Statutory thresholds are stored as dated rows, never hard-coded.
-- **Skill accuracy.** The ADK skill file supplied on 2 Dec may be dated in places. Every ADK API used is checked against the installed version and current documentation first.
+- **Skill accuracy.** The ADK skill file supplied on 2 Dec may be dated in places. Every ADK API used is checked against the installed version and current documentation first. As checked on 3 Dec, ADK Python is at 2.15.1 and ships about weekly; the build pins one exact version.
 - **Unknowns stay unknowns.** Accuracy on phone photos, handwriting and Indic scripts is unmeasured in public work. No accuracy figure is claimed before our own evaluation set says so.
 
 ## 4. Approaches considered
