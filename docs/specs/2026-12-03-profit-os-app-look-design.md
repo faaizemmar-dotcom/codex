@@ -109,6 +109,35 @@ Named for their job. Each is built once and used on every screen.
 | `Button` | Main (solid), quiet (glass), talk (gold) |
 | `StatusPill` | A solid pill with a word and a mark |
 
+### 7.1 Component reference: ExodeUI's Liquid Glass gallery
+
+Faaiz supplied `exodeui.com/exode-galleries/liquid-glass/` "for full UI needs". It shows 24 iOS-style liquid glass components in six groups. Read on 3 December 2026:
+
+- They are **not code**. Each opens in the ExodeUI editor, is exported as a file, and is played in an app by ExodeUI's own runtime. The terms say the runtime and renderer are ExodeUI's property; what you design is yours.
+- The gallery says the studio is in the free plan. The pricing page lists "Live runtime export" and "Full React & Swift runtime" under the paid Professional plan (USD 6.30 per user per month, billed yearly).
+
+**Writer's call:** use the gallery as the checklist of components and as the visual reference for how each should look and move, and build them as Profit OS's own components (decision 2). Reasons: the app's text and figures must be real page text for screen readers, text-size settings and Indian number formatting; a played animation file cannot be assumed to give that, and this was not tested. It would also make the whole UI depend on one vendor's runtime. If Faaiz wants the ExodeUI runtime itself, that is a new decision and needs a test of accessibility and of speed on a mid-range Android phone first.
+
+One honest limit: the gallery's glass bends what is behind it (refraction). In a browser that needs effects only some browsers support. Profit OS's glass will blur and light what is behind it, with refraction added only where the browser supports it and never required.
+
+| Gallery component | Used in Profit OS for |
+|---|---|
+| Tab bar | The floating tab pill: Today, Owed, I owe, Profit, More |
+| Navigation bar | Window header: business switcher, back, screen title |
+| Toolbar, Grouped buttons | The approval bar: "All correct" and "Change" |
+| Search bar | Search in Papers and parties; the talk bar's typing state |
+| Capsule and Labelled buttons | Main, quiet and talk buttons |
+| Round buttons | Attach, microphone, close |
+| Segmented control | Cash beside book profit; Today, Week, Month |
+| Stepper | Correcting a quantity (loads, tonnes) in a prepared entry |
+| Toggle list | Settings |
+| Notification, Notification stack | The accountant's follow-up question; overdue dues |
+| Live Activity | The "Working" state on the talk bar |
+| Context menu | Actions on an entry: open the paper, change, reverse |
+| Alert | Confirming a reversal, or deleting the account |
+| Mini player, Now Playing | Playing back a voice note |
+| Slider card, Tall sliders, Edit menu, Connectivity, Round controls, Lock Screen buttons | Not needed in version one |
+
 No code is copied from `vision-ui`. The copied files in `docs/design/profit-os-site/src/components/vision-ui/` stay in that prototype only and never enter the `profit-os` repository.
 
 ## 8. Accessibility and performance
