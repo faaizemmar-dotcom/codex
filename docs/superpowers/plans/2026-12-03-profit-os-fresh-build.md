@@ -44,17 +44,20 @@ The design covers several subsystems, so it is six plans, each ending in working
 
 ## Research: Google GEAR and the state of ADK (checked 3 Dec 2026)
 
-A multi-source research run with three-way checking of each claim, plus one direct read of Google's announcement. What is marked "not confirmed" could not be opened from this session, because `developers.google.com` and `www.skills.google` are outside its allowed network.
+A multi-source research run with three-way checking of each claim, plus a direct read of Google's GEAR pages.
 
-**GEAR (Gemini Enterprise Agent Ready)**, from Google Cloud's blog post of 11 Feb 2026:
+**GEAR**, read directly from Google's own pages on 3 Dec 2026 (`developers.google.com/program/gear`, its FAQ and Get Certified pages, and the Google Skills path pages), after Faaiz allowed those two sites for this session:
 
-- It is a learning programme, "a new specialized pathway within the Google Developer Program", described as open to everyone, for developers building and deploying agents with Google AI.
-- Joining is by signing in to a Google Developer Program profile and claiming the GEAR badge.
-- Membership includes 35 learning credits a month on Google Skills, for running labs in a sandbox at no cost.
-- Two learning paths are named: "Introduction to Agents" and "Develop Agents with Agent Development Kit (ADK)". Completion and skill badges appear on the developer profile.
-- A separate "Get Certified" track with instructor-led cohorts is for Google Cloud customers.
-- Not confirmed: whether membership has a price, the full course list, and whether it teaches Agent Engine, A2A or MCP. The post names ADK only.
-- **What it is not:** it gives learning credits for labs, not cloud credits to run Profit OS. It does not change the architecture.
+- **What it is.** Google's AI skilling programme inside the Google Developer Program, "designed to help builders, developers, line-of-business leaders, and IT decision-makers to learn, build, and deploy enterprise-grade AI agents". The FAQ expands GEAR as "Gemini Enterprise Agent Ready"; the main page now says "Gemini Agent Ready". Same programme.
+- **Cost.** "Joining GEAR is completely free."
+- **What members get.** 35 learning credits every month on Google Skills for courses and hands-on labs. Google Cloud customers and partners can get the content at no cost through Google Skills for Organizations or for Partners.
+- **Learning paths, grouped by goal:**
+  - Learn: "Introduction to Agents and Google's Agent Ecosystem".
+  - Build: "Develop Agents with Agent Development Kit (ADK)" (environment, agent logic, tools, memory, MCP; ends in a skill-badge lab); "Build High-Performance Multi-Agent Systems" (ADK, MCP, A2A); "Govern and Secure Enterprise Agents" (guardrails with callbacks, secure perimeters, monitoring); "Deploy Production-Ready Agents" (deploying ADK agents to Vertex AI Agent Engine and Cloud Run, session state, MCP and A2A; ends in a skill-badge challenge lab).
+  - Codelabs, including "Getting Started with MCP, ADK and A2A" and "Building ADK Agents with Skills and Tools".
+- **Get Certified.** A no-cost cohort towards the new Professional Agentic Architect certification, only for employees of Google Cloud customers with a Google Workspace corporate account. The current special edition takes applications until 9 Dec 2026, with a live session in the week of 1 Feb 2027. Personal email accounts cannot apply.
+- **What it is not:** it gives learning credits for labs, not cloud credits to run Profit OS, and it is training, not a product to build on. It does not change the architecture.
+- **Most useful to this build:** the ADK path before Plan 2, "Govern and Secure Enterprise Agents" before Plan 2's callbacks, and "Deploy Production-Ready Agents" before Plan 6, since it covers the Cloud Run versus Agent Engine choice this plan still has open.
 
 **Cloud credits** come from a different programme, Google for Startups Cloud. Its AI tier is for venture-funded startups (up to $350,000 over two years; amounts corroborated from snippets, not read in place). Agencies, consultancies and dev shops are excluded and credits cannot be shared, so the company that owns Profit OS would apply, not a studio on a client's behalf. A company with no outside funding probably does not qualify for the AI tier; what else is open to it is an open question.
 
@@ -72,7 +75,7 @@ A multi-source research run with three-way checking of each claim, plus one dire
 - Plan 1: nothing in the books changes. One addition, already in Global Constraints: ADK's tables go in their own `adk` schema.
 - Plan 2: pin ADK exactly; the evaluation gate for anything that prepares entries is "right on every one of 5 runs" (pass^k), not once; reading-only questions may use pass@k. Posting stays outside the agent entirely, so ADK's tool confirmation is not what guards the books; it may be used for `save_rule`.
 - Plan 4: Reader output is screened in `after_tool_callback` as data from a document before the accountant sees it.
-- Before Plan 2, whoever will build or review the agent takes GEAR's ADK learning path. It is free practice on the exact tools used here.
+- Before Plan 2, whoever will build or review the agent takes GEAR's ADK path and its "Govern and Secure Enterprise Agents" path; before Plan 6, its "Deploy Production-Ready Agents" path. All free.
 
 ## Review Focus
 
