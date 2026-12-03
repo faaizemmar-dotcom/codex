@@ -11,7 +11,7 @@ The job of every screen is unchanged: let the owner see what the accountant prep
 ## 2. What Faaiz decided
 
 1. **New look, same screens.** The approved screens, layout and talk bar stay.
-2. **Profit OS builds its own glass components**, drawn to match the look of `fluid-design-io/vision-ui`. That repository has no licence, so none of its code goes into the app. It is a visual reference only.
+2. **Glass components:** first decided as Profit OS's own, drawn to match `fluid-design-io/vision-ui` (which has no licence, so its code never enters the app). Later the same day Faaiz chose ExodeUI's Liquid Glass components for the controls; see 7.1. Profit OS's own components remain for windows, entry tiles and anything ExodeUI does not cover or fails the trial on.
 3. **The thread image sits behind every screen.** The flying grid appears in two places only: the sign-in screen, and while the accountant is reading what the owner sent.
 4. **Two thread images, dark and light.** Faaiz supplied a black, green and gold image and then a white and gold one. The writer reads the second as the light version: the app follows the phone's light or dark setting, as the approved screen design said. *(Faaiz sent the image without a note; this reading needs his yes.)*
 
@@ -115,6 +115,14 @@ Faaiz supplied `exodeui.com/exode-galleries/liquid-glass/` "for full UI needs". 
 
 - They are **not code**. Each opens in the ExodeUI editor, is exported as a file, and is played in an app by ExodeUI's own runtime. The terms say the runtime and renderer are ExodeUI's property; what you design is yours.
 - The gallery says the studio is in the free plan. The pricing page lists "Live runtime export" and "Full React & Swift runtime" under the paid Professional plan (USD 6.30 per user per month, billed yearly).
+
+**Faaiz's decision (3 December, after the note below was written):** use the ExodeUI components themselves. What that involves, checked the same day:
+
+- The runtime is the npm package `exodeui` (7.2.27, about 4.8 MB unpacked, needs `three`). It draws each component on a canvas through `ExodeUICanvas`; React state reaches it through named inputs (`setInputText`, `setInputBool`, `fireTrigger`). An `ExodeSEO` component provides an "accessible HTML overlay".
+- Components are pulled with the CLI (`exode designs`, `exode add`) or exported from the editor. Both need Faaiz's ExodeUI account; a new account has a 30-day trial, after which exporting needs a paid plan. The CLI package's licence is proprietary; the runtime package states no licence in its `package.json`.
+- **Not yet tested, and required before the app is built on it:** that a screen reader reads the figures and buttons, that text follows the phone's text-size setting, that the "glass to solid" approval can be driven from app state, and the frame rate on a mid-range Android phone. Money figures and entry lists stay real page text whatever the result; ExodeUI is used for the chrome (bars, buttons, controls, menus).
+
+The earlier note, kept for the record:
 
 **Writer's call:** use the gallery as the checklist of components and as the visual reference for how each should look and move, and build them as Profit OS's own components (decision 2). Reasons: the app's text and figures must be real page text for screen readers, text-size settings and Indian number formatting; a played animation file cannot be assumed to give that, and this was not tested. It would also make the whole UI depend on one vendor's runtime. If Faaiz wants the ExodeUI runtime itself, that is a new decision and needs a test of accessibility and of speed on a mid-range Android phone first.
 
