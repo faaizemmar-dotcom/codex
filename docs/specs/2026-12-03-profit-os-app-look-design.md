@@ -13,18 +13,21 @@ The job of every screen is unchanged: let the owner see what the accountant prep
 1. **New look, same screens.** The approved screens, layout and talk bar stay.
 2. **Profit OS builds its own glass components**, drawn to match the look of `fluid-design-io/vision-ui`. That repository has no licence, so none of its code goes into the app. It is a visual reference only.
 3. **The thread image sits behind every screen.** The flying grid appears in two places only: the sign-in screen, and while the accountant is reading what the owner sent.
+4. **Two thread images, dark and light.** Faaiz supplied a black, green and gold image and then a white and gold one. The writer reads the second as the light version: the app follows the phone's light or dark setting, as the approved screen design said. *(Faaiz sent the image without a note; this reading needs his yes.)*
+
+The images are in `docs/design/backdrops/` as `threads-dark.jpg` (1008×1792) and `threads-light.jpg` (912×2128).
 
 ## 3. Goals, non-goals, anti-goals
 
 - **Goals:** a look that is recognisably Profit OS; figures as easy to read as in the approved design; smooth on a mid-range Android phone.
-- **Non-goals:** a light version (see section 9); new screens or navigation; a marketing site.
+- **Non-goals:** new screens or navigation; a marketing site; a switch inside the app for light or dark.
 - **Anti-goals:** money figures sitting directly on the image; decoration that moves while the owner is reading numbers; any third-party code without a licence.
 
 ## 4. Approaches considered
 
 | Approach | Trade-off | Outcome |
 |---|---|---|
-| Thread image everywhere, grid for sign-in and "working" | Still backdrop, so figures stay readable and blur stays cheap. The grid keeps a meaning: the accountant is working. | **Chosen** |
+| Thread image everywhere (dark and light), grid for sign-in and "working" | Still backdrop, so figures stay readable and blur stays cheap. The grid keeps a meaning: the accountant is working. | **Chosen** |
 | Grid behind every screen | Most striking. Constant motion behind figures tires the eye and costs frames on cheap phones. | Chosen first, then replaced |
 | Image as sky, grid as floor, on every screen | Uses both, but two strong textures compete with the glass for attention. | Not chosen |
 | Thread image only, no grid | Calmest and simplest. Loses the one piece of motion that says "working". | Not chosen |
@@ -33,36 +36,39 @@ The job of every screen is unchanged: let the owner see what the accountant prep
 
 ### 5.1 The room, the glass, the solid
 
-- **Room:** the thread image, fixed, covering the screen, under a dark scrim so glass and text read over the gold. It does not move or scroll with the content.
-- **Glass:** dark translucent surface with background blur and a thin light edge, brightest at the top-left and bottom-right corners. Used for windows, ornaments (the talk bar, the approval bar, the tab pill) and prepared entries.
+- **Room:** the thread image for the phone's setting (dark or light), fixed, covering the screen, under a scrim of the room's base colour so glass and text read over the gold. It does not move or scroll with the content.
+- **Glass:** translucent surface (dark in the dark room, milky in the light room) with background blur and a thin light edge, brightest at the top-left and bottom-right corners. Used for windows, ornaments (the talk bar, the approval bar, the tab pill) and prepared entries.
 - **Plate:** a darker recess inside glass, for rows, entry lines and fields.
-- **Solid:** opaque cream with dark ink. Used for entries in the books, the one main button, and the selected chip.
+- **Solid:** fully opaque, in the opposite tone to the room: cream with dark ink in the dark room, dark ink with cream text in the light room. Used for entries in the books, the one main button, and the selected chip. Inverting it in the light room keeps prepared and in-the-books far apart; white solid on milky glass was too close, which was the open problem in the earlier light mock.
 - **The signature is unchanged:** glass means prepared, solid means in the books, and each also carries a word and a mark.
 - **Three layers only:** room, window, ornament.
 
 ### 5.2 Tokens
 
-| Token | Value | Role |
-|---|---|---|
-| `night` | `#050806` | Base colour behind the image; the scrim colour |
-| `scrim` | `night` at 72% (top) to 55% (bottom) | Over the image on every screen |
-| `glass` | `rgba(12,18,15,.46)`, blur 36px, saturation 150% | Windows, ornaments |
-| `glass-edge` | white 30% at the lit corners, 8% elsewhere | Edge of every glass surface |
-| `tile` | white at 9% | Prepared entries, unselected chips |
-| `plate` | `rgba(0,0,0,.30)` | Rows, entry lines, fields |
-| `ink` / `ink-2` | white 92% / white 66% | Text on glass |
-| `solid` / `solid-ink` | `#FFF8F2` / `#2A1A12` (15.9:1) | In-the-books entries, main button, selected chip |
-| `gold` / `gold-ink` | `#F0B04A` / `#1C130A` (9.6:1) | The talk button and the grid. Nothing else |
-| `moss` | `#0F3D2C` | Soft glow behind a window, at low opacity |
-| `good` / `problem` / `attention` | `#0B6B4A` (6.2:1) / `#B3261E` (6.2:1) / `#7A4F00` | Text on solid only |
-| `focus` | `#F0B04A`, 2px, 4px offset | Keyboard focus ring |
+| Token | Dark room | Light room | Role |
+|---|---|---|---|
+| `base` | `#050806` | `#FBF6EC` | Colour behind the image; the scrim colour |
+| `scrim` | `base` at 72% (top) to 55% (bottom) | `base` at 70% (top) to 50% (bottom) | Over the image on every screen |
+| `glass` | `rgba(12,18,15,.46)`, blur 36px, saturation 150% | `rgba(255,255,255,.55)`, same blur | Windows, ornaments |
+| `glass-edge` | white 30% at the lit corners, 8% elsewhere | white 95% at the lit corners, `#2A1A12` 8% elsewhere | Edge of every glass surface |
+| `tile` | white at 9% | white at 45% | Prepared entries, unselected chips |
+| `plate` | `rgba(0,0,0,.30)` | `rgba(255,255,255,.62)` | Rows, entry lines, fields |
+| `ink` / `ink-2` | white 92% / white 66% | `#2A1A12` / `#5A4A3E` | Text on glass |
+| `solid` / `solid-ink` | `#FFF8F2` / `#2A1A12` (15.9:1) | `#2A1A12` / `#FFF8F2` (15.9:1) | In-the-books entries, main button, selected chip |
+| `gold` / `gold-ink` | `#F0B04A` / `#1C130A` (9.6:1) | `#F0B04A` / `#2A1A12` (8.8:1) | The talk button. Nothing else is filled gold |
+| `label` | `#F0B04A` (10.6:1 on `base`) | `#7A5200` (6.6:1 on cream, 5.6:1 on pale gold) | Small uppercase labels |
+| `grid` | `#F0B04A` | `#B8801C` | The flying grid's lines and horizon |
+| `glow` | `#0F3D2C` at low opacity | `#F0B04A` at low opacity | Soft glow behind a window |
+| `good` / `problem` / `attention` | `#0B6B4A` / `#B3261E` / `#7A4F00` on cream (6.2:1) | `#7EE8C0` / `#FF8A80` / `#FFD166` on dark solid | Text on solid only |
+| `focus` | `#F0B04A`, 2px, 4px offset | `#2A1A12`, 2px, 4px offset | Keyboard focus ring |
 
 Rules that follow from the numbers:
 
 - White text on gold is 1.9:1 and is never used. Text on gold is always `gold-ink`.
-- Gold is not a text colour for body copy. It may be used for small uppercase labels on `night` or glass (10.6:1 on `night`).
+- Bright gold is never text in the light room (1.9:1 on white); labels there use the deep gold `label` value.
+- The light image is mostly bright gold and white, so it needs its scrim more than the dark one does. `ink-2` on the brightest pale gold measures 6.8:1 with no scrim at all; that is the floor, not the target.
 - Status on glass is a small solid pill with the word and a mark. Coloured text is never set directly on glass.
-- Contrast for text on glass must be measured over the brightest gold part of the image, with the scrim, before sign-off. Targets: 4.5:1 under 18px, 3:1 above. If a pair fails, the scrim gets darker; the text does not get lighter in weight.
+- Contrast for text on glass must be measured over the brightest gold part of each image, with the scrim, before sign-off. Targets: 4.5:1 under 18px, 3:1 above. If a pair fails, the scrim gets darker; the text does not get lighter in weight.
 
 ### 5.3 Type, shape, icons
 
@@ -110,16 +116,17 @@ No code is copied from `vision-ui`. The copied files in `docs/design/profit-os-s
 - **Reduced transparency:** every glass surface becomes an opaque dark surface; prepared entries are told apart by a dashed outline and the word "Prepared".
 - **Increased contrast:** plates go opaque, glass edges become 1px white at 60%, `ink-2` rises to 85%.
 - **Blur budget:** at most three blurred surfaces on screen at once (window, talk bar, tab pill). Rows inside a scrolling list are never individually blurred.
-- **The image:** shipped in three widths with the browser choosing, so a phone does not download a desktop file. The current file is 1008×1792 and 825 KB; it needs a larger, compressed export for tablets and desktops.
+- **The image:** shipped in three widths with the browser choosing, so a phone does not download a desktop file. The current files are 1008×1792 (825 KB) and 912×2128 (712 KB); both need larger, compressed exports for tablets and desktops. Only the image for the phone's current setting is downloaded.
 - **Acceptance test:** a test page measured on a mid-range Android phone. The look is accepted only if scrolling a list of 50 entries and the working grid both hold a steady frame rate there. If the grid fails, that class of phone gets the still grid.
 
 ## 9. Calls made by the writer, for Faaiz to check
 
-1. **Dark only in version one.** The approved design followed the phone's light or dark setting. This look has no light version, and the image does not have one. A light version would be separate work with its own image.
+1. **The white and gold image is the light version.** The app follows the phone's setting; there is no switch inside the app. If Faaiz meant the white image to replace the dark one, the dark column of the token table is dropped and nothing else changes.
+   - In the light room, in-the-books entries and the main button are dark with cream text (see 5.1).
 2. **Gold is reserved** for the talk button and the grid. The main "All correct" button stays solid cream, as approved, so the two most important controls never look alike.
 3. **Figures stay in Inter.** Only titles and names use the serif.
-4. **The thread image is the only backdrop.** One image for every business. Per-business backdrops are not in version one.
-5. **The image's rights.** It was generated with Grok. Faaiz should confirm he may use it commercially before launch.
+4. **The two thread images are the only backdrops.** The same pair for every business. Per-business backdrops are not in version one.
+5. **The images' rights.** Both were generated with Grok. Faaiz should confirm he may use it commercially before launch.
 
 ## 10. Left to the builder
 
