@@ -174,9 +174,9 @@ Each is a window in the shell. "Opens" means it pushes within the same window wi
 
 - Reduced transparency: glass becomes opaque dark (or light) grey; prepared entries get a dashed outline in place of translucency.
 - Increased contrast: plates opaque, glass edges 1px at 60%, secondary text at 90%.
-- Keyboard: every control reachable, a 2px focus ring; the reply window traps focus and Escape closes it.
+- Keyboard: every control reachable, a 2px focus ring; focus moves into the reply window when it opens and Escape puts it away. It is not a trap: the talk bar and tab bar stay reachable.
 - Screen readers: the reply window announces as a dialog; amounts are read as amounts ("twelve thousand rupees").
-- Blur budget: at most three blurred surfaces at once (window, talk bar, tab bar; the reply window replaces the window's blur while open). Rows are never individually blurred. A still room. Automatic opaque version where blur is unsupported or the device is weak, and that version must look finished.
+- Blur budget: at most three blurred surfaces at once: the front window, the talk bar and the tab bar. When the reply window is open it is the front window and the receded one becomes a flat tint. The top ornament's chips and the approval bar are flat translucent tints with the light edge, not blurred. Rows are never individually blurred. A still room. Automatic opaque version where blur is unsupported or the device is weak, and that version must look finished.
 
 ## 10. Left to the builder
 
@@ -190,3 +190,26 @@ Exact spacing values, the icon set chosen, component file structure, skeleton ti
 4. Tabs: Today, Owed, I owe, Profit, More. Conversation history lives under More and by pulling the reply window up.
 5. No "Undo" after approval; a mistake is fixed by telling the accountant, which makes a correcting entry.
 6. On wide screens the reply window still rises over the main window, as on a phone.
+
+## 12. Settled after the builder's read (all my calls)
+
+A reviewer read this as a builder would and asked ten questions. None needed a product decision from Faaiz; each is settled here and can be overturned.
+
+1. **The reply window and the rest of the shell.** The reply window sits between the top ornament and the talk bar. The approval bar ("All correct" / "Change") is attached to the reply window's bottom edge, inside it. The talk bar stays below and usable, since Change, Not sure and Setup need it. The tab bar stays visible and usable; tapping a tab puts the reply away (kept waiting) and goes there.
+2. **A summary waits until approved.** Putting a reply away never loses it. The dot on the talk bar reopens the most recent waiting summary. Today's "Waiting for you" tile opens screen 19. Sending something new makes a new summary; older ones stay waiting. Approval is always per summary; a prepared entry opened on its own shows "Open its summary to approve".
+3. **Conversation** is screen 20: everything sent and every reply, oldest at top, in one scrolling window. Waiting summaries in it can still be approved or changed; approved ones are solid.
+4. **Opening entries.** From inside the reply window, "View", "Open entries" or a line puts the reply away and opens the entry in the window behind. A figure that covers many entries opens screen 21, a list of those entries with the period and total restated at the top; each row opens Entry.
+5. **Not sure.** It appears under the summary in the same reply window. The owner answers with chips when the choices are known (an amount read two ways, two possible parties) or through the talk bar. Once answered it becomes a prepared line: it joins the summary if that is still waiting, otherwise it gets its own "Correct" button.
+6. **Solid in lists.** Solid is for summary cards, key figure tiles and the moment of approval. In long lists (Today's entries, a party's statement) approved rows are plates, because everything in a list is in the books unless marked; a prepared row is a glass tile with a dashed outline and the "Prepared" pill.
+7. **First use.** Sign in → consent → "Name your first business" (one field) → Setup, in the reply window at full height with the shell visible. "Skip for now" lands on Today with a "Finish setting up" plate at the top; setup resumes from that plate or from What the accountant knows. "Add a business" asks the name and runs Setup again. Sign-in errors: number not valid, wrong code (tries left shown), code expired, tries used up (wait shown), no connection.
+8. **All businesses.** Staff and Papers show everything with business labels. A party always belongs to one business. Export and What the accountant knows ask which business first. "AI" in the top ornament is a label; tapping it shows one line: "Your accountant is an AI. Nothing enters your books until you approve it." The profile button opens Settings.
+9. **Talk bar mechanics.** While typing, the bar rides above the phone keyboard and the tab bar is covered by it; this is the one time the tab bar is not visible. For anyone who cannot press and hold, and for desktop pointers, a single press of the mic starts recording and a second sends.
+10. **Phone versus wide.** "Beside" means stacked on a phone: the paper above its entries; cash and book profit as two tiles side by side down to 340px and stacked below that. On wide screens the reply window is the same width as the main window and centred over it; a close button and Escape replace swipe-down, and an expand button replaces pull-up.
+
+Added to the screen list in section 8:
+
+| # | Screen | What it holds | Empty state |
+|---|---|---|---|
+| 19 | **Waiting for you** | Summaries not yet approved and items the accountant is not sure of, oldest first, each opening its reply | "Nothing is waiting. Everything you sent is in the books." |
+| 20 | **Conversation** | Everything sent and every reply, in order | "Hold the bar below and tell me what happened today." |
+| 21 | **Entries behind a figure** | The figure, its period, and the entries that add up to it | — |
