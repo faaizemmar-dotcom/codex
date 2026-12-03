@@ -1,6 +1,6 @@
 # Profit OS (fresh build) — design
 
-Status: **draft, revision 5, awaiting Faaiz's approval.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
+Status: **draft, revision 6. Faaiz has decided the channel, the agent build, the repository, the language, staff money and that the look must be new and premium; he has not yet said the design as a whole is approved.** Nothing is built, created, deployed or spent on the strength of this file. It grants no board claim and no access.
 
 Date: 2 December 2026, revised 3 December after reading the existing `profitos` repository. Written by Claude Code in a cloud session at Faaiz's request.
 
@@ -36,7 +36,7 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 5. **One place.** The owner sees all their businesses together, or one at a time: what was prepared, who owes them, whom they owe, money in and out, cash profit beside book profit.
 6. **Ask by voice or typing** and get answers that show the entries behind every number.
 7. **Dues without confrontation.** The accountant tells the owner who is overdue and drafts a reminder message the owner can forward.
-8. **Staff money, simply.** Attendance and salary advances can be sent like anything else, and the owner can ask what a worker is owed this month.
+8. **Staff money, simply** (in version one, Faaiz decided 3 Dec). Attendance and salary advances can be sent like anything else, and the owner can ask what a worker is owed this month.
 9. **Hand over to a CA.** Export a business's registers for a period as a spreadsheet, with the source documents.
 
 **Non-goals for version one** (later, not forgotten)
@@ -59,9 +59,9 @@ Why a fresh build: Faaiz chose it. The blueprint recommended finishing the exist
 
 ## 3. Constraints
 
-- **Studio rules.** Grok owns visual design. This build ships working screens with plain, accessible styling and takes the look from an approved Grok design. The vision doc's direction (away from green, toward darker teal/navy) is passed to Grok as input, not decided here.
+- **A proper new premium design. Faaiz decided** (3 Dec): "we need a proper new premium design". Under the studio rules Grok owns the look, so this is a design job for Grok with the brief in section 13, approved by Faaiz once, then built exactly. Nothing is reused from the old product's screens. Until that design is approved the build uses plain, accessible styling so work on the books and the agent is not held up; no interim look is shown to testers as the product.
 - **Approvals.** No Google Cloud project, deploy, paid usage, new repository or credential without Faaiz's own yes. Secrets live in Secret Manager, never in the repo or chat.
-- **Code location.** A new private repo under Faaiz's account, created only when he says so. Suggested name `profit-os` (my call). Not this coordination repo, not the existing `profitos` repo.
+- **Code location.** A new private repo under Faaiz's account, created only when he says so. Faaiz named it Profit OS; it was created on 3 Dec as the private repository `faaizemmar-dotcom/profit-os`. Not this coordination repo, not the existing `profitos` repo.
 - **India first.** Rupees; financial year 1 April–31 March, configurable per business. Statutory thresholds are stored as dated rows, never hard-coded.
 - **Skill accuracy.** The ADK skill file supplied on 2 Dec may be dated in places. Every ADK API used is checked against the installed version and current documentation first. As checked on 3 Dec, ADK Python is at 2.15.1 and ships about weekly; the build pins one exact version.
 - **Unknowns stay unknowns.** Accuracy on phone photos, handwriting and Indic scripts is unmeasured in public work. No accuracy figure is claimed before our own evaluation set says so.
@@ -140,7 +140,7 @@ A second example, from the Main Idea doc, for a quarry:
 - **Tabs** are read-only views: today, who owes me, whom I owe, profit (cash and book, side by side), staff, and papers (every document sent, with what was made from it).
 - **All businesses.** The switcher shows everything together or one business. If the owner sends something while in "All businesses" and the business is not clear, the accountant asks; it never guesses.
 - **Read aloud.** Any reply can be read aloud, with amounts spoken in the owner's language.
-- **Languages** (my call, to confirm): English, Hindi/Hinglish and Malayalam/Manglish for speech and typing, with the regional money words each uses. Screen labels in English first; icons and read-aloud carry low-literacy use.
+- **Language: English. Faaiz decided** (3 Dec). Screens, replies, speech and read-aloud are English in version one. Owners still say names and common money words inside English sentences ("12,000 udhaar", "balance kadathil", "40k", "1.5 lakh"), so the accountant recognises those words as vocabulary; it does not converse in Hindi or Malayalam. Other languages come after version one.
 - **Sign-in:** phone number with a one-time code (my call). The code lasts 5 minutes, can be re-sent after 60 seconds and allows 5 tries (old product). Sessions use a short access token that the web app renews by itself, so the owner is not signed out mid-day.
 - **Which books am I in** is shown on every screen, and switching business re-checks the owner's access before anything loads (old product).
 - **First run** asks the owner to accept, in plain words, that records are private and nothing counts until they approve it. The acceptance is stored with its date and wording version.
@@ -292,15 +292,17 @@ Exact columns and indexes; API routes; web framework details; model versions (ch
 - **Reminders to an owner's customers** carry consent and Meta-restriction risk (blueprint), so version one only drafts them for the owner to forward.
 - **A CA is liable for what they sign**, so "automatic to filing" is never promised.
 
-## 11. Open items for Faaiz
+## 11. Decisions and open items
 
-1. Approve this design, or say what to change. It includes one writer's choice worth a look: "prepare automatically, approve the summary once". The accountant as one real agent with tools on Google ADK is your decision of 3 Dec.
-2. Decided: no WhatsApp; everything happens in the accountant inside the app.
-3. Languages for version one.
-4. Go-ahead to create the new private repo, and its name.
-5. Attendance and salary-due in version one, or after it? They add about one step of work.
-6. Later: Google Cloud account, project and spend limit; a Gemini development key; real documents for the evaluation set; first testers.
-7. Whether the Profit OS item on the studio board should point at this fresh build. This file does not touch the board.
+Decided by Faaiz: no WhatsApp, everything in the accountant inside the app; one real agent with tools on Google ADK; repository named Profit OS (created private as `profit-os`); English for version one; staff attendance, advances and salary due are in version one; the look is a new premium design; he holds 30,000 in Google Cloud credits (currency, expiry and what they cover to be read from his billing page before Plan 6).
+
+Open:
+
+1. A plain yes to this design as a whole, and how the build should be run (plan, last section).
+2. Grok's premium design from the brief in section 13, and Faaiz's approval of it.
+3. Which Google Cloud project the credits sit in, a spend limit, and approval before anything is deployed. With credits available, model calls from Plan 2 can run through Vertex AI in that project instead of a separate Gemini key, if Faaiz prefers.
+4. Real documents and voice notes for the evaluation set; first testers; a CA and a lawyer before real users.
+5. Whether the Profit OS item on the studio board should point at this fresh build. This file does not touch the board.
 
 ## 12. What the old product teaches (read 3 Dec)
 
@@ -335,6 +337,35 @@ The old code is not reused. These are the rules and lessons carried over.
 - Reading a bill-shaped form onto a table-shaped paper failed. Here: the Reader first says what kind of paper it is, then reads with the form for that kind.
 - Answers that quietly picked a period or capped rows. Here: every answer states its period and whether anything was left out.
 - Privacy policy and terms there are unreviewed drafts; backups survived account deletion. Both need a lawyer and a stated backup-expiry before real users.
+
+## 13. Design brief for Grok
+
+**Ask:** a new, premium visual design for Profit OS. Not a refresh of the old product; none of its eight earlier colour schemes is a starting point.
+
+**Who it is for:** an owner of one or several small Indian businesses, on a phone, often mid-work, who wants to feel a capable personal accountant is handling the books.
+
+**What "premium" has to mean here:** calm, exact and trustworthy, like a private banker's statement, not a consumer ledger app. Money is the hero of every screen.
+
+**Screens to design, phone first, then desktop:**
+1. Conversation with the accountant: sent photos and voice notes, the accountant's summary card with its lines, "All correct" and "Change", a "not sure" item, the hold-to-talk and attach bar.
+2. Business switcher and the "All businesses" view, with the open business always visible.
+3. Tabs: Today, Who owes me, I owe, Profit (cash beside book), Staff, Papers.
+4. A figure opened to the entries and the paper behind it.
+5. Setup conversation and first-run consent.
+6. Sign-in by phone code. Empty, loading and error states for each.
+
+**Fixed, because they are product rules and not taste:**
+- Every amount in tabular figures, Indian grouping (₹1,20,000).
+- Prepared-but-not-approved entries look clearly different from entries in the books.
+- Red only for problems. Good or bad is always shown with a word and an arrow as well as colour.
+- Zero and "not available" never look the same.
+- The accountant is labelled as AI.
+- Text contrast and touch targets meet accessibility norms; a reduced-motion version exists.
+- English only in version one; layouts must survive longer text when other languages are added.
+
+**Input, not instruction:** Faaiz's vision document leaned away from green toward darker teal or navy.
+
+**Deliver:** colour, type and spacing tokens for light and dark; the screens above; component states; one approved direction, so the build applies it once.
 
 ## Sources read (2–3 Dec 2026, read-only)
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-> **Status: draft for Faaiz. Not authorised.** The design it implements is still awaiting his approval, and the repository it builds in does not exist yet. Nothing here grants a board claim, a repository, a cloud project, a key or spend. Work starts only after Faaiz approves the design, says to create the repository, and names how he wants it executed.
+> **Status: draft for Faaiz. Not authorised.** The design it implements is still awaiting his approval, though he has decided its main choices. The private repository `faaizemmar-dotcom/profit-os` was created on 3 Dec at his word and is empty. Nothing here grants a board claim, a repository, a cloud project, a key or spend. Work starts only after Faaiz approves the design, says to create the repository, and names how he wants it executed.
 
 **Goal:** Build Profit OS from nothing: an accountant inside a phone-friendly web app that an owner sends bills, notes and voice to, which prepares the books the way that business works and posts only what the owner approves.
 
@@ -10,7 +10,7 @@
 
 **Tech Stack:** Python 3.12, FastAPI, SQLAlchemy 2, Alembic, psycopg 3, PostgreSQL 16, pytest, ruff, uv; Google ADK (Python) pinned to an exact 2.15.x release, with Gemini; React + TypeScript + Vite; later Cloud Run, Cloud SQL, Cloud Storage, Secret Manager, Identity Platform in `asia-south1`.
 
-**Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 5) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
+**Spec:** `docs/specs/2026-12-02-profit-os-adk-design.md` (revision 6) in `faaizemmar-dotcom/codex`. Copy it into the new repository at `docs/design.md` in Task 1; executors read both.
 
 ## How this plan is split
 
@@ -18,16 +18,16 @@ The design covers several subsystems, so it is six plans, each ending in working
 
 | Plan | Delivers | Design steps | Needs from Faaiz before it starts |
 |---|---|---|---|
-| 1. Books and posting | Businesses, isolation, double-entry ledger, prepared entries, approve-and-post, nightly check, API for all of it | 1–3 | Design approval; repository go-ahead and name |
-| 2. The accountant, typed | The accountant agent, its tools, callbacks and reply number check; conversation screen; summary approval; evaluation set scoring tool calls and figures | 4 | Gemini development key (secure form); languages |
+| 1. Books and posting | Businesses, isolation, double-entry ledger, prepared entries, approve-and-post, nightly check, API for all of it | 1–3 | Design approval and how to run the build (repository exists) |
+| 2. The accountant, typed | The accountant agent, its tools, callbacks and reply number check; conversation screen; summary approval; evaluation set scoring tool calls and figures | 4 | Gemini access: a development key through the secure form, or Vertex AI in his credited project |
 | 3. Setup and learning | Setup conversation, profile, items and units, opening balances, rules from corrections, consent record | 5 | — |
 | 4. Papers and voice | Reader for photos, PDFs, spreadsheets, statements; paper-kind step; double read; poisoned-paper suite; hold-to-talk; read-aloud | 6–7 | Real sample documents and voice notes |
-| 5. One place | All-businesses view, tabs, figure catalogue, questions, dues and reminder drafts, staff money, export, account export and deletion | 8–10 | Decision on staff money in version one; Grok's approved design |
-| 6. Google Cloud | Deploy scripts, Identity Platform sign-in, tracing, backups, budgets | 11 | Cloud project, spend limit, explicit deploy approval |
+| 5. One place | All-businesses view, tabs, figure catalogue, questions, dues and reminder drafts, staff money, export, account export and deletion | 8–10 | Grok's approved premium design (staff money is in) |
+| 6. Google Cloud | Deploy scripts, Identity Platform sign-in, tracing, backups, budgets | 11 | The project holding his 30,000 credits, spend limit, explicit deploy approval |
 
 ## Global Constraints
 
-- Repository: new private repo under Faaiz's account, suggested name `profit-os`. Never the `codex` coordination repo, never the existing `profitos` repo (read-only for agents).
+- Repository: `faaizemmar-dotcom/profit-os` (private). Never the `codex` coordination repo, never the existing `profitos` repo (read-only for agents).
 - No Google Cloud project, deploy, paid usage, new repository or credential without Faaiz's own yes. No secrets in the repo, prompts, logs or chat.
 - No model output enters the books without the owner's approval. No agent has an approve, post, edit-ledger, delete, send or free-form query tool.
 - Amounts are signed 64-bit integers in paise with a currency code. No floating-point money anywhere, including API payloads (send paise as integers).
@@ -497,16 +497,16 @@ All suites are green in CI; `docker compose up`, `alembic upgrade head` and the 
 
 Written in full when reached. Fixed now so nothing from the design is lost:
 
-**Plan 2, the accountant, typed.** Verify ADK APIs against the installed version first. One accountant `LlmAgent` with tools `find_party`, `find_item`, `prepare_entries(happenings)`, `change_prepared`, and no posting tool. `Happening` schema (kind, party as spoken, item, quantity, unit, rate, amount, how paid, paid now, against this sale or old balance, date, unsure-of). `prepare_entries` is plain code over Plan 1's `add_prepared`: matching, quantity × rate, part-paid split, oldest-dues allocation, duplicate and total checks, summary figures. Callbacks: business from server state, argument validation, 12 tool calls per message, daily usage budget per owner, reply number check with template fallback. Evaluation also scores tool calls and that reply figures equal tool results. Conversation screen with summary, "All correct", "Change". Understanding evaluation set in English, Hindi/Hinglish and Malayalam/Manglish, including the quarry message, day totals, "40k", *hazaar*, *kadathil*, *udhaar*; run by `adk eval` and pytest. Word list rebuilt from the old product's language pack as plain data.
+**Plan 2, the accountant, typed.** Verify ADK APIs against the installed version first. One accountant `LlmAgent` with tools `find_party`, `find_item`, `prepare_entries(happenings)`, `change_prepared`, and no posting tool. `Happening` schema (kind, party as spoken, item, quantity, unit, rate, amount, how paid, paid now, against this sale or old balance, date, unsure-of). `prepare_entries` is plain code over Plan 1's `add_prepared`: matching, quantity × rate, part-paid split, oldest-dues allocation, duplicate and total checks, summary figures. Callbacks: business from server state, argument validation, 12 tool calls per message, daily usage budget per owner, reply number check with template fallback. Evaluation also scores tool calls and that reply figures equal tool results. Conversation screen with summary, "All correct", "Change". Evaluation set in English (version one's only language), with the money words owners drop into English sentences: the quarry message, day totals, "40k", lakh and crore, *hazaar*, *kadathil*, *udhaar*; run by `adk eval` and pytest. Word list rebuilt from the old product's language pack as plain data.
 
 **Plan 3, setup and learning.** `save_profile_section` and `save_rule` tools on the accountant; profile, items, units, usual rates; opening balances as prepared entries; rules saved after "only this one, or remember for similar?"; rules visible and deletable; stored acceptance at first run; "which books am I in" on every screen with a re-checked switch.
 
 **Plan 4, papers and voice.** Rasterise PDFs; paper-kind step before reading; Reader with per-field confidence and no tools; double read with disagreement flags; statements page by page off the request; UTR matching; "not yet matched to a bank statement"; poisoned-paper suite as a pass/fail gate; hold-to-talk, transcript shown, read-aloud; measured, not gated, accuracy on Faaiz's real documents.
 
-**Plan 5, one place.** All-businesses view; tabs; the figure catalogue with a stated period on every answer; `ask_metric` and `draft_reminder` tools on the accountant; staff, attendance, advances, salary due (if Faaiz keeps them in version one); spreadsheet export with papers; download-everything and delete-account; the walk-every-figure trust test; Grok's approved design applied.
+**Plan 5, one place.** All-businesses view; tabs; the figure catalogue with a stated period on every answer; `ask_metric` and `draft_reminder` tools on the accountant; staff, attendance, advances, salary due; spreadsheet export with papers; download-everything and delete-account; the walk-every-figure trust test; Grok's approved premium design applied (brief: design section 13); start the brief with Grok now so it is ready by then.
 
 **Plan 6, Google Cloud.** Only after Faaiz approves a project and spend. Three projects, least-privilege service accounts, Cloud Run, Cloud SQL, private bucket, Secret Manager, Identity Platform phone sign-in behind `auth.Verifier`, Cloud Tasks, tracing, daily backups in India with a stated expiry, budget alerts, a deploy checklist and rollback.
 
 ## Only Faaiz can do
 
-Approve the design. Say yes to a repository and its name. Claim the GEAR badge on your Google Developer Program profile if you want the free labs (optional). Say whether the company behind Profit OS has outside funding, which decides whether Google's startup cloud credits are worth applying for. Choose the languages. Decide staff money in version one. Supply a Gemini development key through the secure form when Plan 2 starts. Collect real bills, statements, khata pages and voice notes for Plan 4. Have a CA look at the default chart of accounts, the export layout and the Rule 46(8) reading. Have a lawyer look at privacy and terms before real users. Approve any cloud project, spend or deploy.
+Say yes to the design as a whole and choose how the build is run. Get the premium design made by Grok from the brief and approve one direction. Check the 30,000 Google Cloud credits: which project and billing account, when they expire, and that they cover Gemini on Vertex AI. Collect real bills, statements, khata pages and voice notes for Plan 4. Have a CA look at the default chart of accounts, the export layout and the Rule 46(8) reading. Have a lawyer look at privacy and terms before real users. Approve any cloud project use, spend or deploy.
