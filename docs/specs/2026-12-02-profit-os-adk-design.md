@@ -363,6 +363,8 @@ The old code is not reused. These are the rules and lessons carried over.
 - Text contrast and touch targets meet accessibility norms; a reduced-motion version exists.
 - English only in version one; layouts must survive longer text when other languages are added.
 
+**Direction chosen by Faaiz (3 Dec): a visionOS-style theme.** The token system, the signature idea (prepared entries are translucent glass, approved entries turn solid), layout and the performance trade-off are in `docs/specs/2026-12-03-profit-os-visionos-theme.md`. Grok takes that to finished screens.
+
 **Input, not instruction:** Faaiz's vision document leaned away from green toward darker teal or navy.
 
 **Deliver:** colour, type and spacing tokens for light and dark; the screens above; component states; one approved direction, so the build applies it once.
