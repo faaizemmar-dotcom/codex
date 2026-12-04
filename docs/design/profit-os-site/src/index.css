@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+@theme {
+  /* vision-ui expects these */
+  --color-foreground: --alpha(var(--color-white) / 92%);
+  --color-foreground-muted: --alpha(var(--color-white) / 66%);
+  --color-background: #050806;
+  --color-primary: #fff8f2;
+  --color-primary-foreground: #1c130a;
+  --color-ring: #f0b04a;
+  --color-destructive: var(--color-red-600);
+  --color-destructive-foreground: var(--color-white);
+
+  /* Profit OS: taken from the thread image (black, deep green, gold) */
+  --color-night: #050806;
+  --color-moss: #0f3d2c;
+  --color-gold: #f0b04a;
+  --color-cream: #fff8f2;
+  --color-ink: #2a1a12;
+
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-night);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+}
+.figures { font-variant-numeric: tabular-nums; }
+
+/* ── Entrance ────────────────────────────────────────────────── */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-rise { animation: fade-rise 0.8s ease-out both; }
+.animate-fade-rise-delay { animation: fade-rise 0.8s ease-out 0.2s both; }
+.animate-fade-rise-delay-2 { animation: fade-rise 0.8s ease-out 0.4s both; }
+.animate-fade-rise-delay-3 { animation: fade-rise 0.8s ease-out 0.6s both; }
+
+/* ── Prepared (glass) → in the books (solid) ─────────────────── */
+.entry {
+  background: rgb(255 255 255 / 0.09);
+  color: var(--color-foreground);
+  transition: background-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
+  transition-delay: calc(var(--i) * 60ms);
+}
+.entry[data-posted='true'] {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+}
+.entry .entry-sub { color: var(--color-foreground-muted); transition: color 320ms ease; transition-delay: calc(var(--i) * 60ms); }
+.entry[data-posted='true'] .entry-sub { color: rgb(42 26 18 / 0.7); }
+
+/* ── Flying grid (pure CSS 3D) ───────────────────────────────── */
+.azimuth-stage { background: #050806; overflow: hidden; perspective: 600px; perspective-origin: 50% var(--az-horizon); }
+.azimuth-glow { position: absolute; inset: 0; mix-blend-mode: screen; animation: azimuth-glow 1.2s ease-out both; }
+.azimuth-glow__fill {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 14% at 50% var(--az-horizon), var(--az-color) 0%, transparent 100%);
+  opacity: calc(var(--az-k) * 0.14);
+}
+.azimuth-horizon {
+  position: absolute; left: 0; right: 0; top: var(--az-horizon); height: 1px;
+  background: var(--az-color);
+  box-shadow: 0 0 30px var(--az-color), 0 0 80px var(--az-color);
+  opacity: calc(var(--az-k) * 0.7);
+}
+.azimuth-plane {
+  position: absolute; left: -50%; width: 200%; top: var(--az-horizon); height: 200%;
+  transform: rotateX(72deg); transform-origin: 50% 0;
+  background-image:
+    linear-gradient(to right, var(--az-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--az-color) 1px, transparent 1px);
+  background-size: var(--az-cell) var(--az-cell);
+  background-clip: padding-box;
+  opacity: var(--az-k);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  animation: azimuth-fly var(--az-speed) linear infinite;
+}
+.azimuth-scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--az-color), transparent);
+  box-shadow: 0 0 16px var(--az-color);
+  animation: azimuth-scan 3400ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.azimuth-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% var(--az-horizon), transparent 32%, #050806 88%);
+}
+@keyframes azimuth-fly { from { background-position: 0 0; } to { background-position: 0 var(--az-cell); } }
+@keyframes azimuth-scan { 0% { top: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes azimuth-glow { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-rise, .animate-fade-rise-delay, .animate-fade-rise-delay-2, .animate-fade-rise-delay-3 { animation: none; }
+  .azimuth-plane, .azimuth-scan, .azimuth-glow { animation: none; }
+  .azimuth-scan { display: none; }
+  .entry, .entry .entry-sub { transition-delay: 0ms; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-slot='surface'], .glass-fallback { background: #101512 !important; backdrop-filter: none !important; }
+}
