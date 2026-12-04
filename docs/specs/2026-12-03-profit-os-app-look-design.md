@@ -1,6 +1,6 @@
 # Profit OS — the app's look: thread, glass and gold
 
-Status: **draft for Faaiz's approval, 3 December 2026.** It changes the look of the app screens only. It replaces sections 5.1 to 5.4 of `2026-12-03-profit-os-ui-design.md` (the approved screen design) and the palettes in `2026-12-03-profit-os-visionos-theme.md`. Every other section of the approved screen design stands unchanged. Under the studio rules Grok owns the finished look; this is the direction and the values to start from.
+Status: **not used.** On 4 December 2026 Faaiz said "Keep a basic vision os ui design": the app keeps the neutral visionOS glass in `2026-12-03-profit-os-ui-design.md`, with no thread image, gold or ExodeUI components. Kept for the record. Originally a draft for Faaiz's approval, 3 December 2026. It changes the look of the app screens only. It replaces sections 5.1 to 5.4 of `2026-12-03-profit-os-ui-design.md` (the approved screen design) and the palettes in `2026-12-03-profit-os-visionos-theme.md`. Every other section of the approved screen design stands unchanged. Under the studio rules Grok owns the finished look; this is the direction and the values to start from.
 
 ## 1. Intent
 

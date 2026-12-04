@@ -64,7 +64,7 @@ Why: the owner "will only send" things and get a prepared answer back. The inter
 - **Room** (my call): a still, soft, out-of-focus neutral space in cool greys, drawn with gradients, lighter or darker with the phone's setting. It exists so the glass has something to be glass over.
 - **Glass**: translucent neutral grey with background blur and a thin light edge on top. Used for windows, ornaments and prepared entries.
 - **Plate**: a darker recess inside glass. Used for rows, entry lines and fields.
-- **Solid**: opaque white (dark setting: near-white) with dark text. Used for approved entries, the one main button, and the selected chip.
+- **Solid**: fully opaque, in the opposite tone to the room: white with dark ink in the dark room, near-black `#111418` with white text in the light room. Used for approved entries, the one main button, and the selected chip. Inverting it in the light room keeps prepared and approved far apart; white solid on milky white glass looked too alike in the first light mock-up.
 - **Three layers only**: room, window, ornament. A reply window is a second window, in front; the first recedes (dims and shrinks slightly).
 
 ### 5.2 Tokens
@@ -76,10 +76,10 @@ Why: the owner "will only send" things and get a prepared answer back. The inter
 | `glass-edge` | white 28% top, 7% elsewhere | white 90% top, black 6% elsewhere |
 | `plate` | `rgba(0,0,0,.26)` | `rgba(255,255,255,.62)` |
 | `ink` / `ink-2` | `#FFFFFF` / white 80% | `#111418` / ink 70% |
-| `solid` / `solid-ink` | `#FFFFFF` / `#111418` | `#FFFFFF` / `#111418`, with a soft shadow so it lifts off light glass |
+| `solid` / `solid-ink` | `#FFFFFF` / `#111418` | `#111418` / `#FFFFFF` |
 | `main-button` | `solid` | `#111418` with white text |
 | `focus` | `#9AD8FF` | `#0B4F99` |
-| `problem`, `good`, `attention` (text on solid only) | `#B3261E`, `#0B6B4A`, `#7A4F00` | same |
+| `problem`, `good`, `attention` (text on solid only) | `#B3261E`, `#0B6B4A`, `#7A4F00` | `#FF8A80`, `#7EE8C0`, `#FFD166` (on the dark solid) |
 
 Status on glass is a small solid pill containing the word and a mark; coloured text is never set directly on glass. Contrast is to be computed from final values for every pair before sign-off; the targets are 4.5:1 for text under 18px and 3:1 above.
 
@@ -186,7 +186,7 @@ Exact spacing values, the icon set chosen, component file structure, skeleton ti
 
 1. A drawn neutral room behind the glass, following the phone's light/dark setting.
 2. System font with Inter as fallback, replacing Outfit from the warm mock-up.
-3. The main button is solid white (dark room) or solid black (light room); no accent colour anywhere.
+3. The main button and approved entries are solid white (dark room) or solid near-black (light room); no accent colour anywhere.
 4. Tabs: Today, Owed, I owe, Profit, More. Conversation history lives under More and by pulling the reply window up.
 5. No "Undo" after approval; a mistake is fixed by telling the accountant, which makes a correcting entry.
 6. On wide screens the reply window still rises over the main window, as on a phone.

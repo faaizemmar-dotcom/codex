@@ -9,7 +9,7 @@
   --glass:rgba(118,124,134,.30); --edge-hi:rgba(255,255,255,.30); --edge-lo:rgba(255,255,255,.08);
   --tile:rgba(255,255,255,.10); --plate:rgba(0,0,0,.26); --scrim:rgba(8,10,14,.45);
   --ink:#fff; --ink-2:rgba(255,255,255,.80);
-  --solid:#fff; --solid-ink:#111418; --solid-ink-2:rgba(17,20,24,.70); --solid-shadow:0 8px 22px rgba(0,0,0,.28);
+  --solid:#fff; --solid-ink:#111418; --solid-ink-2:rgba(17,20,24,.70); --solid-plate:rgba(17,20,24,.06); --solid-shadow:0 8px 22px rgba(0,0,0,.28);
   --main:#fff; --main-ink:#111418; --focus:#9ad8ff;
   --good:#0b6b4a; --problem:#b3261e; --attention:#7a4f00;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
@@ -20,7 +20,8 @@
   --glass:rgba(255,255,255,.52); --edge-hi:rgba(255,255,255,.95); --edge-lo:rgba(17,20,24,.07);
   --tile:rgba(255,255,255,.55); --plate:rgba(255,255,255,.62); --scrim:rgba(200,208,218,.55);
   --ink:#111418; --ink-2:rgba(17,20,24,.72);
-  --solid-shadow:0 8px 22px rgba(40,55,75,.22); --main:#111418; --main-ink:#fff; --focus:#0b4f99;
+  --solid:#111418; --solid-ink:#fff; --solid-ink-2:rgba(255,255,255,.72); --solid-plate:rgba(255,255,255,.08); --solid-shadow:0 10px 24px rgba(17,20,24,.30); --main:#111418; --main-ink:#fff; --focus:#0b4f99;
+  --good:#7ee8c0; --problem:#ff8a80; --attention:#ffd166;
 }}
 :root[data-theme="light"]{
   color-scheme:light;
@@ -28,7 +29,8 @@
   --glass:rgba(255,255,255,.52); --edge-hi:rgba(255,255,255,.95); --edge-lo:rgba(17,20,24,.07);
   --tile:rgba(255,255,255,.55); --plate:rgba(255,255,255,.62); --scrim:rgba(200,208,218,.55);
   --ink:#111418; --ink-2:rgba(17,20,24,.72);
-  --solid-shadow:0 8px 22px rgba(40,55,75,.22); --main:#111418; --main-ink:#fff; --focus:#0b4f99;
+  --solid:#111418; --solid-ink:#fff; --solid-ink-2:rgba(255,255,255,.72); --solid-plate:rgba(255,255,255,.08); --solid-shadow:0 10px 24px rgba(17,20,24,.30); --main:#111418; --main-ink:#fff; --focus:#0b4f99;
+  --good:#7ee8c0; --problem:#ff8a80; --attention:#ffd166;
 }
 body{
   font-family:var(--font); font-weight:500; color:var(--ink); min-height:100%;
@@ -67,7 +69,7 @@ h2{font:600 26px/1.15 var(--font);margin:0 2px;text-wrap:balance} .sub{margin:-8
 .tile.solid{background:var(--solid);color:var(--solid-ink);box-shadow:var(--solid-shadow)}
 .tile .k{font:500 14px var(--font)} .tile .v{font:600 21px/1.15 var(--font);font-variant-numeric:tabular-nums}
 .tile .n2{font-size:12.5px;color:var(--ink-2);margin-top:2px} .tile.solid .n2{color:var(--solid-ink-2)}
-.dot{width:34px;height:34px;border-radius:50%;background:var(--plate);display:grid;place-items:center} .tile.solid .dot{background:rgba(17,20,24,.07)}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--plate);display:grid;place-items:center} .tile.solid .dot{background:var(--solid-plate)}
 .up{color:var(--good);font-weight:600}
 .rows{display:flex;flex-direction:column;gap:8px}
 .row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--plate)}
@@ -99,9 +101,9 @@ h2{font:600 26px/1.15 var(--font);margin:0 2px;text-wrap:balance} .sub{margin:-8
 .tot{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:9px 4px 0;border-top:1px solid var(--edge-hi);font-variant-numeric:tabular-nums}
 .tot b{font:600 15px var(--font);display:block}
 .card.booked{background:var(--solid);color:var(--solid-ink);box-shadow:var(--solid-shadow)}
-.card.booked .line{background:rgba(17,20,24,.05);color:var(--solid-ink)}
+.card.booked .line{background:var(--solid-plate);color:var(--solid-ink)}
 .card.booked .who,.card.booked .d{color:var(--solid-ink-2)} .card.booked .tot{border-top:2px solid var(--solid-ink)}
-.card.booked .state{background:var(--good);color:#fff}
+.card.booked .state{background:var(--solid-plate);color:var(--good)}
 .act{align-self:center;display:flex;gap:6px;padding:6px;border-radius:999px}
 .btn{font:600 15px/1 var(--font);border:0;border-radius:999px;padding:0 20px;min-height:48px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.go{background:var(--main);color:var(--main-ink)}
